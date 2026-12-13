@@ -1405,11 +1405,13 @@ class Guard:
                             copy = os.path.join(scratch, secrets.token_hex(4))
                             try:
                                 src = sqlite3.connect(f'file:{full}?mode=ro', uri=True, timeout=30)
-                                dst = sqlite3.connect(copy)
                                 try:
-                                    src.backup(dst)
+                                    dst = sqlite3.connect(copy)
+                                    try:
+                                        src.backup(dst)
+                                    finally:
+                                        dst.close()
                                 finally:
-                                    dst.close()
                                     src.close()
                                 try:                                  # players the person hid are aliases in the download, and the players list comes with it
                                     from . import players as players_module
@@ -1429,6 +1431,9 @@ class Guard:
                                 zf.write(full, rel)
                             except OSError:
                                 continue
+        except BaseException:
+            out.close()                                       # the route closes it after streaming; an error before that leaves nobody to
+            raise
         finally:
             shutil.rmtree(scratch, ignore_errors=True)
         out.seek(0, os.SEEK_END)

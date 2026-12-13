@@ -293,9 +293,13 @@ class PlayHistory:
                         return None
                     self._initialise()
         conn = sqlite3.connect(self.path, timeout=30, isolation_level=None)
-        conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA foreign_keys = ON")
-        conn.execute("PRAGMA busy_timeout = 30000")
+        try:
+            conn.row_factory = sqlite3.Row
+            conn.execute("PRAGMA foreign_keys = ON")
+            conn.execute("PRAGMA busy_timeout = 30000")
+        except BaseException:
+            conn.close()                                      # a file that is not a database, or locked: the caller never gets the handle to close
+            raise
         return conn
 
     def _initialise(self):

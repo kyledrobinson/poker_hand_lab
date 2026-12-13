@@ -244,7 +244,8 @@ button.ofc-card:hover:not(:disabled) { transform: translateY(-3px); }
 @media (min-width: 721px) and (min-height: 521px) {
   .ofc.over .ofc-keys, .ofc.over .ofc-facts { display: none; }
   .ofc.over .ofc-side { gap: 4px; }
-  .ofc.over .ofc-result { max-height: max(140px, calc(100dvh - 504px)); overflow-y: auto; overscroll-behavior: contain; }
+  /* 540 px = the 504 px the page needs above and below the box, plus 36 px of slack: text drawn a few px taller (Windows) or one more line of totals still fits, and the box scrolls inside itself instead of the page */
+  .ofc.over .ofc-result { max-height: max(140px, calc(100dvh - 540px)); overflow-y: auto; overscroll-behavior: contain; }
   .ofc.three.over .ofc-result { max-height: max(110px, calc(100dvh - 600px)); }          /* three players: the side column starts lower, beside your board */
   .ofc.over .ofc-result h3 { position: sticky; top: 0; background: var(--panel2); }
   .ofc.over .ofc-res li { padding: 1px 0; font-size: 12px; line-height: 1.25; }
@@ -253,6 +254,8 @@ button.ofc-card:hover:not(:disabled) { transform: translateY(-3px); }
   .ofc.over .ofc-pairs li { display: grid; grid-template-columns: 1fr; padding: 2px 0; }
   .ofc.over .ofc-pairs .ofc-prow { font-size: 11.5px; line-height: 1.2; padding-left: 8px; }
   .ofc.over .ofc-note, .ofc.over .ofc-total-line { font-size: 12px; margin: 1px 0; line-height: 1.3; }
+  .ofc.three.over .ofc-seat { padding: 2px 8px 3px; }               /* three players: your board sits under the opponents', so what the page is short of is read off the boards: nothing is dropped on a row any more, so its padding goes (about 14 px in all) */
+  .ofc.three.over .ofc-row { padding-top: 0; padding-bottom: 0; }
   .ofc.over .ofc-traybox { padding: 4px 10px 5px; }
   .ofc.over .ofc-traybox .ofc-tray-label { margin: 0 0 2px; font-size: 12px; }
 }

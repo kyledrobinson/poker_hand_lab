@@ -280,10 +280,10 @@ class SiteDB:
     @contextmanager
     def conn(self):
         c = sqlite3.connect(self.path, timeout=30, isolation_level=None)
-        c.row_factory = sqlite3.Row
-        c.execute('PRAGMA foreign_keys = ON')
-        c.execute('PRAGMA busy_timeout = 30000')
         try:
+            c.row_factory = sqlite3.Row
+            c.execute('PRAGMA foreign_keys = ON')
+            c.execute('PRAGMA busy_timeout = 30000')
             yield c
         finally:
             c.close()
