@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "ruleset_id": "chess-clock-poker",
+  "revision": 1,
+  "name": "Chess-Clock Poker (provisional, revision 1)",
+  "variant": "nlh",
+  "players": 6,
+  "button_policy": "standard",
+  "clock": {
+    "rule": {
+      "mode": "blitz",
+      "bank_s": 300,
+      "increment_s": 5,
+      "snap_s": 5,
+      "cap": false
+    },
+    "decided": [
+      "Each player has ONE bank of time for the whole table session, like a chess game.",
+      "Increment: a fixed number of seconds is added to a player's clock at the start of every hand they are dealt.",
+      "A player's clock runs only while it is that player's turn to act.",
+      "Flag fall: when a player's clock reaches zero during their decision, the hand is dead for them: check if checking is free, otherwise fold. Afterwards that player gets only a short fixed time per decision (snap time) until their clock has time again (from increments).",
+      "The clock only limits thinking: time is never bet, won, lost or bought with chips."
+    ],
+    "defaults_not_yet_decided": [
+      "Starting bank and increment: presets Bullet (2 min + 2 s per hand), Blitz (5 min + 5 s), Rapid (15 min + 10 s); custom from 30 s to 120 min and 0 to 60 s.",
+      "Snap time: 5 seconds per decision (custom 2 to 15); if snap time runs out the player checks if it is free, otherwise folds, as at a flag fall.",
+      "The increment is added at the deal even if the player then folds at once; a sitting-out or busted player gets no increment.",
+      "Clocks pause between hands, during animations and dealing, and while a player has no decision (all in).",
+      "A draw decision (the discards) is a decision on the clock; at a flag fall in a draw decision the player stands pat.",
+      "The stud bring-in posted by the engine is not a timed decision (it costs no time); completing is.",
+      "The bank is not capped (the default): an increment can take it above the starting bank unless the cap option is on.",
+      "A session ends when the user ends it; \"Start fresh\" and \"Rebuy all\" are NOT a reset of the clocks.",
+      "Grace: 300 ms is taken off every decision for network and animation time.",
+      "Disconnect or closed browser: the hero's clock keeps running on the server to the flag fall, and the hand then goes on without them (they are checked or folded out). In local single-user play a \"Pause table\" button stops every clock and hides the cards and the board until play is resumed, so pausing cannot be used to think."
+    ]
+  },
+  "unresolved": [
+    "Starting bank and increment: presets Bullet (2 min + 2 s per hand), Blitz (5 min + 5 s), Rapid (15 min + 10 s); custom from 30 s to 120 min and 0 to 60 s.",
+    "Snap time: 5 seconds per decision (custom 2 to 15); if snap time runs out the player checks if it is free, otherwise folds, as at a flag fall.",
+    "The increment is added at the deal even if the player then folds at once; a sitting-out or busted player gets no increment.",
+    "Clocks pause between hands, during animations and dealing, and while a player has no decision (all in).",
+    "A draw decision (the discards) is a decision on the clock; at a flag fall in a draw decision the player stands pat.",
+    "The stud bring-in posted by the engine is not a timed decision (it costs no time); completing is.",
+    "The bank is not capped (the default): an increment can take it above the starting bank unless the cap option is on.",
+    "A session ends when the user ends it; \"Start fresh\" and \"Rebuy all\" are NOT a reset of the clocks.",
+    "Grace: 300 ms is taken off every decision for network and animation time.",
+    "Disconnect or closed browser: the hero's clock keeps running on the server to the flag fall, and the hand then goes on without them (they are checked or folded out). In local single-user play a \"Pause table\" button stops every clock and hides the cards and the board until play is resumed, so pausing cannot be used to think."
+  ]
+}

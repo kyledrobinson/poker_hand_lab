@@ -1,0 +1,28 @@
+/* ICM tools of the Solver tab: the calculator and the shove-or-fold charts. */
+.icm .icm-controls { display: grid; gap: 12px; margin: 12px 0; }
+.icm .icm-controls label, .icm .icm-save label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.icm .icm-controls textarea { width: 100%; box-sizing: border-box; font: 14px/1.4 var(--sans); }
+.icm .icm-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.icm .icm-row input, .icm .icm-row select { min-width: 90px; }
+.icm .icm-presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.icm .icm-prefill { padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--panel2); border-radius: 8px; }
+.icm .icm-solved { padding: 8px 12px; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; }
+.icm .error, .icm .icm-saved.error { color: var(--bad); }
+.icm .icm-charts { display: grid; grid-template-columns: repeat(2, minmax(260px, 1fr)) minmax(240px, 300px); gap: 16px; align-items: start; }
+.icm .icm-chart { margin: 0; }
+.icm .icm-chart figcaption { font-size: 13px; color: var(--muted); margin-bottom: 6px; min-height: 3.2em; }
+.icm .icm-side { display: grid; gap: 12px; }
+.icm .icm-side .pf-tiles { grid-template-columns: 1fr; }
+.icm .icm-changed { outline: 2px solid var(--gold); outline-offset: -2px; position: relative; z-index: 1; }
+.icm .icm-save { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 14px 0 6px; }
+.icm .icm-saved { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.icm .icm-out { overflow-x: auto; }
+.icm .icm-table { border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+.icm .icm-table th, .icm .icm-table td { padding: 5px 10px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+.icm .icm-table th { color: var(--muted); font-weight: 600; font-size: 12px; }
+.icm .icm-table caption { caption-side: top; text-align: left; color: var(--muted); font-size: 13px; padding-bottom: 4px; }
+.icm .icm-up { color: var(--good); }
+.icm .icm-down { color: var(--bad); }
+.icm .icm-pair { padding: 8px 12px; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; }
+@media (max-width: 1100px) { .icm .icm-charts { grid-template-columns: 1fr 1fr; } .icm .icm-side { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .icm .icm-charts { grid-template-columns: 1fr; } }

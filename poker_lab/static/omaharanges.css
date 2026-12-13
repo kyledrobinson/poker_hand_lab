@@ -1,0 +1,68 @@
+/* Solver tab: Omaha ranges (range builder and Omaha chart sets) and the Omaha drill additions. */
+.orr .orr-top { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px 16px; margin-top: 14px; max-width: 900px; }
+.orr .orr-top label, .orr .orr-filters label, .orr .occ-meta label, .orr .orr-saverow label, .orr .occ-spots label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.orr input[type=text], .orr select, .orr textarea { max-width: 100%; }
+.orr .orr-textlabel { display: block; margin-top: 14px; font-size: 13px; color: var(--muted); }
+.orr .orr-text { width: 100%; min-height: 4.5em; font: 15px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.orr .orr-status { margin: 6px 0 0; min-height: 1.4em; font-weight: 600; }
+.orr .orr-status.error, .orr .orr-msg.error, .orr .occ-msg.error, .orr .occ-ainfo.error, .orr .fine.error { color: var(--bad); }
+.orr .orr-canon { margin: 2px 0 0; overflow-wrap: anywhere; }
+.orr .orr-msg, .orr .occ-msg { min-height: 1.3em; margin: 4px 0; }
+.orr .orr-honest { margin: 10px 0; padding: 8px 12px; border-left: 3px solid var(--game); background: var(--panel2); border-radius: 0 10px 10px 0; }
+.orr .orr-river { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.orr .orr-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.orr .orr-inline input { min-width: 14em; }
+.orr .orr-box { margin-top: 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.orr details.orr-box > summary { cursor: pointer; font-weight: 600; }
+.orr .orr-box h3 { margin: 4px 0 6px; }
+.orr .orr-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 16px; margin: 10px 0; }
+.orr .orr-slider { display: flex; align-items: center; gap: 8px; color: var(--text); }
+.orr .orr-slider input { flex: 1 1 120px; }
+.orr .orr-matrix-wrap, .orr .orr-tablewrap { overflow-x: auto; }
+.orr .orr-matrix { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 520px; }
+.orr .orr-matrix th { font-size: 13px; text-align: left; font-weight: 600; padding: 2px 6px; white-space: nowrap; }
+.orr .orr-matrix thead th { text-align: center; }
+.orr .orr-cell { display: grid; width: 100%; min-height: 48px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); text-align: center; cursor: pointer;
+  background: linear-gradient(to right, color-mix(in srgb, var(--game) 38%, var(--panel2)) var(--fill, 0%), var(--panel2) var(--fill, 0%)); }
+.orr .orr-cell.full { border-color: var(--game); }
+.orr .orr-cell:hover { outline: 2px solid color-mix(in srgb, var(--game) 55%, transparent); }
+.orr .orr-cell:focus-visible { outline: 2px solid var(--game); outline-offset: 1px; }
+.orr .orr-n { font-weight: 700; font-size: 15px; }
+.orr .orr-of { font-size: 11px; color: var(--muted); }
+.orr .orr-hands-bar { align-items: end; }
+.orr .orr-hands { border-collapse: collapse; width: 100%; max-width: 640px; }
+.orr .orr-hands th, .orr .orr-hands td, .orr .orr-lang th, .orr .orr-lang td { padding: 4px 10px; text-align: left; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: top; }
+.orr .orr-card { display: inline-block; padding: 0 3px; font-weight: 600; white-space: nowrap; }
+.orr .orr-card.red { color: #c0392b; }
+:root[data-theme="night"] .orr .orr-card.red { color: #ff7a6b; }
+.orr .orr-cards { display: inline-flex; gap: 2px 4px; flex-wrap: wrap; }
+.orr .orr-lang { border-collapse: collapse; width: 100%; margin-top: 8px; }
+.orr .orr-lang code { font-size: 13px; white-space: pre-wrap; }
+/* charts */
+.occ .occ-bar { align-items: end; }
+.occ .occ-bar label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.occ .occ-meta { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 10px 14px; margin: 10px 0; }
+.occ .occ-main { display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 3fr); gap: 14px 20px; align-items: start; }
+.occ .occ-spotlist { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; }
+.occ .occ-spotbtn { width: 100%; text-align: left; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); color: var(--text); }
+.occ .occ-spotbtn[aria-pressed=true] { background: var(--game); color: var(--game-ink); border-color: transparent; }
+.occ .occ-action { margin: 0 0 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); }
+.occ .occ-ahead { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+.occ .occ-aname { flex: 1 1 140px; max-width: 220px; }
+.occ .occ-atext { width: 100%; font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.occ .occ-ainfo { margin: 4px 0 0; min-height: 1.2em; }
+.occ .occ-origin { padding: 6px 10px; border-left: 3px solid var(--game); background: var(--panel2); }
+.occ .occ-starter { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 8px 0; }
+.occ .occ-starter input { width: 5em; }
+.occ .occ-analysis { margin-top: 8px; }
+.occ .occ-io { margin-top: 12px; }
+.occ .occ-io textarea { width: 100%; font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.orr .orr-saverow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr) auto; gap: 10px 14px; align-items: end; }
+@media (max-width: 760px) {
+  .orr .orr-top, .occ .occ-meta, .occ .occ-main, .orr .orr-saverow { grid-template-columns: minmax(0, 1fr); }
+}
+/* drills: which hand is ahead */
+.dr-ahead { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 8px 0; }
+.dr-ahead strong { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.dr-bandq { margin: 8px 0; }
+.dr-omaha-table td { text-align: center; }

@@ -1,0 +1,154 @@
+/* Hand library: a two-column workbench. Rail on the left (add, list, rules), viewer and editor on the right. */
+#hands .panel { padding: 16px 18px; margin-bottom: 0; }
+.hands-wrap { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: start; padding-top: 14px; }
+.hands-main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+/* ---- left rail ---- */
+.hands-rail { position: sticky; top: 104px; max-height: calc(100vh - 120px); overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 14px; padding: 16px; background: var(--panel); backdrop-filter: var(--glass); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); min-width: 0; }
+#hands .hands-rail h1 { font-size: 24px; line-height: 1.15; margin: 0; }
+.rail-add { display: grid; gap: 8px; }
+.rail-add .file, .rail-add .secondary { display: block; width: 100%; margin: 0; padding: 8px 14px; font-size: 14px; text-align: center; }
+.hand-list { display: flex; flex-direction: column; gap: 2px; margin: 0; min-width: 0; }
+.hand-list .empty { margin: 0; }
+.hand-card { display: block; width: 100%; min-width: 0; padding: 8px 12px; border: 1px solid transparent; border-radius: 14px; background: transparent; backdrop-filter: none; }
+.hand-card strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; margin: 0; }
+.hand-card small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hand-card:hover { background: var(--panel2); border-color: var(--line); }
+.hand-card[aria-current=true] { background: color-mix(in srgb, var(--game) 14%, var(--panel2)); border-color: var(--game); box-shadow: none; }
+.hand-card.just-saved { box-shadow: 0 0 0 2px color-mix(in srgb, var(--game) 40%, transparent); }
+.rail-rules { padding-top: 12px; border-top: 1px solid var(--line); }
+.rail-rules h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.rail-rules .rules-strip { margin: 0; }
+.rail-rules .rules-strip .rules-box[open] { flex-basis: 100%; }
+.rail-rules .rules-strip .rules-body { position: static; max-width: none; width: auto; box-shadow: none; }
+
+/* ---- status line and empty state ---- */
+#hand-message { min-height: 22px; margin: 0; font-size: 14px; line-height: 22px; }
+.hand-empty { margin: 0; padding: 22px 18px; border: 1px dashed var(--line); border-radius: 22px; color: var(--muted); font-size: 15px; }
+.hand-empty[hidden] { display: none; }
+
+/* ---- viewer ---- */
+#hand-viewer, #hand-editor { scroll-margin-top: 120px; }
+.viewer-head { scroll-margin-top: 120px; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px 16px; }
+.viewer-title { min-width: 0; flex: 1 1 260px; }
+#hand-viewer #hand-title { font-size: 28px; line-height: 1.15; overflow-wrap: anywhere; }
+#hand-sub { margin: 2px 0 0; }
+#hand-rules { position: relative; margin: 0; flex: none; }
+#hand-rules .rules-body { position: absolute; right: 0; z-index: 20; }
+#hand-viewer .streets { margin: 12px 0 8px; }
+#hand-viewer .street { padding: 4px 14px; }
+#hand-viewer .felt.ring { margin: 0 auto; }
+#hand-viewer .felt.ring { container-type: inline-size; width: 100%; max-width: none; }
+#hand-viewer #ring { --table-h: clamp(300px, 46vh, 520px); width: min(100cqw, calc(var(--table-h) * var(--table-ratio))); height: auto; aspect-ratio: var(--table-ratio); margin: 0 auto; }
+.viewer-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 6px; }
+#hand-viewer #hand-note { flex: 1 1 240px; min-width: 0; margin: 0; min-height: 24px; text-align: left; font-size: 16px !important; }
+#hand-viewer .replay-nav { margin: 0; gap: 8px; flex: 0 1 auto; }
+#hand-viewer .replay-nav .secondary { padding: 6px 12px; font-size: 14px; }
+#hand-viewer .replay-nav .primary { padding: 7px 18px; font-size: 14px; }
+#hand-viewer .viewer-grid { grid-template-columns: 1.2fr 1fr; gap: 16px 22px; margin-top: 12px; }
+#hand-viewer .viewer-grid h3 { margin-bottom: 6px; }
+#hand-viewer .hand-log { max-height: 200px; }
+#hand-swap { margin: 10px 0 0; font-size: 14px; padding: 6px 14px; }
+
+/* practise disclosure */
+#hand-viewer .practice-setup { margin: 12px 0 0; padding: 0 14px; }
+#hand-viewer .practice-setup summary { padding: 10px 0; font-size: 14px; font-weight: 600; }
+#hand-viewer .practice-setup[open] { padding-bottom: 12px; }
+#hand-viewer .practice-setup[open] summary { padding-bottom: 6px; }
+#hand-viewer .practice-setup .buttons { margin: 4px 0 0; }
+#hand-viewer .practice { margin: 8px 0 0; }
+
+/* ---- editor ---- */
+#hand-editor summary { font-size: 16px; }
+#hand-editor[open] summary { margin-bottom: 12px; }
+.editor-body { display: block; }
+#hand-editor.has-photo .editor-body { display: grid; grid-template-columns: 38% minmax(0, 1fr); gap: 18px; align-items: start; }
+#hand-editor .photo { margin: 0; min-width: 0; }
+#hand-editor.has-photo .photo { position: sticky; top: 104px; }
+.photo img { max-width: 100%; max-height: calc(100vh - 300px); min-height: 120px; width: auto; height: auto; object-fit: contain; }
+.photo.large img { max-height: none; }
+#hand-read { margin-top: 10px; padding: 8px 16px; font-size: 14px; }
+.photo .fine { margin: 8px 0 0; }
+.editor-form { min-width: 0; }
+#hand-editor .fields { margin: 0 0 10px; gap: 10px; }
+#hand-editor .fields.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#hand-editor .fields label { margin-top: 0; }
+#hand-editor label { margin-top: 10px; }
+#hand-editor input, #hand-editor select, #hand-editor textarea { margin-top: 4px; padding: 7px 12px; }
+.ed-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+#hand-editor .ed-head h3 { margin: 0; }
+.ed-head .secondary { margin: 0; padding: 4px 12px; font-size: 13px; }
+.editor-form > .fine { margin: 4px 0 6px; }
+#hand-editor .player-row { grid-template-columns: 52px minmax(0, 1.3fr) minmax(0, .8fr) minmax(0, 1.3fr) 30px; gap: 6px; margin: 4px 0; }
+#hand-editor .player-row input { margin: 0; padding: 5px 10px; }
+#hand-editor .player-row input:nth-of-type(3) { grid-column: auto; }
+.row-remove { width: 30px; height: 30px; padding: 0; display: grid; place-items: center; font-size: 18px; line-height: 1; background: transparent; border-color: var(--line); color: var(--muted); }
+.row-remove:hover { color: var(--bad); border-color: var(--bad); }
+#hand-editor textarea { line-height: 1.5; }
+.ed-bar { position: sticky; bottom: 0; z-index: 5; flex-wrap: nowrap; margin: 12px -4px -6px; padding: 10px 4px; background: color-mix(in srgb, var(--bg) 96%, transparent); backdrop-filter: var(--glass); border-top: 1px solid var(--line); }
+.ed-bar .primary, .ed-bar .secondary { flex: none; padding: 8px 18px; font-size: 14px; }
+.form-status { flex: 1 1 0; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0; font-size: 14px; line-height: 1.3; color: var(--muted); }
+.form-status.error { color: var(--bad); }
+#hands [aria-invalid=true] { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+
+/* ---- below 1100px: one column ---- */
+@media (max-width: 1099px) {
+  .hands-wrap { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+  .hands-rail { display: contents; }
+  #hands .hands-rail h1 { order: 0; font-size: 30px; }
+  .rail-add { order: 1; display: flex; flex-wrap: wrap; }
+  .rail-add .file, .rail-add .secondary { width: auto; flex: 1 1 auto; }
+  .hand-list { order: 2; flex-direction: row; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+  .hand-list .empty { flex: none; }
+  .hand-card { flex: 0 0 220px; width: 220px; background: var(--panel); backdrop-filter: var(--glass); border-color: var(--line); }
+  .hands-main { order: 3; gap: 12px; }
+  #hand-message:empty { display: none; }
+  .rail-rules { order: 4; padding: 14px 16px; background: var(--panel); backdrop-filter: var(--glass); border: 1px solid var(--line); border-radius: 22px; }
+}
+@media (max-width: 760px) {
+  #hand-viewer .viewer-grid { grid-template-columns: 1fr; }
+  #hand-editor.has-photo .editor-body { display: block; }
+  #hand-editor.has-photo .photo { position: static; margin-bottom: 14px; }
+  .photo img { max-height: 280px; }
+  .photo.large img { max-height: none; }
+  #hands .panel { padding: 14px; }
+  #hand-viewer #hand-title { font-size: 22px; }
+  #hand-viewer .fields.four { grid-template-columns: 1fr 1fr; }
+  #hand-editor .fields.three { grid-template-columns: 1fr 1fr; }
+  #hand-editor .fields.three > label:first-child { grid-column: 1 / -1; }
+  #hand-editor .player-row { grid-template-columns: 46px minmax(0, 1fr) minmax(0, 1fr) 30px; }
+  #hand-editor .player-row input:nth-of-type(1) { grid-column: 2; }
+  #hand-editor .player-row input:nth-of-type(3) { grid-column: 2 / 4; grid-row: 2; }
+  #hand-editor .player-row .row-remove { grid-column: 4; grid-row: 1; }
+  .ed-bar { flex-wrap: wrap; }
+  .form-status { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* keep the status line clear of the sticky top bar when the viewer or editor is scrolled to */
+#hand-viewer,#hand-editor{scroll-margin-top:132px}
+
+/* The editor's stud rows: seven card slots, the four up cards marked */
+#hand-editor .stud-slots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; min-width: 0; }
+#hand-editor .player-row .stud-slots input { padding: 5px 2px; text-align: center; min-width: 0; width: 100%; }
+#hand-editor .player-row .stud-slots input.slot-up { border-color: var(--accent); }
+#hand-editor .player-row .stud-slots input::placeholder { font-size: 11px; }
+@media (max-width: 760px) { #hand-editor .player-row .stud-slots { grid-column: 2 / 4; grid-row: 2; } }
+
+/* While you practise a hand: only the table and what you act with (status, your hand, buttons, result) are shown, kept in one view on a
+   desktop window. The replay controls, Solve this hand, the solved-range panel and the review come back with "Back to the replay". */
+#hand-viewer:has(#practice:not([hidden])) :is(#solve-hand, #solved-range, #hand-review, .replay-nav) { display: none; }
+@media (min-width: 900px) and (min-height: 620px) {
+  #hand-viewer:has(#practice:not([hidden])) #ring { --table-h: clamp(260px, calc(100dvh - 520px), 520px); }
+  #hand-viewer:has(#practice:not([hidden])) { scroll-margin-top: 104px; }
+  #hand-viewer .felt.ring { scroll-margin-top: 112px; }
+}
+
+/* Phone pass: a replay's ring table is a tall oval on a phone (the wide one leaves seven name plates on top of each other). */
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  #hand-viewer #ring, #hand-viewer:has(#practice:not([hidden])) #ring { width: 100%; height: 440px; aspect-ratio: auto; }
+}
+
+/* Site sweep: on a phone the pages opened from the rail (Where I lose, Journal, Review...) fill in after they open. Scroll anchoring then carried the
+   reader down to the footer and left the page's Close button above the screen: keep the page where scrollIntoView put it. */
+body[data-tab=hands] { overflow-anchor: none; }

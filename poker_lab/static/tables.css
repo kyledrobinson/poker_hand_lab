@@ -1,0 +1,124 @@
+/* Private tables (server mode only; tables.js adds the button, so local mode never shows any of this). */
+.play.live-on > :not(#live-tables) { display: none !important; }
+.lt[hidden] { display: none; }
+.lt-head, .lt-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; }
+.lt-head h2 { margin: 6px 0; font: 400 26px/1.2 var(--display); }
+.lt-top h3 { margin: 4px 0; }
+.lt-status { min-height: 1.5em; }
+.lt-status.bad { color: var(--bad); }
+.lt-box { margin: 10px 0; padding: 12px 16px; background: var(--panel2); border: 1px solid var(--line); border-radius: 16px; }
+.lt-box h3 { margin: 0 0 8px; }
+.lt-list { margin: 0; padding: 0; list-style: none; }
+.lt-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.lt-host label { display: block; margin: 8px 0; font-size: 13px; color: var(--muted); }
+.lt-host input[type=text], .lt-host select, .lt-box > input[type=text] { padding: 7px 10px; color: var(--text); font: inherit; background: var(--input); border: 1px solid var(--line); border-radius: 10px; }
+.lt-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 14px; align-items: start; }
+.lt-felt { height: 460px; margin: 0; max-width: none; }
+.lt-felt canvas { display: block; width: 100%; height: 100%; }
+.lt-clock { --share: 360deg; position: absolute; right: 10px; top: 10px; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
+  background: conic-gradient(var(--accent) var(--share), var(--line) 0); color: var(--text); text-align: center; }
+.lt-clock::before { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: var(--panel2); }
+.lt-clock > * { position: relative; line-height: 1.1; }
+.lt-clock small { font-size: 10px; max-width: 48px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lt-clock.low { background: conic-gradient(var(--bad) var(--share), var(--line) 0); }
+.lt-turn { min-height: 1.4em; margin: 6px 0 2px; font-weight: 600; }
+.lt-result { min-height: 1.3em; margin: 0 0 4px; font-weight: 600; color: var(--accent); }
+.lt-result:empty, .lt-turn:empty { display: none; }
+.lt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.lt-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.lt-seats, .lt-log { margin: 0 0 10px; padding: 0; list-style: none; font-size: 13px; }
+.lt-seats li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 3px 0; }
+.lt-log li { padding: 2px 0; color: var(--muted); }
+.lt-side h4 { margin: 6px 0; }
+@media (max-width: 760px) {
+  .lt-grid { grid-template-columns: minmax(0, 1fr); }
+  .lt-head h2 { font-size: 22px; }
+  .lt-felt { height: 300px; }
+  .lt-clock { width: 52px; height: 52px; right: 4px; top: 4px; }
+  .lt-clock::before { inset: 5px; }
+  .lt-actions { gap: 6px; margin: 4px 0; }
+  .lt-actions .big { flex: 1 1 130px; min-width: 0; min-height: 56px; padding: 8px 14px; }
+  .lt-actions .sizing { flex: 1 1 100%; gap: 6px; }
+  .lt-controls button { min-height: 40px; padding: 0 16px; }
+  .lt-status { min-height: 0; margin: 2px 0; }
+  .lt-top { gap: 0 10px; }
+}
+/* a short screen (a phone on its side): the felt on the left, the turn, the action row and the controls beside it */
+@media (max-height: 520px) and (min-width: 560px) {
+  .lt-grid { grid-template-columns: minmax(0, 1fr); }
+  .lt-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; align-items: start; }
+  .lt-stage > * { grid-column: 2; }
+  .lt-stage > .lt-felt { grid-column: 1; grid-row: 1 / span 8; height: 300px; }
+  .lt-actions .big { flex: 1 1 120px; min-height: 52px; padding: 6px 12px; }
+  .lt-side { display: none; }
+}
+
+/* version 2: games, the rotation line, Show cards, the host's timer and bots, the table log, the seat picker, and the "seated at" banner */
+.lt-banner { position: sticky; top: 0; z-index: 40; padding: 6px 12px; background: var(--panel2); border-bottom: 1px solid var(--accent); }
+.lt-banner[hidden] { display: none; }
+.lt-banner-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; font-size: 14px; }
+.lt-game { margin: 2px 0 6px; font-weight: 600; color: var(--muted); overflow-wrap: anywhere; }
+.lt-game:empty, .lt-shown:empty, .lt-showrow:empty { display: none; }
+.lt-rotation { margin: 8px 0; padding: 6px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.lt-rotation[hidden] { display: none; }
+.lt-rotation label { display: block; margin: 4px 0; }
+.lt-pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: 8px; }
+.lt-showrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0; }
+.lt-show { min-width: 190px; }
+.lt-shown { margin: 0 0 4px; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.lt-mine-four { margin: 4px 0; font-size: 18px; font-weight: 600; letter-spacing: .06em; word-spacing: .3em; }
+.lt-config { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 8px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.lt-config[hidden] { display: none; }
+.lt-config select { padding: 5px 8px; color: var(--text); font: inherit; background: var(--input); border: 1px solid var(--line); border-radius: 10px; }
+.lt-hands { margin: 8px 0; }
+.lt-hands summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.lt-handlist { max-height: 220px; margin: 4px 0; padding: 0; overflow: auto; list-style: none; font-size: 13px; }
+.lt-handlist li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 3px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 760px) {                      /* 390 x 844: the rotation line fits on one line, four hole cards are also written large, Show cards is full width */
+  .lt-banner { padding: 4px 8px; }
+  .lt-banner-row { font-size: 13px; }
+  .lt-game { margin: 0 0 4px; font-size: 13px; }
+  .lt-mine-four { font-size: 20px; letter-spacing: .04em; }
+  .lt-show { flex: 1 1 100%; min-height: 56px; }
+  .lt-showrow { gap: 4px; }
+  .lt-pick { display: flex; margin: 6px 0 0; }
+  .lt-config { gap: 4px 10px; padding: 6px 10px; }
+  .lt-handlist { max-height: 160px; }
+}
+@media (max-height: 520px) and (min-width: 560px) {     /* 915 x 412: everything sits in the column beside the felt */
+  .lt-banner { padding: 2px 8px; }
+  .lt-banner-row { font-size: 12px; }
+  .lt-game { margin: 0 0 2px; font-size: 13px; }
+  .lt-mine-four { margin: 2px 0; font-size: 16px; }
+  .lt-show { flex: 1 1 100%; min-height: 44px; }
+  .lt-config { margin: 4px 0; padding: 4px 8px; }
+  .lt-hands { margin: 4px 0; }
+  .lt-handlist { max-height: 90px; }
+  .lt-controls button { min-height: 34px; padding: 0 12px; }
+}
+
+/* Site sweep: seated at a private table on a phone on its side (915 x 412). The header drops its secondary items, the title row and the long
+   note step aside, and the page becomes a column exactly as tall as the window: the felt stays in view on the left and the buttons and settings
+   scroll inside their own column on the right, so the page itself never scrolls. Back to Play stays. */
+@media (max-height: 520px) and (min-width: 560px) {
+  body[data-tab=play]:has(.play.live-on #live-felt) { height: 100dvh; min-height: 0; display: flex; flex-direction: column; }
+  body[data-tab=play]:has(.play.live-on #live-felt) .topbar { flex: none; margin-top: 4px; padding-top: 3px; padding-bottom: 3px; row-gap: 2px; }
+  body[data-tab=play]:has(.play.live-on #live-felt) .topbar .brand-name,
+  body[data-tab=play]:has(.play.live-on #live-felt) .topbar #goals-ring,
+  body[data-tab=play]:has(.play.live-on #live-felt) .topbar #hud-chip,
+  body[data-tab=play]:has(.play.live-on #live-felt) .topbar #thought-open,
+  body[data-tab=play]:has(.play.live-on #live-felt) #notice,
+  body[data-tab=play]:has(.play.live-on #live-felt) footer,
+  body[data-tab=play]:has(.play.live-on #live-felt) .lt-note,
+  body[data-tab=play]:has(.play.live-on #live-felt) .lt-head h2 { display: none; }
+  body[data-tab=play]:has(.play.live-on #live-felt) main { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; padding-top: 4px; padding-bottom: 4px; }
+  body[data-tab=play]:has(.play.live-on #live-felt) #play:not([hidden]) { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; }
+  body[data-tab=play]:has(.play.live-on #live-felt) .panel.play { flex: 1 1 auto; min-height: 0; width: 100%; margin: 0; padding: 4px 12px; display: flex; flex-direction: column; }
+  body[data-tab=play]:has(.play.live-on #live-felt) #live-tables { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; position: relative; }
+  body[data-tab=play]:has(.play.live-on #live-felt) .lt-head { position: absolute; top: 0; right: 0; z-index: 2; }
+  body[data-tab=play]:has(.play.live-on #live-felt) .lt-status { flex: none; }
+  body[data-tab=play]:has(.play.live-on #live-felt) .lt-top { flex: none; margin: 0; padding-right: 130px; }
+  body[data-tab=play]:has(.play.live-on #live-felt) .lt-grid { flex: 1 1 auto; min-height: 0; width: 100%; }
+  body[data-tab=play]:has(.play.live-on #live-felt) .lt-stage { height: 100%; overflow-y: auto; align-content: start; container-type: size; }
+  body[data-tab=play]:has(.play.live-on #live-felt) .lt-stage > .lt-felt { height: 100cqh; min-height: 0; position: sticky; top: 0; align-self: start; }
+}

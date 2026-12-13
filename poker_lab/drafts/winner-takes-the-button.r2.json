@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "ruleset_id": "winner-takes-the-button",
+  "revision": 2,
+  "name": "Winner Takes the Button (the designer's rules, revision 2)",
+  "variant": "nlh",
+  "players": 6,
+  "button_policy": "winner",
+  "rules": {
+    "seats": "fixed",
+    "button_moves_to": "hand-winner",
+    "blinds_follow_button": true,
+    "hand_winner": "best-hand-at-showdown-else-last-player-standing",
+    "best_hand_tie": "biggest-stack-after-payout",
+    "streak": {
+      "wins_in_a_row": 3,
+      "big_blind_posts_bb": 3,
+      "from": "next-hand",
+      "ends_when": "another-player-wins-a-hand"
+    },
+    "heads_up": {
+      "button_posts": "small-blind",
+      "other_posts": "big-blind"
+    },
+    "defaults_not_yet_decided": {
+      "tie_and_equal_stacks": "button-stays-streak-ends",
+      "hi_lo_best_hand": "best-high-hand",
+      "streak_blind": "live-big-blind-min-raise-based-on-it",
+      "short_or_busted_seat": "posts-what-it-has-busted-seats-skipped",
+      "first_hand_button": "chosen-by-seed-no-streak",
+      "tournament_levels_antes": "not-modelled",
+      "rebuy": "stacks-reset-button-and-streak-unchanged"
+    }
+  },
+  "unresolved": [
+    "Tie on best hand and equal stacks: the button stays where it is. This counts as a win for nobody, so the streak ends.",
+    "Hi-lo games: the best hand is taken to be the best high hand.",
+    "The 3 bb post is a live big blind: it counts as that player's bet, and the minimum raise is based on it (the smallest raise goes to the post plus one big blind).",
+    "A seat that cannot cover a blind posts what it has and is all in, as PokerKit does. Busted seats (no chips) are skipped for the button and the blinds. If the button stays at a seat that has busted, it passes to the next seat with chips.",
+    "The first hand of a session: the button is on a seat chosen by the seed, and there is no streak.",
+    "Tournament levels and the antes schedule: not modelled.",
+    "Rebuy all: every seat gets the starting stack back and the button and the streak stay as they are. If you are the one who is out of chips, the table waits for a rebuy instead of dealing hands you are not in."
+  ]
+}

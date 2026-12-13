@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "ruleset_id": "winner-takes-the-button",
+  "revision": 1,
+  "name": "Winner Takes the Button (provisional)",
+  "variant": "nlh",
+  "players": 6,
+  "button_policy": "winner",
+  "unresolved": [
+    "Ties and split pots: who receives the button when the pot is split?",
+    "Side pots: which pot's winner counts as the hand winner?",
+    "Eliminated players: how are blinds assigned when a player due a blind has busted?",
+    "Heads-up transitions: does the winner take the small-blind button, and what happens to blinds going from three players to two?",
+    "Blind assignment: do blinds follow the awarded button or rotate on their own schedule?",
+    "Seat movement: does the button move to the winner or does the winner change seats?",
+    "Tournament-level changes: are levels timed or hand-counted, and who pays antes?",
+    "Repeated button ownership: is there a cap on consecutive hands with the button?"
+  ]
+}

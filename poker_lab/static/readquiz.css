@@ -1,0 +1,53 @@
+/* Between-hands quiz (docs/READ_QUIZ_SPEC.md): the card under the table, the setting beside "Show advice before I act", and the HUD tile.
+   Theme variables only; it wraps at 390 px wide and never scrolls sideways. */
+.rq-setting { margin: 0 0 10px; }
+.rq-setting .solver-switch { margin-bottom: 4px; }
+.rq-note { margin: 0 0 8px; padding: 0 10px; font-size: 12px; color: var(--muted); }
+.rq-card { width: 100%; max-width: 100%; margin: 8px 0 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel2); box-shadow: var(--shadow); overflow-wrap: anywhere; text-align: left; }
+.rq-card[hidden] { display: none; }
+.rq-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin: 0 0 6px; }
+.rq-title { margin: 0; font-size: 15px; font-weight: 700; outline: none; }
+.rq-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.rq-kind { font-size: 12px; color: var(--muted); }
+.rq-heading { margin: 0 0 6px; font-size: 15px; font-style: italic; }
+.rq-prompt { margin: 0 0 8px; font-size: 15px; }
+.rq-part { margin: 0 0 10px; padding: 0; border: 0; min-width: 0; }
+.rq-part legend { padding: 0; margin: 0 0 6px; font-size: 14px; }
+.rq-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 6px; }
+.rq-options button { display: flex; align-items: baseline; gap: 6px; justify-content: flex-start; min-height: 38px; padding: 6px 10px; text-align: left; font: inherit; font-size: 14px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.rq-options button:hover:not(:disabled) { border-color: var(--accent); }
+.rq-options button[aria-pressed=true] { background: var(--game, var(--accent)); color: var(--game-ink, var(--accent-ink)); border-color: transparent; }
+.rq-options button:disabled { cursor: default; opacity: .75; }
+.rq-options kbd { flex: none; min-width: 1.4em; padding: 0 4px; font: inherit; font-size: 11px; text-align: center; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; }
+.rq-options button[aria-pressed=true] kbd { color: inherit; }
+.rq-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; }
+.rq-msg { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.rq-msg.error { color: var(--bad); }
+.rq-result { margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); }
+.rq-result[hidden] { display: none; }
+.rq-grade { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.rq-grade.right { color: var(--good); }
+.rq-grade.wrong { color: var(--bad); }
+.rq-grade.close { color: var(--gold); }
+.rq-part-line { margin: 0 0 4px; font-size: 14px; }
+.rq-words { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rq-detail { font-size: 12px; color: var(--muted); }
+.rq-options button[aria-pressed=true] .rq-detail { color: inherit; }
+.rq-line { margin: 0 0 8px; font-size: 15px; }
+.rq-ranges { margin: 4px 0; padding: 0; list-style: none; font-size: 14px; }
+.rq-ranges li { display: flex; flex-direction: column; gap: 1px; margin: 0 0 8px; padding: 0 0 0 8px; border-left: 3px solid var(--line); }
+.rq-ranges li.picked { border-left-color: var(--accent); }
+.rq-fact { font-size: 13px; }
+.rq-grade.counted { color: var(--text); }
+.rq-types { margin: 4px 0; padding-left: 18px; font-size: 14px; }
+.rq-helped { margin: 4px 0; font-size: 14px; }
+.rq-fine { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+.hud-readquiz .rq-sentence { margin: 6px 0 0; font-size: 14px; }
+@media (max-width: 480px) { .rq-card { padding: 10px 10px; } .rq-options { grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .rq-card * { transition: none; } }
+
+/* The Play panel is a window-high column on desktop: the card keeps to a share of it and scrolls inside itself once the answer's
+   breakdown opens, so it never runs over the tabs under the table. */
+.play .rq-card { flex: 0 0 auto; max-height: clamp(220px, calc(100dvh - 615px), 520px); overflow-y: auto; overscroll-behavior: contain; }
+/* While the card is open the result detail line and the Deal row step aside (Deal is waiting anyway); they return when it closes. */
+.play:has(#rq-card:not([hidden])) :is(#payoff, #actions) { display: none; }

@@ -1,0 +1,26 @@
+/* Hands tab, Played source: "Import hand histories". */
+.pl-import { margin: 2px 0; }
+.pl-import .small { margin: 0; }
+.imp { scroll-margin-top: 120px; }
+.imp h3 { margin: 16px 0 6px; font-size: 16px; }
+.imp #imp-src { margin: 10px 0; }
+.imp-pane { margin: 6px 0; }
+.imp-pane[hidden], #imp-result[hidden], #imp-report-view[hidden], #imp-hero-wrap[hidden], #imp-done[hidden] { display: none; }
+.imp-pane label, .imp-options label, .imp-hero { display: block; margin: 6px 0; }
+.imp-pane textarea, #imp-text-view { width: 100%; box-sizing: border-box; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+.imp-pane input[type=text], .imp-hero select { width: 100%; box-sizing: border-box; }
+.imp-options label.check { display: flex; align-items: flex-start; gap: 8px; }
+.imp-options label.check input { width: auto; margin: 3px 0 0; flex: none; }
+.imp-list { margin: 4px 0; padding-left: 18px; }
+.imp-list li { margin: 2px 0; overflow-wrap: anywhere; }
+.imp-sample { margin: 6px 0; padding: 8px 10px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); font-size: 12px; }
+.imp-status { min-height: 20px; }
+.imp-status.error { color: var(--bad); }
+#imp-progress { width: 100%; height: 10px; }
+.imp #imp-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.imp-table-wrap { overflow-x: auto; max-width: 100%; }
+.imp-table-wrap table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.imp-table-wrap th, .imp-table-wrap td { padding: 4px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.imp-report { margin-top: 8px; }
+.imp-report-row { display: block; }
+@media (max-width: 760px) { .imp #imp-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

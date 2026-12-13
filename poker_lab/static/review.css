@@ -1,0 +1,34 @@
+/* Session review (docs/SESSION_REVIEW_SPEC.md): the Review page in the Hands tab's Played area. Theme variables only. Nothing here sits over the table.
+   It wraps at 390 px wide and never scrolls sideways. */
+#review-view[hidden], .rv-empty[hidden], #goals-recap-review[hidden] { display: none; }
+.rv-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 8px; }
+.rv-sec { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel2); min-width: 0; }
+.rv-sec h3 { margin: 0 0 4px; }
+.rv-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 6px 0; }
+.rv-facts dt { color: var(--muted); font-size: 13px; }
+.rv-facts dd { margin: 0; overflow-wrap: anywhere; }
+.rv-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rv-item { padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow-wrap: anywhere; }
+.rv-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.rv-kind { font-size: 13px; }
+.rv-moment { font-size: 13px; color: var(--muted); }
+.rv-label { margin: 4px 0 0; }
+.rv-text { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rv-go { font-size: 13px; text-align: left; }
+.rv-total { margin: 6px 0; font-weight: 600; }
+.rv-note { display: flex; flex-direction: column; gap: 6px; margin: 6px 0; }
+.rv-note label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--muted); }
+.rv-note-text { width: 100%; max-width: 100%; min-height: 5.5em; resize: vertical; font: inherit; font-size: 14px; color: var(--text); white-space: pre-wrap; }
+.rv-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.rv-reviewed { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.rv-how { margin: 4px 0 0; }
+.rv-empty { margin: 8px 0; max-width: 60ch; }
+#rv-status.error, .rv-note-state.error, .rv-reviewed .error { color: var(--bad); }
+.pl-reviewed { margin-left: 8px; }
+
+/* Phone pass: each fact is a label over its value, so long values (the tables played) get the whole width. */
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  .rv-facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .rv-facts dt { font-size: 12px; margin-top: 6px; }
+  .rv-item a, .rv-item button { min-height: 40px; }
+}

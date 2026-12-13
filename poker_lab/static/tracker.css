@@ -1,0 +1,124 @@
+/* Tournament tracker (docs/TOURNEY_TRACKER_SPEC.md): the Tournament results page in the Hands tab's Played area and the one line on the HUD.
+   Theme variables only. It wraps at 390 px wide and never scrolls sideways. */
+#tr-view[hidden] { display: none; }
+.tr .tr-empty { max-width: 62ch; }
+.tr-form { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; margin: 10px 0; border: 1px solid var(--line); border-radius: 14px; background: var(--panel2); }
+.tr-form h3, .tr-form h4 { margin: 0; font-size: 15px; }
+.tr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px 12px; }
+.tr-grid[hidden], .tr-form label[hidden], .tr-offer[hidden], .tr-import[hidden] { display: none; }
+.tr-form input, .tr-form select, .tr-form textarea, .tr-filters input, .tr-filters select { max-width: 100%; font-size: 14px; }
+.tr-form textarea { resize: vertical; white-space: pre-wrap; }
+.tr-offer, .tr-ask, .tr-import { padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.tr-offer p, .tr-ask p { margin: 0 0 6px; }
+.tr-ask p.error, #tr-status.error, #tr-ev-status.error, #tr-csv-status.error { color: var(--bad); }
+.tr-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 14px; margin: 0 0 8px; }
+.tr-filters label { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tr-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin: 8px 0; }
+.tr-tile { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); min-width: 0; overflow-wrap: anywhere; }
+.tr-name { font-size: 12px; color: var(--muted); }
+.tr-value { font-size: 18px; }
+.tr-sure { margin: 6px 0; max-width: 70ch; }
+.tr-sure:empty, .tr-profile:empty { display: none; }
+.tr-profile { max-width: 70ch; }
+.tr-chart { margin: 8px 0; }
+.tr-svg { width: 100%; max-width: 640px; height: auto; display: block; }
+.tr-grid-line { stroke: var(--line); stroke-width: 1; }
+.tr-zero { stroke: var(--muted); stroke-width: 1.5; }
+.tr-axis { fill: var(--muted); font-size: 12px; }
+.tr-line-path { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.tr-dot { fill: var(--accent); }
+.tr-details { margin: 10px 0; }
+.tr-details > summary { cursor: pointer; }
+.tr-tablewrap { max-width: 100%; max-height: 18em; overflow: auto; }
+.tr-table { border-collapse: collapse; font-size: 13px; }
+.tr-table th, .tr-table td { padding: 3px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+.tr-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tr-item { padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow-wrap: anywhere; }
+.tr-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.tr-line { margin: 4px 0 0; }
+.tr-note { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tr-tags { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.tr-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.tr-ask { margin: 8px 0 0; }
+.tr-pager { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0 0; }
+.tr-example { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 8px 0; }
+.tr-file { display: inline-flex; flex-direction: column; font-size: 13px; }
+.tr-file input { margin-top: 3px; }
+
+/* the one line on the HUD */
+.hud-tourney { margin: 6px 0; }
+.hud-tourney[hidden] { display: none; }
+
+/* Phone pass: the chart keeps its real size (so its labels stay readable) inside a box that scrolls sideways, with a line saying so. */
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  .tr-chart { overflow-x: auto; padding-bottom: 2px; }
+  .tr-chart .tr-svg { width: 640px; max-width: none; }
+  .tr-chart:not(:empty)::after { content: "Slide the chart sideways to see all of it."; display: block; font-size: 12px; color: var(--muted); }
+  .tr-axis { font-size: 12px; }
+  .tr-tablewrap { max-height: 16em; }
+  .tr-table { font-size: 13px; }
+  .tr-file { display: inline-flex; align-items: center; min-height: 40px; }
+}
+
+/* Variance section (docs/ROI_SIM_SPEC.md): the fan chart is SVG built by tvariance.js. Under 400 px wide it keeps its real size inside its own box that scrolls sideways. */
+.tv-counts { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 12px; }
+.tv-counts label, .tv-event { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+.tv-event select { max-width: 100%; }
+.tv-chart { margin: 8px 0; max-width: 100%; }
+.tv-band95 { fill: var(--accent); fill-opacity: 0.16; stroke: none; }
+.tv-band70 { fill: var(--accent); fill-opacity: 0.30; stroke: none; }
+#tv-status.error { color: var(--bad); }
+#tv-rows .tr-table th { vertical-align: bottom; }
+@media (max-width: 400px) {
+  .tv-chart { overflow-x: auto; padding-bottom: 2px; }
+  .tv-chart .tv-svg { width: 560px; max-width: none; }
+  .tv-chart:not(:empty)::after { content: "Slide the chart sideways to see all of it."; display: block; font-size: 12px; color: var(--muted); }
+  #tv-rows { max-height: 20em; }
+}
+
+/* Variance: the table of ranges keeps every number on one line (the wrapper scrolls sideways on a phone) and shows all of its rows */
+#tv-rows { max-height: none; }
+#tv-rows th, #tv-rows td { white-space: nowrap; }
+#tv-rows th { white-space: normal; min-width: 7em; }
+#tv-rows td:nth-child(n+6) { white-space: normal; min-width: 11em; }
+
+/* Tournament results from hand histories (docs/TOURNEY_IMPORT_SPEC.md): the proposals list, the ROI tables, the chart toggles and the Win rate money line.
+   Written without a browser to look at: tables scroll sideways inside their own box (the page itself never scrolls sideways), rows are 40 px high on a phone, text wraps at 390 px. */
+.tr-chart-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 6px; }
+.tr-chart-ctl button[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.tr-check, .ti-check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+.tr-check input, .ti-check input { width: auto; flex: none; margin: 0; }
+.ti-tools .ti-check { flex: 0 1 auto; }
+.tr-line-bounty { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 6 4; stroke-linejoin: round; }
+.ti { margin: 14px 0; }
+.ti h3 { margin: 0 0 6px; }
+.ti-intro { max-width: 70ch; }
+.ti-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 6px 0; }
+.ti-bulk { margin: 8px 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); }
+.ti-bulk[hidden] { display: none; }
+.ti-bulk p { margin: 0 0 6px; max-width: 70ch; }
+.ti-list { margin: 8px 0; }
+.ti-item .tr-line { margin: 4px 0 0; overflow-wrap: anywhere; }
+.ti-form { margin: 8px 0 0; }
+.ti-form .tr-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.ti-form label { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 14px; }
+.ti-form label.ti-check { flex-direction: row; }
+.ti-form input, .ti-form select { max-width: 100%; font-size: 14px; }
+.ti p.error, .ti-form p.error, #ti-found .error { color: var(--bad); }
+.ti-scroll { max-width: 100%; max-height: none; overflow-x: auto; margin: 6px 0 12px; }
+.ti-table caption { text-align: left; font-weight: 600; padding: 4px 0; }
+.ti-table th, .ti-table td { white-space: nowrap; }
+.ti-table tbody th { text-align: left; font-weight: 600; }
+.ti-table td.ti-range { white-space: normal; min-width: 14em; }
+.ti-few th, .ti-few td { color: var(--muted); font-style: italic; }
+.ti-wr-money { margin: 6px 0; max-width: 80ch; }
+.ti-wr-money[hidden] { display: none; }
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  .ti-table th, .ti-table td { height: 40px; padding-top: 0; padding-bottom: 0; }
+  .ti-tools button, .ti-item .tr-tools button { min-height: 40px; }
+  .ti-form .tr-grid { grid-template-columns: 1fr 1fr; }
+  .tr-chart-ctl button { min-height: 40px; }
+}
+@media (max-width: 400px) {
+  .ti-form .tr-grid { grid-template-columns: 1fr; }
+}

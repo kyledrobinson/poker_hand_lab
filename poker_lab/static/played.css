@@ -1,0 +1,114 @@
+/* Played-hand history: Play tab controls, the Played source on the Hands tab, session results, Solver sub-navigation. */
+.small { padding: 4px 12px; font-size: 13px; }
+.playhist { position: relative; display: flex; gap: 6px; flex: none; }
+.playhist .small { margin: 0; white-space: nowrap; }
+.last-hands { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; box-sizing: border-box; width: min(430px, calc(100vw - 40px)); max-height: 60vh; overflow: auto;
+  padding: 12px 14px; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(22px) saturate(1.2); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 50px rgba(31,27,46,.16); text-align: left; }
+.last-hands[hidden] { display: none; }
+.lh-summary { margin: 0 0 8px; font-size: 14px; }
+.lh-list { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.lh-list li { display: grid; grid-template-columns: 34px 62px 1fr auto auto; gap: 8px; align-items: baseline; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.lh-list .lh-n { color: var(--muted); }
+.lh-list .lh-game { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lh-list .up { color: var(--good); }
+.lh-list .down { color: var(--bad); }
+.record-note { flex: 1 1 0; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.record-note.error { color: var(--bad); }
+.record-note:empty { display: none; }
+.hist-name { display: block; margin: 0 0 8px; }
+.hist-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.hist-buttons .small { margin: 0; }
+.hist-confirm { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--bad); border-radius: 12px; }
+.hist-confirm p { margin: 0 0 8px; font-size: 14px; }
+.hist-confirm[hidden] { display: none; }
+.review-hand { align-self: center; }
+@media (max-width: 700px) {
+  .playhist { flex: 1 1 100%; justify-content: flex-end; }
+  .record-note { flex-basis: 100%; }
+}
+
+/* ---- Hands tab: Played source ---- */
+.src-switch { margin: 0; width: 100%; }
+.src-switch .pill { flex: 1 1 0; text-align: center; }
+.played-panel { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.played-panel[hidden], .hand-list[hidden] { display: none; }
+.pl-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; }
+.pl-filters label { display: block; margin: 0; font-size: 12px; color: var(--muted); }
+.pl-filters select, .pl-filters input[type=search] { width: 100%; margin: 2px 0 0; padding: 5px 8px; font-size: 13px; }
+.pl-filters label.check { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; color: var(--text); }
+.pl-filters label.check input { width: auto; margin: 0; }
+#pl-text { grid-column: auto; }
+#pl-status { margin: 0; min-height: 18px; }
+.pl-sessions { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pl-session { border: 1px solid var(--line); border-radius: 14px; background: var(--panel2); min-width: 0; }
+.pl-head { display: block; width: 100%; padding: 7px 10px; text-align: left; border: 0; background: transparent; border-radius: 14px; }
+.pl-head strong { display: block; font-size: 15px; margin: 0; }
+.pl-head small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-head[aria-expanded=true] { background: color-mix(in srgb, var(--game) 10%, var(--panel2)); }
+.pl-tools { padding: 0 10px 2px; }
+.pl-tools .linkbtn, .pl-all { font-size: 13px; }
+.pl-hands { display: flex; flex-direction: column; gap: 2px; padding: 2px 4px 6px; min-width: 0; }
+.pl-hands[hidden] { display: none; }
+.pl-hand strong.up { color: var(--good); }
+.pl-hand strong.down { color: var(--bad); }
+.pl-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.pl-chips .hr-chip { font-size: 11px; }
+.hr-chip.quiet { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.pl-manage { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+.pl-manage .small { margin: 0; }
+.played-bar { margin: 8px 0 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--game) 6%, var(--panel)); }
+.played-bar[hidden] { display: none; }
+.played-bar p { margin: 0; }
+.pb-save { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin-top: 6px; }
+.pb-save label { flex: 1 1 260px; min-width: 0; font-size: 13px; }
+.pb-save input { width: 100%; margin: 2px 0 0; padding: 5px 10px; }
+.pb-save .small { margin: 0 0 2px; }
+#pb-status { min-height: 18px; margin-top: 4px; }
+
+/* ---- session results ---- */
+.pres { scroll-margin-top: 120px; }
+.pres[hidden] { display: none; }
+.pres h3 { margin: 16px 0 6px; font-size: 16px; }
+.pres-svg { display: block; width: 100%; height: auto; max-height: 300px; }
+.pres-svg .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.pres-svg .zero { stroke: var(--line); stroke-dasharray: 4 4; }
+.pres-svg .tick { fill: var(--muted); font-size: 11px; }
+.pres-svg .dot { fill: var(--accent); }
+.pres-svg .dot.up { fill: var(--good); }
+.pres-svg .dot.down { fill: var(--bad); }
+.pres-table-box { margin: 8px 0 0; font-size: 14px; }
+.pres-table { width: 100%; max-width: 420px; border-collapse: collapse; margin-top: 6px; }
+.pres-table th, .pres-table td { padding: 3px 8px; text-align: right; border-bottom: 1px solid var(--line); }
+.pres-table thead th, .pres-table tbody th { text-align: left; font-weight: 600; }
+.pres-grid-wrap { display: grid; grid-template-columns: minmax(280px, 520px) 1fr; gap: 12px 18px; align-items: start; }
+.pres-grid { container-type: inline-size; }
+.pres-grid .hg-cell { position: relative; color: var(--text); text-shadow: none; }
+.pres-grid .hg-cell.on, .pres-grid .hg-cell.full { background-color: var(--panel2); }
+.pres-grid .hg-cell.thin { opacity: .55; }
+.pres-grid .pg-n { position: absolute; right: 2px; bottom: 0; font-size: 9px; line-height: 1.2; opacity: .85; pointer-events: none; }
+.pres-grid-read { min-height: 40px; margin: 0; }
+.pres-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 8px 0 0; }
+.pres-sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--line); }
+.pres-sw.win { background: color-mix(in srgb, var(--good) 55%, var(--panel2)); }
+.pres-sw.lose { background: color-mix(in srgb, var(--bad) 55%, var(--panel2)); }
+.pres-sw.few { background: var(--panel2); opacity: .55; }
+.pres .lk-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .pres-grid-wrap { grid-template-columns: 1fr; } .pres .lk-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lk-pickers { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.lk-pickers .lk-pick[hidden] { display: none; }
+
+.pres-det { margin: .4rem 0; font-variant-numeric: tabular-nums; }
+.pres-defs dt { font-weight: 600; margin-top: .5rem; }
+.pres-defs dd { margin: .1rem 0 0; color: var(--muted); }
+.pl-db { margin: .75rem 0; }
+.pl-db summary { cursor: pointer; }
+.pl-db label { display: block; margin: .5rem 0 .25rem; }
+
+.solver-nav { position: sticky; top: 84px; z-index: 40; display: flex; flex-wrap: wrap; gap: 4px; width: fit-content; max-width: 100%; margin: 0 0 16px; padding: 4px; background: var(--panel); backdrop-filter: var(--glass); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+.solver-nav a { padding: 7px 14px; color: var(--text); text-decoration: none; border-radius: 999px; }
+.solver-nav a:hover { background: var(--panel2); }
+.solver-nav a[aria-current="page"] { background: var(--text); color: var(--bg); }
+.tool-first { font-weight: 600; margin: .25rem 0 .5rem; }
+.solver-link { display: inline-block; margin-top: .25rem; }
+.learn-solvers { margin: 0 0 16px; }
+.learn-link { display: inline-block; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); text-decoration: none; background: var(--panel2); }

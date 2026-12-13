@@ -1,0 +1,175 @@
+/* The cockpit (docs/HUD_COCKPIT_SPEC.md): an instrument cluster in the site's own palette. Dial faces, ink and the one accent come from the theme variables;
+   the one warning colour is --bad. Geometry is SVG attributes in cockpit.js; everything coloured or typeset is here, so the CSP needs no inline style. */
+.ck-host { margin: 6px 0 14px; }
+.ck {
+  --ck-face: #FBFDFF; --ck-bezel: color-mix(in srgb, var(--text) 16%, transparent); --ck-rim: color-mix(in srgb, var(--text) 26%, transparent);
+  --ck-ink: var(--text); --ck-dim: color-mix(in srgb, var(--text) 38%, transparent); --ck-faint: color-mix(in srgb, var(--text) 16%, transparent);
+  --ck-needle: var(--accent); --ck-warn: var(--bad); --ck-display: var(--display);
+  padding: 22px 26px 18px;
+}
+:root[data-theme="night"] .ck { --ck-face: #0B0A19; --ck-bezel: rgba(241,238,250,.2); --ck-rim: rgba(241,238,250,.3); --ck-dim: rgba(241,238,250,.42); --ck-faint: rgba(241,238,250,.16); }
+
+/* header */
+.ck-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 6px 22px; margin: 0 0 14px; }
+.ck-title { font: 400 28px/1.1 var(--display); letter-spacing: -.01em; margin: 0; }
+.ck-sub-line { margin: 2px 0 0; }
+.ck-pick { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.ck-pick select { width: auto; max-width: 260px; margin: 0; padding: 6px 12px; border-radius: 999px; font-size: 14px; }
+
+/* the lamps: a dash row; unlit lamps stay visible and dim */
+.ck-lamps { list-style: none; margin: 0 0 16px; padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 6px 8px; border: 1px solid var(--line); border-radius: 16px; background: var(--ck-face); }
+.ck-lamp { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 9px; border-radius: 999px; border: 1px solid transparent; color: var(--ck-dim); font-size: 13px; line-height: 1.2; text-decoration: none; white-space: nowrap; }
+.ck-lamp:hover { border-color: var(--line); color: var(--text); }
+.ck-lamp:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ck-bulb { flex: none; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--ck-dim); background: transparent; }
+.ck-lamp.lit { color: var(--text); font-weight: 600; border-color: color-mix(in srgb, var(--ck-warn) 45%, transparent); }
+.ck-lamp.lit .ck-bulb { background: var(--ck-warn); border-color: var(--ck-warn); box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ck-warn) 70%, transparent); }
+.ck-lamp.check .ck-bulb { background: var(--ck-warn); border-color: var(--ck-warn); box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ck-warn) 70%, transparent); }
+
+/* the layout: a big pair in the centre, the small gauges either side, the odometer under the pair */
+.ck-cluster { display: grid; gap: 18px 24px; grid-template-columns: minmax(130px, 1fr) minmax(0, 2.4fr) minmax(0, 2.4fr) minmax(130px, 1fr);
+  grid-template-areas: "left tach speedo right" ". odo odo ."; align-items: start; }
+.ck-u-tach { grid-area: tach; } .ck-u-speedo { grid-area: speedo; } .ck-odo { grid-area: odo; }
+.ck-flank { display: grid; gap: 18px; align-content: start; min-width: 0; }
+.ck-flank-l { grid-area: left; } .ck-flank-r { grid-area: right; }
+.ck-flank .ck-u-small { justify-self: center; width: 100%; max-width: 190px; }
+.ck-flank .ck-cap { text-align: center; }
+@media (max-width: 899px) {
+  .ck { padding: 18px 18px 14px; }
+  .ck-cluster { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "tach speedo" "left right" "odo odo"; }
+}
+@media (max-width: 519px) {
+  .ck { padding: 14px 12px 12px; }
+  .ck-cluster { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tach" "speedo" "left" "right" "odo"; }
+  .ck-flank { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ck-flank .ck-cap { font-size: 12px; }
+}
+.ck-unit { min-width: 0; }
+.ck-pic { border-radius: 50%; line-height: 0; }
+.ck-pic:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ck-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ck-cap { margin: 8px 0 0; }
+.ck-line { margin: 0 0 4px; font-size: 13px; line-height: 1.45; }
+.ck-how { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.ck-how summary { cursor: pointer; width: fit-content; border-radius: 6px; }
+.ck-how summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ck-msg:empty, .ck-honest:empty { display: none; }
+.ck-honest { margin: 14px 0 0; max-width: 90ch; }
+
+/* dial parts */
+.ck-bezel { fill: none; stroke: var(--ck-bezel); stroke-width: 2; }
+.ck-face { fill: var(--ck-face); stroke: var(--ck-rim); stroke-width: 1; }
+.ck-inner { fill: none; stroke: var(--ck-faint); stroke-width: .75; }
+.ck-track { fill: none; stroke: var(--ck-faint); stroke-width: 1.5; }
+.ck-redband { fill: none; stroke: var(--ck-warn); stroke-width: 6; }
+.ck-spread { fill: none; stroke: var(--ck-needle); stroke-width: 9; opacity: .32; }
+.ck-tick { stroke: var(--ck-dim); stroke-width: 1; }
+.ck-tick-major { stroke: var(--ck-ink); stroke-width: 2; }
+.ck-num { fill: var(--ck-ink); font: 600 13px var(--sans); font-variant-numeric: tabular-nums; }
+.ck-peak { stroke: var(--ck-ink); stroke-width: 3; stroke-linecap: round; }
+.ck-name { fill: var(--ck-ink); font: italic 400 19px var(--display); }
+.ck-sub { fill: var(--muted); font: 400 11.5px var(--sans); }
+.ck-value { fill: var(--ck-ink); font: 600 46px var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.ck-value-long { font-size: 38px; }
+.ck-foot { fill: var(--muted); font: 400 12px var(--sans); }
+.ck-foot-note { font-style: italic; }
+.ck-value, .ck-foot, .ck-gear, .ck-name, .ck-sub { paint-order: stroke; stroke: var(--ck-face); stroke-width: 4px; stroke-linejoin: round; }
+.ck-blade { fill: var(--ck-needle); stroke: var(--ck-needle); stroke-width: .5; stroke-linejoin: round; }
+.ck-hub { fill: var(--ck-face); stroke: var(--ck-needle); stroke-width: 3; }
+.ck-hub-dot { fill: var(--ck-needle); }
+.ck-num { paint-order: stroke; stroke: var(--ck-face); stroke-width: 3px; }
+.ck-hollow .ck-blade { fill: none; stroke-width: 1.8; }
+
+/* small gauges, gear */
+.ck-fill { fill: none; stroke: var(--ck-needle); stroke-width: 4; stroke-linecap: round; opacity: .85; }
+.ck-name-s { font-size: 14px; }
+.ck-value-s { font-size: 27px; }
+.ck-value-sl { font-size: 22px; }
+.ck-sub-s { font-size: 10.5px; }
+.ck-foot-s { font-size: 10.5px; }
+.ck-num-s { font-size: 10px; fill: var(--muted); font-style: italic; font-weight: 400; }
+.ck-u-small .ck-num { font-size: 10px; }
+.ck-seg { fill: none; stroke: var(--ck-faint); stroke-width: 7; stroke-linecap: butt; }
+.ck-seg-on { stroke: var(--ck-needle); }
+.ck-gear { fill: var(--ck-ink); font: 600 54px var(--sans); text-anchor: middle; font-variant-numeric: tabular-nums; }
+.ck-gear-wide { font-size: 44px; }
+
+/* the odometer: rolling digits in a dark window */
+.ck-odo { display: flex; flex-wrap: wrap; justify-content: center; align-items: end; gap: 10px 36px; padding: 6px 0 2px; border-radius: 14px; }
+.ck-odo:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ck-odo-block { display: grid; gap: 4px; justify-items: center; }
+.ck-odo-label { color: var(--muted); font: italic 400 15px var(--display); }
+.ck-wheels { display: inline-flex; gap: 2px; padding: 5px 7px; border-radius: 8px; background: var(--ck-face); border: 1px solid var(--ck-rim); box-shadow: inset 0 1px 3px rgba(0,0,0,.25); }
+.ck-wheel { display: block; width: 1.05ch; width: 22px; height: 34px; overflow: hidden; border-radius: 3px; background: color-mix(in srgb, var(--ck-face) 82%, var(--text)); }
+.ck-reel { display: block; transition: transform 900ms cubic-bezier(.2, .75, .2, 1); }
+.ck-digit { display: block; height: 34px; line-height: 34px; text-align: center; color: var(--ck-ink); font: 600 24px/34px var(--sans); font-variant-numeric: tabular-nums; }
+.ck-wheels-s .ck-wheel { width: 17px; height: 26px; }
+.ck-wheels-s .ck-digit { height: 26px; font-size: 18px; line-height: 26px; }
+@media (prefers-reduced-motion: reduce) { .ck-reel { transition: none; } }
+
+/* lap times: a board of the last sessions; each row is one button */
+.ck-laps { margin: 26px 0 0; }
+.ck-h3 { font: 400 20px/1.2 var(--display); margin: 0; letter-spacing: -.005em; }
+.ck-laps-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; margin: 0 0 8px; }
+.ck-laps-note { margin: 4px 0; max-width: 90ch; font-size: 13px; }
+.ck-laplist { list-style: none; margin: 0; padding: 0; }
+.ck-lap { display: grid; grid-template-columns: 34px 150px minmax(0, 1.6fr) 64px 92px minmax(130px, 1fr) minmax(120px, .9fr); align-items: center; gap: 0 14px; width: 100%; text-align: left;
+  padding: 7px 10px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--text); font: inherit; font-size: 14px; }
+.ck-lap-head { padding-top: 0; padding-bottom: 4px; color: var(--muted); font-size: 12px; cursor: default; }
+button.ck-lap { cursor: pointer; }
+button.ck-lap:hover { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+button.ck-lap:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px; }
+.ck-lap .ck-c-n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.ck-lap .ck-c-hands, .ck-lap .ck-c-time, .ck-lap .ck-c-net { font-variant-numeric: tabular-nums; text-align: right; }
+.ck-lap-head .ck-c-hands, .ck-lap-head .ck-c-time, .ck-lap-head .ck-c-net { text-align: right; }
+.ck-c-net.neg { color: var(--muted); }
+.ck-c-pace { display: grid; grid-template-columns: 38px 1fr; align-items: center; gap: 0 8px; font-variant-numeric: tabular-nums; }
+.ck-lap-head .ck-c-pace { display: block; }
+.ck-pacenum { text-align: right; font-weight: 600; }
+.ck-pacebar { display: block; height: 6px; border-radius: 3px; background: var(--ck-faint); overflow: hidden; }
+.ck-pacefill { display: block; height: 100%; border-radius: 3px; background: var(--ck-needle); opacity: .55; }
+.ck-lap.fastest .ck-pacefill { opacity: 1; }
+.ck-flag { display: inline-block; margin-left: 8px; padding: 0 8px; border: 1px solid var(--ck-needle); border-radius: 999px; color: var(--ck-needle); font-size: 11px; line-height: 17px; font-weight: 600; white-space: nowrap; }
+.ck-flag-best { margin-left: 4px; }
+@media (max-width: 899px) {
+  .ck-lap { grid-template-columns: 26px minmax(0, 1fr) 58px 80px; grid-template-areas: "n game hands time" "n when pace net"; gap: 2px 10px; padding: 9px 4px; }
+  .ck-lap-head { display: none; }
+  .ck-lap .ck-c-n { grid-area: n; } .ck-lap .ck-c-game { grid-area: game; } .ck-lap .ck-c-hands { grid-area: hands; } .ck-lap .ck-c-time { grid-area: time; }
+  .ck-lap .ck-c-when { grid-area: when; color: var(--muted); font-size: 12.5px; } .ck-lap .ck-c-pace { grid-area: pace; grid-template-columns: 30px 1fr; font-size: 13px; } .ck-lap .ck-c-net { grid-area: net; font-size: 13px; }
+  .ck-flag { margin: 2px 4px 0 0; }
+}
+
+/* graphs */
+.ck-graphs { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 18px 26px; margin: 26px 0 0; }
+.ck-graph { margin: 0; min-width: 0; }
+.ck-graph-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 6px; }
+.ck-toggle { margin: 0; padding: 3px 12px; font-size: 12.5px; white-space: nowrap; }
+.ck-gpic { border-radius: 10px; line-height: 0; min-height: 60px; }
+.ck-gpic:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ck-gsvg { display: block; max-width: 100%; }
+.ck-g-axis { stroke: var(--ck-faint); stroke-width: 1; }
+.ck-g-zero { stroke: var(--ck-dim); stroke-width: 1.25; }
+.ck-g-session { stroke: var(--ck-faint); stroke-width: 1; }
+.ck-g-label { fill: var(--muted); font: 400 11px var(--sans); font-variant-numeric: tabular-nums; }
+.ck-g-line { fill: none; stroke: var(--ck-needle); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ck-g-dot { fill: var(--ck-needle); stroke: var(--ck-face); stroke-width: 2; }
+.ck-g-cursor { stroke: var(--ck-ink); stroke-width: 1; stroke-dasharray: 3 3; }
+.ck-g-bar { fill: var(--ck-needle); }
+.ck-g-study { opacity: .5; }
+.ck-g-other { fill: var(--ck-dim); opacity: .55; }
+.ck-g-col { fill: var(--ck-ink); opacity: .08; }
+.ck-readout { min-height: 20px; margin: 4px 0 0; font-size: 13px; color: var(--text); font-variant-numeric: tabular-nums; }
+.ck-gcap { margin: 2px 0 0; font-size: 12px; max-width: 70ch; }
+.ck-gtable { max-height: 230px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+.ck-gtable .hud-table th { position: sticky; top: 0; background: var(--panel2); }
+.ck-legend { display: flex; flex-wrap: wrap; gap: 2px 4px; align-items: center; margin: 6px 0 0; font-size: 12px; }
+.ck-swatch { display: inline-flex; align-items: center; gap: 5px; margin-right: 8px; white-space: nowrap; }
+.ck-swatch svg { display: block; }
+@media (max-width: 1099px) { .ck-graphs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ck-g-net { grid-column: 1 / -1; } }
+@media (max-width: 639px) { .ck-graphs { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .ck-lamp, .ck-lap { transition: none; } }
+.ck-msg a { color: var(--accent); }
+
+/* Phone pass: the small flag beside a dial is 12 px. */
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) { .ck-flag { font-size: 12px; } }
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) { .ck-num, .ck-num-s, .ck-sub, .ck-foot, .ck-sub-s, .ck-foot-s, .ck-g-label, .ck-u-small .ck-num { font-size: 13.5px; } }

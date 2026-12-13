@@ -1,0 +1,31 @@
+/* Design tab: the guided questions at the top. */
+.iv { margin-bottom: 18px; }
+.iv h2 { font-size: 22px; }
+.iv-intro p { max-width: 70ch; }
+.iv-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.iv-progress { margin: 0; font-size: 14px; color: var(--muted); white-space: nowrap; }
+#iv-bar { flex: 1; height: 8px; accent-color: var(--game); min-width: 0; }
+.iv-cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 22px; align-items: start; }
+.iv-ask fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.iv-ask legend { padding: 0; font: 400 22px/1.25 var(--display); letter-spacing: -.01em; }
+.iv-ask legend:focus { outline: none; }
+.iv-choices { display: grid; gap: 8px; margin: 10px 0 14px; }
+.iv-choice { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 10px 12px; background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; }
+.iv-choice:has(input:checked) { border-color: var(--game); box-shadow: 0 0 0 1px var(--game); }
+.iv-choice input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--game); }
+.iv-choice strong { display: block; font-weight: 600; font-size: 15px; color: var(--text); }
+.iv-choice small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.iv-end h3 { margin-top: 0; }
+.iv-nav { margin-top: 6px; }
+.iv-side { padding: 14px 16px; background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
+.iv-side h3 { margin: 0 0 8px; font-size: 17px; }
+.iv-summary { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.iv-summary li strong { display: block; font-size: 14px; }
+.iv-summary .iv-q { display: block; font-size: 12px; color: var(--muted); }
+.iv-summary .iv-rule { display: block; font-size: 13px; overflow-wrap: anywhere; }
+.dz-import { display: block; margin-top: 10px; font-size: 13px; }
+.dz-import input { margin-top: 4px; font-size: 13px; }
+#dz-rules-text { width: 100%; margin-top: 8px; font: 12px/1.4 ui-monospace, Consolas, monospace; }
+.dz-links a { margin: 0 2px; }
+@media (max-width: 1050px) { .iv-cols { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .iv-head { flex-wrap: wrap; } }

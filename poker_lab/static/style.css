@@ -1,0 +1,425 @@
+/* Flow: one slow colour field behind the whole site (theme.js paints it); everything on top is quiet. */
+
+:root {
+  --bg: #EAF4FC; --text: #1F1B2E; --muted: #5E5873;
+  --panel: rgba(255,255,255,.58); --panel2: rgba(255,255,255,.82);
+  --line: rgba(31,27,46,.12); --input: rgba(255,255,255,.72);
+  --accent: #1E50A2; --accent-ink: #FFFFFF;
+  --gold: #A9781F; --good: #17795A; --bad: #B3261E;
+  --seg: rgba(31,27,46,.07);
+  --shadow: 0 18px 50px rgba(31,27,46,.10);
+  --game: var(--accent); --game-ink: var(--accent-ink); --game2: var(--accent);
+  --display: "Bodoni MT", "Didot", "Bodoni 72", "Playfair Display", "Constantia", "Iowan Old Style", Georgia, serif;
+  --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --glass: blur(22px) saturate(1.2);
+  color-scheme: light;
+}
+:root[data-theme="night"] {
+  --bg: #100E1F; --text: #F1EEFA; --muted: #A9A3C2;
+  --panel: rgba(24,21,44,.62); --panel2: rgba(40,35,70,.78);
+  --line: rgba(241,238,250,.14); --input: rgba(12,10,26,.6);
+  --accent: #9DB8FF; --accent-ink: #100E1F;
+  --gold: #E8C66B; --good: #8FE3B0; --bad: #FF9A9A;
+  --seg: rgba(241,238,250,.08);
+  --shadow: 0 18px 50px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 var(--sans); min-height: 100vh; overflow-x: hidden; }
+
+/* ---- the flow field ---- */
+#flow { position: fixed; inset: -80px; width: calc(100% + 160px); height: calc(100% + 160px); z-index: -1; pointer-events: none; filter: blur(30px); }
+
+/* ---- top bar ---- */
+.topbar {
+  position: sticky; top: 16px; z-index: 50;
+  display: flex; align-items: center; gap: 18px;
+  width: calc(100% - 56px); max-width: 1240px; margin: 16px auto 0; padding: 8px 10px 8px 24px;
+  background: var(--panel); backdrop-filter: var(--glass);
+  border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow);
+}
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: var(--display); font-size: 22px; letter-spacing: -.01em; line-height: 1; white-space: nowrap; border-radius: 999px; }
+.brand-mark { font-size: 24px; color: var(--game); }
+.topbar nav { display: flex; gap: 2px; margin: 0 0 0 auto; padding: 4px; background: var(--seg); border: 1px solid var(--line); border-radius: 999px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.topbar nav::-webkit-scrollbar { display: none; }
+.topbar nav a { flex: none; padding: 7px 18px; color: var(--text); text-decoration: none; border-radius: 999px; transition: background-color 120ms, color 120ms; }
+.topbar nav a:hover { background: var(--panel2); }
+.topbar nav a.active { background: var(--accent); color: var(--accent-ink); font-weight: 600; box-shadow: 0 2px 8px rgba(31,27,46,.22); }
+/* The sliding bubble (navslide.js): one highlight that moves between the words, and the bar's two ends as step pads. The rules
+   above are what shows without the script; with it, the bubble carries the highlight and the links only change their ink. */
+.topbar nav.nav-slide { position: relative; }
+.topbar nav.nav-slide a { position: relative; z-index: 1; background: transparent; box-shadow: none; padding-left: 9px; padding-right: 9px; }   /* a little tighter than the plain bar: the two pads and the News link need the room */
+.topbar nav.nav-slide a.active { font-weight: 600; color: var(--text); }
+.topbar nav.nav-slide a.on-thumb { color: var(--accent-ink); }
+.topbar nav.nav-slide a.active { cursor: grab; }
+.topbar nav.nav-slide.dragging, .topbar nav.nav-slide.dragging a { cursor: grabbing; user-select: none; }
+.nav-thumb { position: absolute; z-index: 0; left: 0; top: 4px; bottom: 4px; width: 0; border-radius: 999px; background: var(--accent); box-shadow: 0 2px 8px rgba(31,27,46,.22); opacity: 0; pointer-events: none;
+  transition: transform 240ms cubic-bezier(.3, .85, .3, 1), width 240ms cubic-bezier(.3, .85, .3, 1), opacity 120ms; }
+.nav-thumb.shown { opacity: 1; }
+.nav-thumb.instant { transition: none; }
+.nav-pad { position: relative; z-index: 1; flex: none; width: 26px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 600 18px/1 var(--body, inherit); cursor: pointer; }
+.nav-pad:hover:not(:disabled) { background: var(--panel2); color: var(--text); }
+.nav-pad:disabled { opacity: .3; cursor: default; }
+.nav-pad:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .nav-thumb { transition: none; } }
+#theme-toggle { flex: none; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; font-size: 18px; line-height: 1; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 50%; transition: background-color 120ms; }
+.strip { display: none; }
+
+/* ---- page column ---- */
+main { max-width: 1236px; margin: 0 auto; padding: 0 28px 24px; }
+#notice { display: block; width: fit-content; max-width: 100%; min-height: 30px; margin: 22px 0 0; padding: 3px 14px; color: var(--muted); font-size: 13px; line-height: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; }
+#notice.error { color: var(--bad); }
+.eyebrow { display: none; }
+
+h1, h2, h3 { text-wrap: balance; }
+h1 { font: 400 56px/1.05 var(--display); letter-spacing: -.02em; margin: 22px 0 18px; }
+h1 span { color: inherit; }
+h2 { font: 400 24px/1.2 var(--display); letter-spacing: -.01em; margin: 0; }
+h3 { font: 600 15px/1.3 var(--sans); margin: 0 0 10px; }
+p { color: var(--muted); margin: 0 0 12px; }
+.lede { color: var(--text); font-size: 18px; max-width: 62ch; margin: 0 0 22px; }
+[hidden] { display: none !important; }
+.tab { scroll-margin-top: 110px; }
+:focus-visible { outline: 2px solid var(--game, var(--accent)); outline-offset: 3px; }
+
+/* ---- hero and numbers ---- */
+.hero { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 6px 0 22px; }
+.hero h1 { margin-top: 12px; }
+/* The front page's four cards (A♠ 2♥ 3♣ 4♦, the best Badugi hand): an inline SVG dealt by CSS alone. Two cards land, then the third,
+   then the fourth; the hand rests, lifts away and is dealt again. Each card's resting place is its outer <g>'s transform attribute, so the
+   keyframes only move the inner group. With reduced motion the four cards simply sit there. */
+.hero-cards { flex: none; width: 380px; max-width: 34vw; height: auto; overflow: visible; margin-right: 8px; }
+.hero-cards .hc { transform-box: fill-box; transform-origin: 50% 50%; animation: 11s cubic-bezier(.2, .8, .25, 1) infinite both; }
+.hero-cards .hc1 { animation-name: hc-deal-1; }
+.hero-cards .hc2 { animation-name: hc-deal-2; }
+.hero-cards .hc3 { animation-name: hc-deal-3; }
+.hero-cards .hc4 { animation-name: hc-deal-4; }
+.hero-cards .hc-face { fill: #F3F0E8; stroke: rgba(31, 27, 46, .16); stroke-width: 1; }
+.hero-cards .hc-shadow { fill: rgba(31, 27, 46, .16); filter: blur(7px); }
+.hero-cards .hc-rank { font: 400 30px/1 var(--display); }
+.hero-cards .hc-pip { font-size: 46px; }
+@keyframes hc-deal-1 { 0%, 2% { opacity: 0; transform: translate(60px, -90px) rotate(24deg) scale(.9); } 9%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: translate(0, -26px) scale(.97); } }
+@keyframes hc-deal-2 { 0%, 5% { opacity: 0; transform: translate(40px, -90px) rotate(18deg) scale(.9); } 12%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: translate(0, -26px) scale(.97); } }
+@keyframes hc-deal-3 { 0%, 26% { opacity: 0; transform: translate(10px, -90px) rotate(12deg) scale(.9); } 33%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: translate(0, -26px) scale(.97); } }
+@keyframes hc-deal-4 { 0%, 46% { opacity: 0; transform: translate(-20px, -90px) rotate(8deg) scale(.9); } 53%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; transform: translate(0, -26px) scale(.97); } }
+/* a click swaps a card for a random one (herocards.js): the new rank and suit drop in */
+.hero-cards .hc-click { cursor: pointer; }
+.hero-cards .hc-click:hover .hc-face { stroke: var(--accent); stroke-width: 2; }
+.hero-cards .hc-turned .hc-rank, .hero-cards .hc-turned .hc-pip { animation: hc-turn 320ms cubic-bezier(.2, .8, .25, 1) both; }
+@keyframes hc-turn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-cards .hc, .hero-cards .hc-turned .hc-rank, .hero-cards .hc-turned .hc-pip { animation: none; } }
+
+.panel, .metrics { background: var(--panel); backdrop-filter: var(--glass); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+.panel { padding: 28px; margin-bottom: 24px; min-width: 0; }
+.panel > p, .panel p { font-size: 15px; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 24px; }
+.metrics article { padding: 22px 26px; border-right: 1px solid var(--line); }
+.metrics article:last-child { border: 0; }
+.metrics small { display: block; color: var(--muted); font-size: 13px; }
+.metrics strong { display: block; font: 400 36px/1.1 var(--display); letter-spacing: -.01em; margin: 6px 0; }
+#best.compact { font-size: 18px; line-height: 1.4; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.title { display: flex; align-items: center; gap: 12px; }
+.title > span, .title > small { display: none; }
+.panel h2 { margin-bottom: 8px; }
+
+/* ---- forms and buttons ---- */
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+.fields.three { grid-template-columns: repeat(3, 1fr); }
+.fields.four { grid-template-columns: repeat(4, 1fr); margin: 12px 0; }
+#train-form .fields { grid-template-columns: 1fr 1fr 1fr; }
+label { display: block; min-width: 0; color: var(--muted); font-size: 13px; }
+input, select, textarea { width: 100%; margin-top: 7px; padding: 10px 14px; background: var(--input); border: 1px solid var(--line); border-radius: 12px; color: var(--text); font: inherit; transition: border-color 120ms, background-color 120ms; }
+input:hover, select:hover, textarea:hover { border-color: color-mix(in srgb, var(--text) 30%, transparent); }
+textarea { font: 13px/1.7 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+select { max-width: 100%; }
+input[type=range] { accent-color: var(--game); }
+progress { accent-color: var(--game); width: 90px; height: 9px; margin-right: 10px; }
+
+button { font: inherit; cursor: pointer; border: 1px solid transparent; border-radius: 999px; color: var(--text); transition: background-color 120ms, border-color 120ms, color 120ms, box-shadow 120ms; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button:active:not(:disabled) { transform: translateY(1px); }
+.primary { padding: 11px 22px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 15px; }
+.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 86%, var(--text)); }
+.secondary { padding: 9px 18px; background: var(--panel2); color: var(--text); border-color: var(--line); font-size: 15px; margin: 8px 0; }
+.secondary:hover:not(:disabled) { border-color: color-mix(in srgb, var(--text) 38%, transparent); background: color-mix(in srgb, var(--panel2) 70%, var(--accent)); }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 8px 0; }
+.buttons .secondary { margin: 0; }
+#tournament { display: inline-block; }
+.file { display: inline-block; cursor: pointer; }
+.file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file:focus-within { outline: 2px solid var(--game, var(--accent)); outline-offset: 3px; }
+
+/* action buttons at the table */
+.big { display: grid; grid-template-columns: auto auto; column-gap: 14px; align-items: center; min-width: 170px; padding: 11px 24px; font-size: 15px; text-align: left; margin: 0; }
+.big span { font-weight: 600; }
+.big small { grid-column: 1; font-weight: 400; font-size: 13px; opacity: .85; }
+.big small:empty { display: none; }
+.big kbd { grid-column: 2; grid-row: 1 / span 2; font: 600 13px var(--sans); border: 1px solid currentColor; border-radius: 8px; padding: 1px 7px; opacity: .7; }
+.secondary.big { color: var(--text); margin: 0; padding: 11px 24px; }
+#actions button, #pr-actions button { text-transform: none; }
+
+/* pills and segmented tracks */
+.pills { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 0 10px; padding: 4px; width: fit-content; max-width: 100%; background: var(--seg); border: 1px solid var(--line); border-radius: 26px; }
+.pill { padding: 6px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel2); color: var(--text); font-size: 13px; }
+.pills .pill { border-color: transparent; background: transparent; }
+.pills .pill:hover:not([aria-pressed=true]) { background: var(--panel2); }
+/* the game picker: one capsule, the games in labelled groups */
+#variant-picker.pills { border-radius: 18px; gap: 2px 14px; align-items: center; width: 100%; box-sizing: border-box; }
+.pickgroup { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+.pickgroup-label { padding: 0 4px 0 8px; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+#variant-picker .pill { padding: 2px 9px; font-size: 13px; }
+.pine-betting { display: inline-flex; gap: 1px; margin-left: 4px; padding: 1px; border: 1px solid var(--line); border-radius: 999px; }
+#variant-picker .pine-betting .pill { padding: 0 7px; font-size: 11px; line-height: 20px; }
+.pickgroup { flex: 0 0 auto; max-width: 100%; }
+
+.pill[aria-pressed=true] { background: var(--game); color: var(--game-ink); border-color: transparent; font-weight: 600; box-shadow: 0 2px 8px color-mix(in srgb, var(--game) 45%, transparent); }
+.sizing .pill:hover:not([aria-pressed=true]) { border-color: color-mix(in srgb, var(--text) 38%, transparent); }
+.sizing { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; font-size: 13px; color: var(--muted); }
+.sizing input[type=range] { flex: 1 1 180px; max-width: 320px; margin: 0; padding: 0; }
+.sizing input[type=number] { width: 92px; margin: 0; padding: 6px 12px; }
+.sizing .stepper { min-width: 34px; padding-inline: 0; font-size: 16px; line-height: 1; font-weight: 600; }
+.card-toggle { font: 600 15px var(--display); min-width: 48px; }
+.card-toggle[aria-pressed=true] { background: var(--bad); color: var(--bg); }
+#policy-table .pills { margin-top: 14px; }
+#variant-picker { margin-bottom: 8px; }
+
+/* ---- results, tables, strategy ---- */
+.result { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 14px; color: var(--muted); font-size: 13px; }
+.result strong { display: block; font: 400 36px/1.1 var(--display); color: var(--text); margin-bottom: 4px; }
+.empty, .fine { color: var(--muted); font-size: 13px; }
+.mono { font: 12px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--muted); overflow-wrap: anywhere; }
+.verdict { color: var(--text); font-size: 15px !important; }
+:is(p, li, td) { overflow-wrap: anywhere; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 20px; }
+th, td { padding: 11px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+th { color: var(--muted); font-weight: 400; }
+#policy-table { overflow-x: auto; }
+.strategy th:first-child { width: 30%; color: var(--text); }
+.strategy td { vertical-align: top; }
+.prob { display: grid; grid-template-columns: 44px 1fr 40px; gap: 8px; align-items: center; padding: 2px 0; }
+.prob progress { width: 100%; margin: 0; }
+.prob span:last-child { text-align: right; color: var(--text); }
+#tally { color: var(--text); font-size: 15px; margin-top: 22px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+#rules-result ol { color: var(--text); font-size: 15px; line-height: 1.7; }
+
+/* ---- experiments ---- */
+.run { padding: 20px 22px; margin: 10px 0; background: var(--panel); backdrop-filter: var(--glass); border: 1px solid var(--line); border-radius: 22px; }
+.run h2 { font-size: 18px; margin-bottom: 6px; overflow-wrap: anywhere; }
+.run p { margin: 4px 0; }
+.run details { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.run button { margin-right: 10px; }
+summary { cursor: pointer; }
+.replay-nav { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 14px 0; }
+.replay-nav.center { justify-content: center; }
+.replay-nav input { width: 110px; margin: 0 6px; }
+.replay-nav label { display: flex; align-items: center; }
+.replay-nav select { width: auto; margin: 0 0 0 6px; padding: 6px 12px; }
+.replay-nav .secondary { margin: 0; }
+#replay-events { font-size: 15px; line-height: 2; color: var(--text); }
+
+/* ---- play ---- */
+.playbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin: 0 0 10px; }
+#variant-summary { flex: 1 1 320px; min-width: 0; margin: 0; }
+.sizepick { flex: none; align-items: center; margin: 0; padding: 2px; gap: 2px; }
+.sizepick .pill { padding: 3px 10px; }
+.sizepick .pill:disabled { opacity: .45; cursor: not-allowed; }
+.sizepick-label { padding: 0 6px 0 10px; font-size: 12px; color: var(--muted); }
+.seat-styles { margin: 0 0 10px; gap: 8px; }
+#ring-about.error { color: var(--bad); }
+.scoreboard { display: flex; gap: 8px; flex: none; }
+.scoreboard div { display: flex; align-items: baseline; gap: 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel2); padding: 3px 14px; }
+.scoreboard [hidden] { display: none; }
+.scoreboard small { font-size: 13px; color: var(--muted); }
+.scoreboard strong { font: 400 18px/1.3 var(--display); }
+.scoreboard .up, #hand-equity .up, .pr-result .up { color: var(--good); }
+.scoreboard .down, #hand-equity .down, .pr-result .down { color: var(--bad); }
+/* One table shape everywhere (Play, tournaments, Design, Hands replay and practice): width / height. */
+:root { --table-ratio: 1.65; }
+.felt { position: relative; background: none; border: 0; padding: 0; text-align: center; margin: 30px auto 0; max-width: 1000px; }
+.play .felt { margin-top: 0; }
+.felt.ring { margin-top: 0; }
+#table, #ring-play { display: block; width: 100%; height: 580px; }
+#table[hidden], #ring-play[hidden] { display: none; }
+#table.picking { cursor: pointer; }
+#ring { display: block; width: 100%; height: 600px; }
+#hand-history { text-align: center; color: var(--text); font-size: 18px !important; min-height: 28px; margin: 14px 0 6px; }
+#hand-history.error { color: var(--bad); }
+#actions, #pr-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 12px 0; min-height: 66px; }
+#pr-actions .sizing { flex-basis: 100%; }
+#pr-actions:empty { min-height: 0; margin: 0; }
+#payoff:empty { display: none; }
+.read { text-align: center; margin: 0 0 6px; font-size: 15px !important; color: var(--muted); }
+.read span { display: block; }
+.read:empty { display: none; }
+.playfoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+.settings { position: relative; font-size: 13px; color: var(--muted); }
+.settings summary { display: flex; align-items: center; height: 28px; }
+.settings-body { padding-top: 6px; }
+.settings-body .fields { margin: 6px 0 10px; }
+#stack-chips { margin: 0 0 8px; }
+#stakes-note.error { color: var(--bad); }
+#opponent-about { margin: 0 0 10px; }
+#play-rules { margin-left: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- hand library ---- */
+#hand-message { min-height: 22px; color: var(--muted); font-size: 15px; }
+#hand-message.error { color: var(--bad); }
+.hand-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 14px 0 24px; }
+.hand-card { text-align: left; background: var(--panel); backdrop-filter: var(--glass); border: 1px solid var(--line); color: var(--text); padding: 16px 18px; border-radius: 22px; }
+.hand-card strong { display: block; font: 400 18px/1.25 var(--display); margin-bottom: 4px; }
+.hand-card small { color: var(--muted); font-size: 13px; }
+.hand-card:hover { border-color: color-mix(in srgb, var(--text) 38%, transparent); }
+.hand-card[aria-current=true] { border-color: var(--game); box-shadow: 0 0 0 1px var(--game); }
+#hand-title { font-size: 36px; line-height: 1.1; }
+.streets { display: flex; flex-wrap: wrap; gap: 2px; margin: 14px 0; padding: 4px; width: fit-content; max-width: 100%; background: var(--seg); border: 1px solid var(--line); border-radius: 26px; }
+.street { display: inline-flex; align-items: baseline; gap: 8px; background: transparent; border: 0; color: var(--text); padding: 6px 16px; border-radius: 999px; }
+.street span { font-size: 13px; }
+.street strong { font: 400 18px/1 var(--display); }
+.street:hover:not(.current) { background: var(--panel2); }
+.street.current { background: var(--game); color: var(--game-ink); font-weight: 600; box-shadow: 0 2px 8px color-mix(in srgb, var(--game) 45%, transparent); }
+#hand-note { text-align: center; color: var(--text); font-size: 18px !important; min-height: 28px; margin: 16px 0 8px; }
+.viewer-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; margin-top: 18px; }
+.hand-log { margin: 0; padding-left: 26px; max-height: 260px; overflow: auto; font-size: 13px; color: var(--muted); }
+.log-line { background: transparent; color: var(--muted); text-align: left; padding: 4px 10px; width: 100%; font-size: 13px; border-radius: 10px; }
+.log-line:hover { color: var(--text); background: var(--panel2); }
+.log-line.current { color: var(--text); font-weight: 600; background: color-mix(in srgb, var(--game) 16%, var(--panel2)); }
+#hand-equity .prob { grid-template-columns: 110px 1fr 52px; }
+#hand-equity .prob span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.photo { margin: 0 0 20px; }
+.photo img { max-width: 220px; max-height: 320px; border: 1px solid var(--line); border-radius: 14px; cursor: zoom-in; display: block; }
+.photo.large img { max-width: 100%; max-height: none; cursor: zoom-out; }
+#hand-editor summary { cursor: pointer; font-size: 18px; }
+#hand-editor label { margin-top: 14px; }
+#hand-editor h3 { margin-top: 20px; }
+.player-row { display: grid; grid-template-columns: 62px 1.2fr .8fr 1.6fr auto; gap: 8px; align-items: center; margin: 6px 0; }
+.player-row input { margin: 0; }
+.player-row .pos { font: 600 13px var(--sans); color: var(--muted); }
+
+/* ---- practise a saved hand ---- */
+.practice-setup { margin: 18px 0 6px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel2); }
+.practice-setup p { margin: 0 0 4px; }
+.practice-setup .buttons { gap: 12px; }
+.practice { margin: 10px 0 6px; text-align: center; }
+#pr-status { color: var(--text); font-size: 18px !important; min-height: 24px; margin: 4px 0 8px; }
+#pr-status.error { color: var(--bad); }
+#pr-mode { margin: 6px 0; }
+.pr-result { margin: 10px auto; max-width: 720px; }
+.pr-result p { margin: 4px 0; font-size: 15px; }
+#pr-end { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 12px 0; }
+#pr-end[hidden] { display: none; }
+
+/* ---- Play fits the window: windows at least 900 x 620 show the whole table without scrolling ----
+   The page is a column the height of the window; the table takes whatever the rest leaves.
+   Smaller windows keep the normal scrolling page with a fixed-height table. */
+@media (min-width: 900px) and (min-height: 620px) {
+  body[data-tab=play] { height: 100dvh; min-height: 0; display: flex; flex-direction: column; }
+  body[data-tab=play] .topbar { flex: none; }
+  body[data-tab=play] main { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; padding: 12px 28px; }
+  body[data-tab=play] #notice, body[data-tab=play] footer { display: none; }
+  #play:not([hidden]) { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .panel.play { flex: 1 1 auto; min-height: 0; max-height: 1120px; margin: 0; padding: 14px 18px; display: flex; flex-direction: column; }
+  .play #variant-picker { flex: none; margin-bottom: 8px; flex-wrap: wrap; }          /* the groups wrap onto two or three rows, never scroll */
+  .play #variant-picker .pill { flex: none; }
+  .playbar { flex: none; flex-wrap: wrap; margin: 0 0 10px; }          /* wraps only when the summary would be squeezed below its floor (below): it then takes a row of its own */
+  #variant-summary { flex: 1 1 0; min-width: 24ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }          /* 24ch holds "Ante 1 · button blind 2": the stakes are never cut to "A…" */
+  .play .felt { flex: 1 1 auto; min-height: 260px; max-height: 780px; width: auto; max-width: 100%; aspect-ratio: var(--table-ratio); align-self: center; margin: 0 auto; }
+  #table, #ring-play { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* fixed-height rows below the table, so nothing moves while a hand is played */
+  #hand-history { flex: none; height: 28px; margin: 10px 0 2px; font-size: 17px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #payoff { flex: none; display: block; height: 42px; margin: 0 0 6px; overflow: hidden; line-height: 1.4; font-size: 14px !important; }
+  #payoff:empty { display: block; }
+  #actions { flex: none; height: 112px; align-content: flex-start; margin: 0 0 4px; gap: 8px 12px; }
+  .sizing { gap: 6px 8px; }
+  .playfoot { flex: none; margin-top: 8px; padding-top: 8px; }
+  .settings-body { position: absolute; left: 0; bottom: calc(100% + 10px); z-index: 30; box-sizing: border-box; width: min(440px, calc(100vw - 48px)); max-height: 70vh; overflow: auto;
+    padding: 12px 14px; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(22px) saturate(1.2); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 50px rgba(31,27,46,.16); }
+  .settings-body .fields { grid-template-columns: 1fr; gap: 10px; }
+  .settings-body .seat-styles { grid-template-columns: 1fr 1fr; gap: 8px; }
+}
+/* very short windows (620 to 699 px): the picker is one scrolling row, so the table and the discard row keep their room */
+@media (min-width: 900px) and (min-height: 620px) and (max-height: 699px) {
+  .play #variant-picker { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .play #variant-picker::-webkit-scrollbar { display: none; }
+  .play .felt { min-height: 176px; }                /* the table gives up a little height here so the page still fits without scrolling */
+}
+/* short windows (up to 859 px: 800 px tall windows grew past the page with the roomy chrome): tighter bar and chrome so the table keeps its room */
+@media (min-width: 900px) and (min-height: 620px) and (max-height: 859px) {
+  body[data-tab=play] .topbar { top: 8px; margin-top: 8px; padding: 3px 8px 3px 20px; gap: 8px; }
+  body[data-tab=play] .topbar nav a { padding: 5px 16px; }
+  body[data-tab=play] .topbar.nav-row { padding: 3px 8px 3px 14px; row-gap: 2px; }          /* a bar that had to wrap (900 to 1100 wide) is two tight rows here */
+  body[data-tab=play] .topbar.nav-row nav.nav-slide a { padding-top: 5px; padding-bottom: 5px; }
+  body[data-tab=play] #theme-toggle { width: 34px; height: 34px; }
+  body[data-tab=play] main { padding: 8px 28px 8px; }
+  .panel.play { padding: 8px 14px; border-radius: 18px; }
+  .play #variant-picker { margin-bottom: 6px; padding: 2px 4px; row-gap: 0; column-gap: 10px; }          /* twenty-odd games in four rows: tight pills keep the page fitting with a strip under it */
+  .play #variant-picker .pill { padding: 0 7px; font-size: 12.5px; line-height: 20px; }
+  .play #variant-picker .pine-betting .pill { padding: 0 6px; font-size: 11px; line-height: 18px; }
+  .pickgroup-label { font-size: 10px; }
+  .playbar { margin-bottom: 6px; }
+  .scoreboard div { padding: 1px 12px; }
+  #hand-history { height: 24px; margin: 6px 0 0; font-size: 15px !important; }
+  #payoff { height: 36px; margin-bottom: 4px; font-size: 13px !important; }
+  #actions { height: 76px; gap: 6px 10px; }
+  .big { padding: 6px 20px; min-width: 150px; }
+  .big small { display: none; }
+  .secondary.big { padding: 6px 20px; }
+  .sizing .pill { padding: 3px 10px; }
+  .sizing input[type=number] { padding: 3px 10px; }
+  .card-toggle { font-size: 14px; }
+  .playfoot { margin-top: 4px; padding-top: 6px; }
+}
+@media (min-width: 900px) and (max-width: 1100px) {
+  main { padding-left: 14px; padding-right: 14px; }
+  .topbar { width: calc(100% - 28px); }
+  .play #variant-picker .pill { padding-left: 8px; padding-right: 8px; font-size: 12px; }
+}
+
+/* ---- footer ---- */
+footer { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-top: 40px; padding: 16px 24px; color: var(--muted); font-size: 13px; background: var(--panel); backdrop-filter: var(--glass); border: 1px solid var(--line); border-radius: 22px; }
+
+/* ---- keyboard and pointer extras ---- */
+@media (max-width: 1050px) {
+  .grid, .viewer-grid { grid-template-columns: 1fr; }
+  .hero-cards { display: none; }
+  .fields.four { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .topbar { width: calc(100% - 28px); margin-top: 10px; top: 10px; gap: 8px; padding: 6px 6px 6px 14px; }
+  .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .brand-mark { font-size: 28px; }
+  .topbar nav a { padding: 7px 14px; }
+  main { padding: 0 18px 18px; }
+  h1 { font-size: 36px; }
+  h2 { font-size: 24px; }
+  #hand-title { font-size: 24px; }
+  .panel { padding: 18px; border-radius: 18px; }
+  .metrics { grid-template-columns: 1fr; }
+  .metrics article { border-right: 0; border-bottom: 1px solid var(--line); padding: 16px 18px; }
+  .fields, .fields.three, .fields.four, #train-form .fields { grid-template-columns: 1fr; }
+  footer { display: block; }
+  footer span { display: block; }
+  #table, #ring-play { height: 500px; }
+  #ring { height: 520px; }
+  .scoreboard { flex: 1 1 100%; gap: 6px; flex-wrap: wrap; }
+  .scoreboard div { flex: 1 1 28%; min-width: 0; justify-content: center; gap: 5px; padding: 3px 6px; }
+  .scoreboard strong { font-size: 16px; }
+  .big { min-width: 0; flex: 1 1 130px; border-radius: 28px; }
+  .big kbd { display: none; }
+  .strategy th:first-child { width: auto; }
+  .prob { grid-template-columns: 36px 1fr 34px; gap: 4px; }
+  .strategy th, .strategy td { padding: 8px 4px; }
+  .player-row { grid-template-columns: 52px 1fr 1fr; }
+  .player-row input:nth-of-type(3) { grid-column: 2 / 4; }
+  .player-row button { grid-column: 2 / 4; justify-self: start; }
+}
+
+/* Between a phone and a wide desktop the row above the table has no room for all five score pills: keep hands, net bb and bb/100
+   (won and net chips are on the Hands tab and the HUD), and never let the row push the page sideways. */
+@media (min-width: 721px) and (max-width: 1260px) {
+  .scoreboard { flex: 0 1 auto; min-width: 0; flex-wrap: wrap; row-gap: 4px; }
+  .scoreboard div:has(#score-won), .scoreboard div:has(#score-net) { display: none; }
+}

@@ -1,0 +1,43 @@
+/* Chess-clock tables (clockui.js, ringplay.js, ring.js): the settings, your big clock beside the action buttons, the pause veil. */
+.clock-rules { margin: 6px 0 2px; font-size: 13px; }
+.clock-rules summary { cursor: pointer; color: var(--muted); }
+.clock-rules h4 { margin: 8px 0 2px; font-size: 13px; }
+.clock-rules ul { margin: 2px 0 6px 18px; padding: 0; }
+.clock-rules li { margin: 2px 0; }
+.clock-rules .tag-undecided { display: inline-block; margin-right: 4px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; color: var(--muted); }
+
+.clock-bar { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 4px 0; }
+.clock-bar[hidden] { display: none; }
+.hero-clock { display: inline-flex; align-items: baseline; gap: 8px; padding: 4px 14px; border: 2px solid var(--line); border-radius: 12px; background: var(--panel2); }
+.hero-clock small { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.hero-clock strong { font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hero-clock.running { border-color: var(--accent); }
+.hero-clock.low { border-color: var(--bad); border-style: dashed; }
+.hero-clock.low strong { color: var(--bad); }
+.hero-clock.snap { border-color: var(--gold); border-style: double; border-width: 4px; }
+.hero-clock.snap strong { color: var(--gold); }
+.hero-clock.paused { opacity: .6; }
+.clock-flag { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--bad); color: #fff; }
+.hero-clock.snap .clock-flag { background: var(--gold); color: #1b1330; }
+
+.pause-veil { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  background: color-mix(in srgb, var(--bg) 96%, transparent); border-radius: 22px; text-align: center; }
+.pause-veil[hidden] { display: none; }
+.pause-veil p { margin: 0; }
+.pause-veil strong { font-size: 22px; }
+
+.clock-note { margin: 4px 0; font-size: 13px; }
+.sp-pace[hidden] { display: none; }
+
+.clock-bar { position: absolute; right: 4px; bottom: 2px; margin: 0; z-index: 3; flex-direction: column; align-items: flex-end; gap: 4px; }
+.hero-clock { padding: 2px 12px; }
+.hero-clock strong { font-size: 26px; }
+@media (max-width: 520px) {
+  .hero-clock strong { font-size: 24px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-clock.running:not(.low):not(.snap) { transition: border-color .2s; }
+}
+body.table-paused #ring-play, body.table-paused #solver, body.table-paused #study, body.table-paused #payoff, body.table-paused #actions,
+body.table-paused #hand-history, body.table-paused #cardsup-banner, body.table-paused .seat-layer { visibility: hidden; }
+#clock-log { max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin: 0; }

@@ -1,0 +1,44 @@
+/* The short-stack trainer of the Solver tab (pftrainer.js). Reuses the ICM tools' layout (.icm) and the push/fold tiles (.pf-tile). */
+.pft .pft-setup { display: grid; gap: 12px; margin: 12px 0; }
+.pft .pft-fields { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.pft .pft-fields label, .pft .pft-wide { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.pft .pft-fields input, .pft .pft-fields select { min-width: 84px; max-width: 150px; }
+.pft .pft-wide textarea { width: 100%; box-sizing: border-box; font: 14px/1.4 var(--sans); }
+.pft .pft-group { margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.pft .pft-group legend { padding: 0 6px; color: var(--muted); font-size: 13px; }
+.pft .pft-note { padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--panel2); border-radius: 8px; }
+.pft .pft-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+.pft .pft-actions button { min-width: 110px; }
+.pft .pft-error, .pft .error { color: var(--bad); }
+.pft .pft-progress { font-size: 13px; color: var(--muted); }
+.pft .pft-prompt { font: 400 24px/1.25 var(--display); margin: 6px 0 10px; }
+.pft .pft-cards { display: flex; gap: 10px; margin: 8px 0; }
+.pft .pft-card { display: inline-grid; place-items: center; min-width: 64px; height: 88px; padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); font: 600 34px/1 var(--sans); color: var(--text); box-shadow: 0 3px 10px color-mix(in srgb, var(--text) 14%, transparent); }
+.pft .pft-suit-h, .pft .pft-suit-d { color: var(--bad); }
+.pft .pft-seats { border-collapse: collapse; margin: 8px 0; font-size: 14px; }
+.pft .pft-seats th, .pft .pft-seats td { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: left; font-variant-numeric: tabular-nums; }
+.pft .pft-seats th { color: var(--muted); font-weight: 600; font-size: 12px; }
+.pft .pft-seats td.num { text-align: right; }
+.pft .pft-seats tr.pft-hero td { font-weight: 700; background: var(--panel2); }
+.pft .pft-seats tr.pft-shover td:last-child { color: var(--accent); }
+.pft .pft-answers { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+.pft .pft-answers button { min-width: 120px; font-size: 18px; padding: 10px 18px; }
+.pft .pft-answers button[aria-pressed=true] { outline: 3px solid var(--accent); }
+.pft .pft-verdict { padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel2); margin: 10px 0; }
+.pft .pft-verdict.good { border-color: var(--good); }
+.pft .pft-verdict.mixed { border-color: var(--gold); }
+.pft .pft-verdict.bad { border-color: var(--bad); }
+.pft .pft-verdict strong { display: block; font: 400 22px/1.2 var(--display); margin-bottom: 4px; }
+.pft .pft-verdict p { margin: 4px 0; }
+.pft .pft-charts { display: grid; grid-template-columns: repeat(2, minmax(260px, 1fr)); gap: 16px; margin: 12px 0; align-items: start; }
+.pft .pft-chart { margin: 0; }
+.pft .pft-chart figcaption { font-size: 13px; color: var(--muted); margin-bottom: 6px; min-height: 3.2em; }
+.pft .pft-mine { outline: 3px solid var(--gold); outline-offset: -3px; position: relative; z-index: 1; }
+.pft .pft-pick { margin-top: 8px; font-size: 13px; }
+.pft .pft-table { border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+.pft .pft-table th, .pft .pft-table td { padding: 5px 10px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+.pft .pft-table th:first-child, .pft .pft-table td:first-child { text-align: left; }
+.pft .pft-table th { color: var(--muted); font-weight: 600; font-size: 12px; }
+.pft .pft-try { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--line); }
+.pft .pft-runs { margin: 8px 0; padding-left: 18px; font-size: 13px; }
+@media (max-width: 760px) { .pft .pft-charts { grid-template-columns: 1fr; } .pft .pft-card { min-width: 54px; height: 76px; font-size: 28px; } }

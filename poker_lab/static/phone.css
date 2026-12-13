@@ -1,0 +1,217 @@
+/* Phone pass (docs/PHONE_PASS_SPEC.md): cross-feature rules for a phone's width, loaded last. Feature-specific phone rules live in
+   the feature's own stylesheet; this file holds the header, the Play page's fit and anything that touches several features.
+   Everything is inside max-width queries, so no desktop layout changes. */
+/* ---- the header: wherever the bar cannot hold the section bar and the buttons on one line (a phone, a phone turned sideways, and in
+   server mode with its account button, any window under 1240 px) the section bar gets a whole row of its own with its two pads and
+   the buttons wrap, so nothing is squeezed to a sliver or hangs off the rounded end. Under 900 px (and on a landscape phone) the
+   bar also scrolls away with the page, so it never covers the table or its buttons. ---- */
+@media (max-width: 899px), (pointer: coarse) and (max-height: 520px) {
+  .topbar { position: relative; top: 0; flex-wrap: wrap; justify-content: flex-start; row-gap: 6px; padding: 6px 8px 6px 14px; border-radius: 26px; }
+  .topbar nav { order: 9; flex: 1 1 100%; margin: 0; }
+  .topbar nav.nav-slide a { padding-top: 9px; padding-bottom: 9px; }
+  .nav-pad { position: sticky; width: 40px; background: color-mix(in srgb, var(--bg) 88%, transparent); }       /* the pads stay at the two ends while the words scroll under them */
+  .nav-pad[data-dir="-1"] { left: 0; }
+  .nav-pad[data-dir="1"] { right: 0; }
+  .brand { min-height: 40px; min-width: 40px; justify-content: center; }
+  .goals-ring { min-width: 40px; min-height: 40px; justify-content: center; }
+  .hud-chip { min-height: 40px; min-width: 40px; justify-content: center; align-items: center; padding: 0 12px; }
+  .news-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 6px; }
+  #report-open { min-height: 40px; margin: 0 0 0 auto; }
+  #thought-open { min-height: 40px; margin: 0; }
+  .account-menu { flex: 1 1 110px; min-width: 0; max-width: 100%; }          /* beside "Send a thought" on the second row; a long name is cut with an ellipsis, the whole name is in the menu */
+  .account-menu > button { min-height: 40px; max-width: 100%; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #notice { margin-top: 14px; }
+  body[data-tab=play] #notice { display: none; }
+}
+
+
+@media (max-width: 1240px) {            /* server mode: the account button and "Send a thought" join the bar, so it needs the second row sooner */
+  html[data-mode="server"] .topbar { flex-wrap: wrap; justify-content: flex-start; row-gap: 6px; padding: 6px 8px 6px 14px; border-radius: 26px; }
+  html[data-mode="server"] .topbar nav { order: 9; flex: 1 1 100%; margin: 0; }
+  html[data-mode="server"] .topbar nav.nav-slide a { padding-top: 9px; padding-bottom: 9px; }
+  html[data-mode="server"] .nav-pad { position: sticky; width: 40px; background: color-mix(in srgb, var(--bg) 88%, transparent); }
+  html[data-mode="server"] .nav-pad[data-dir="-1"] { left: 0; }
+  html[data-mode="server"] .nav-pad[data-dir="1"] { right: 0; }
+  html[data-mode="server"] .account-menu { flex: 0 1 auto; min-width: 0; max-width: 100%; }
+  html[data-mode="server"] .account-menu > button { max-width: 100%; }
+  html[data-mode="server"] #report-open { margin: 0 0 0 auto; }
+}
+
+/* Wherever the bar's content does not fit on one row, whatever the window width: navslide.js measures the bar and puts nav-row on it
+   (the same two-row layout as above, for desktop widths too), so a section name is never clipped. */
+.topbar.nav-row { flex-wrap: wrap; justify-content: flex-start; row-gap: 6px; padding: 6px 8px 6px 14px; border-radius: 26px; }
+.topbar.nav-row nav { order: 9; flex: 1 1 100%; margin: 0; }
+.topbar.nav-row nav.nav-slide a { padding-top: 9px; padding-bottom: 9px; }
+.topbar.nav-row .account-menu { flex: 0 1 auto; min-width: 0; max-width: 100%; }
+.topbar.nav-row .account-menu > button { max-width: 100%; }
+.topbar.nav-row #report-open { margin: 0 0 0 auto; }
+
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  /* ---- Play: the pickers are one scrolling row each (with a fade at the edge as the hint), the score pills one tidy row, the
+     table a little shorter, so the felt, the status line and the action buttons fit one screen ---- */
+  .play { padding: 12px; }
+  .play #variant-picker, .play .sizepick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 8px; border-radius: 26px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+  .play #variant-picker::-webkit-scrollbar, .play .sizepick::-webkit-scrollbar { display: none; }
+  .play #variant-picker { gap: 2px 10px; }
+  .play .sizepick { width: 100%; }
+  .pickgroup { flex-wrap: nowrap; max-width: none; }
+  .pickgroup-label { font-size: 12px; white-space: nowrap; }
+  .pine-betting { flex: none; }                 /* the NL / PL / Limit toggle stays beside the three Pineapple pills and never shrinks */
+  .play #variant-picker .pill, .play .sizepick .pill, .play .sizepick-label { flex: none; white-space: nowrap; min-height: 40px; min-width: 40px; justify-content: center; padding: 0 12px; font-size: 14px; display: inline-flex; align-items: center; }
+  .playbar { gap: 4px 8px; margin-bottom: 6px; }
+  #variant-summary { flex-basis: 100%; font-size: 13px; line-height: 1.35; }
+  .playhist { flex: 1 1 100%; justify-content: flex-end; }
+  .playhist .small { min-height: 40px; padding: 0 14px; }
+  .scoreboard { gap: 4px; flex-wrap: nowrap; }
+  .scoreboard div { flex: 1 1 0; flex-direction: column; align-items: center; gap: 0; padding: 2px 2px; border-radius: 14px; }
+  .scoreboard small { font-size: 12px; line-height: 1.2; white-space: nowrap; }
+  .scoreboard strong { font-size: 16px; line-height: 1.2; }
+  .scoreboard div:has(#score-won), .scoreboard div:has(#score-net) { display: flex; }
+  #table { height: 460px; }
+  #ring-play { height: 440px; }
+  #ring { height: 440px; }
+  #hand-history { font-size: 16px !important; margin: 8px 0 4px; min-height: 24px; }
+  #actions { gap: 8px; margin: 6px 0; min-height: 0; }
+  .big { min-width: 0; flex: 1 1 140px; min-height: 56px; padding: 8px 16px; column-gap: 8px; }
+  .big small { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  #deal small { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }      /* the Deal button's game caption ("Short Deck (6+) Hold'em") wraps instead of being cut */
+  /* three or more answers (Fold, Call, Raise): one row, the one-line hints step aside so the bet-size row still fits the screen */
+  #actions:has(.big:nth-child(3)) .big { flex: 1 1 0; min-height: 48px; padding: 6px 8px; justify-content: center; text-align: center; }
+  #actions:has(.big:nth-child(3)) .big small { display: none; }
+  #payoff { font-size: 14px !important; margin-bottom: 2px; }
+  .sizing { gap: 6px; }
+  .sizing .pill { padding: 0 8px; font-size: 13px; }
+  .sizing .pill, .sizing .stepper { min-height: 40px; }
+  .sizing .stepper { min-width: 40px; }
+  .sizing input[type=range] { flex: 1 1 120px; min-width: 100px; min-height: 40px; }
+  .sizing input[type=number] { min-height: 40px; width: 84px; font-size: 16px; }
+  .card-toggle { min-height: 44px; }
+  .settings summary { min-height: 40px; }
+  .rules-pill { min-height: 40px; }
+
+  /* ---- Learn: the four dealt cards come back, small, under the headline (they stay tappable) ---- */
+  .hero { flex-direction: column; align-items: stretch; gap: 0; padding-bottom: 12px; }
+  .hero-cards { display: block; width: min(300px, 82%); max-width: none; margin: 4px auto 0; }
+
+  /* ---- the between-hands quiz card (its own stylesheet belongs to another change, so the phone rules are here): the card shows all
+     its answers and the page scrolls, instead of a 230 px box with the answers cut off; answers are full-size tap targets ---- */
+  .play .rq-card { max-height: none; overflow: visible; }
+  .rq-options { grid-template-columns: 1fr 1fr; }
+  .rq-options button { min-height: 44px; font-size: 15px; }
+  .rq-options kbd, .rq-detail, .rq-fine, .rq-note, .rq-kind { font-size: 12px; }
+  .rq-options kbd { display: none; }
+  #rq-card .rq-actions button, #rq-card .rq-actions .secondary, #rq-skip, #rq-next, #rq-answer { min-height: 44px; padding: 0 18px; }
+
+  /* ---- Table settings and the other panels' small buttons: full-size taps, selects and fields easy to hit ---- */
+  .settings-body .small, .settings-body .secondary, .settings-body .primary, .settings-body .pill, .hist-buttons .small { min-height: 40px; padding-top: 0; padding-bottom: 0; }
+  .settings-body select, .settings-body input[type=number], .settings-body input[type=text] { min-height: 40px; }
+  .linkbtn { min-height: 40px; }
+  .tag-undecided, .pickgroup-label { font-size: 12px; }
+  /* text floor: nothing under 12 px on a phone */
+  .tourney-pick small, .tourney-strip, .tourney-banner-lead, .tourney-mix-text small, .tp-key, .mix-strip, .mark-spot kbd, .hero-clock small { font-size: 12px; }
+  .clock-rules .tag-undecided { font-size: 12px; }
+}
+
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  /* ---- Hands: the replay's step buttons, the editor and the library's own buttons are full-size taps ---- */
+  .replay-nav button, #hand-first, #hand-prev, #hand-play, #hand-next, #hand-last, #hand-speed, #hand-new, #share-read, #share-url, .src-switch .pill,
+  #ed-check, #ed-save, #ed-add-player, .row-remove, #ed-hero, .rail-add .secondary { min-height: 40px; }
+  .row-remove { min-width: 40px; }
+  .hand-editor input:not([type=checkbox]), .hand-editor select, #hand-editor input:not([type=checkbox]), #hand-editor select { min-height: 40px; }
+  .tr-details summary, .hm-beats summary, #hm-beats-block summary { min-height: 40px; display: list-item; padding-top: 8px; }
+}
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  /* ---- every page: the small buttons, pills, selects and text fields are full-size taps ---- */
+  main button.small, main .pill, main select, main input[type=text], main input[type=search], main input[type=number], main input[type=email], main input[type=url], main input[type=date] { min-height: 40px; }
+  main button.small { padding-top: 0; padding-bottom: 0; }
+  .jr-marker { font-size: 12px; }
+}
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  /* ---- nothing sticks over the page: the Solver tab's section bar (it is five rows tall on a phone), the tutorial's return bar and the Design side panel scroll with the page ---- */
+  .solver-nav, .tour-return { position: static; }
+  .dz-side { position: static; max-height: none; overflow: visible; }
+  .solver-nav a, .solver-nav button { min-height: 40px; display: inline-flex; align-items: center; }
+  .solver-nav-label, .hg-name { font-size: 12px; }
+}
+
+/* ---- a phone turned sideways: the table on the left, what you answer with on the right, so a hand is played without the buttons
+   being a screen away (the page still scrolls past the pickers above) ---- */
+@media (pointer: coarse) and (max-height: 520px) and (min-width: 560px) {
+  .play .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; align-items: start; }
+  .play .stage > * { grid-column: 2; }
+  .play .stage > #tourney-strip { grid-column: 1 / -1; grid-row: 1; }
+  .play .stage > .felt { grid-column: 1; grid-row: 2 / span 12; }
+  .play .stage > .sr-only { grid-column: 1; }
+  #table, #ring-play { height: min(360px, calc(100vh - 24px)); }
+  #hand-history { margin: 0 0 4px; text-align: left; }
+  .play:has(#rq-card:not([hidden])) .stage > .felt { grid-row: 2 / span 12; }
+}
+
+/* ---- second phone pass ---- */
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  /* a tick box or a radio button in the settings sheet, the mix builder and the tournament lobby: the whole row is the tap (40 px tall), the box itself is bigger */
+  .settings-body label:has(> input[type=checkbox]), .settings-body label:has(> input[type=radio]),
+  #mix-editor label:has(> input[type=checkbox]), #mix-editor label:has(> input[type=radio]),
+  #tourney-box label:has(> input[type=checkbox]), #tourney-box label:has(> input[type=radio]) { min-height: 40px; align-items: center; padding-top: 4px; padding-bottom: 4px; box-sizing: border-box; }
+  .settings-body input[type=checkbox], .settings-body input[type=radio], #mix-editor input[type=checkbox], #mix-editor input[type=radio],
+  #tourney-box input[type=checkbox], #tourney-box input[type=radio] { width: 24px; height: 24px; min-width: 24px; flex: none; margin-top: 0; }
+  /* a select takes the whole row, shows its chosen caption in full on as many lines as it needs (Chrome's customisable select), and where that is not
+     available the cut is at least marked with dots */
+  main select { width: 100%; max-width: 100%; box-sizing: border-box; text-overflow: ellipsis; }
+}
+@supports (appearance: base-select) {
+  @media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+    main select { appearance: base-select; field-sizing: fixed; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: auto; white-space: normal; text-align: left; line-height: 1.3; padding-top: 8px; padding-bottom: 8px; }
+    main select::picker(select) { appearance: base-select; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 4px; max-height: 60vh; }
+    main select option { white-space: normal; min-height: 40px; display: flex; align-items: center; padding: 6px 10px; border-radius: 8px; }
+    main select option:checked { font-weight: 600; }
+    main select::picker-icon { font-size: 11px; color: var(--muted); flex: none; }
+  }
+}
+@media (max-width: 1240px) {
+  /* signed in with a long name: the account button shares the second row with Report and Send a thought and shortens the name with dots, so the header is three rows */
+  html[data-mode="server"] .account-menu { flex: 1 1 110px; min-width: 0; }
+  html[data-mode="server"] .account-menu > button { max-width: 100%; }
+}
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  /* "How counted", "What do these words mean" and the other disclosure lines are full-size taps; the Rules page's game list too */
+  main details > summary { min-height: 40px; box-sizing: border-box; display: list-item; padding-top: 9px; padding-bottom: 9px; }
+  .gr-game { min-height: 40px; }
+  /* text on the cockpit's dim lamps and other dimmed phone text reads at 4.5:1 */
+  .ck-lamp:not(.lit) { color: color-mix(in srgb, var(--text) 78%, transparent); }
+}
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  main button.secondary, main button.primary { min-height: 40px; }
+}
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) { .orr .orr-of { font-size: 12px; } }
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  /* "Add a hand from a photo" is a label, not a button: give it the same full-size, rounded shape as the buttons beside it */
+  .rail-add .file { min-height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+}
+@media (max-width: 720px) { .share-box { max-width: none; } }      /* the GGPoker link box and its button use the whole column */
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  .big { grid-template-columns: minmax(0, 1fr) auto; }      /* a wide action button keeps its key hint at the right, small, not stretched across the button */
+  .big kbd { justify-self: end; }
+}
+@media (max-width: 720px) { .hud-link a { display: inline-block; padding: 9px 0; } }
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  /* the Send form's "Hide player names" row and the feed's tick boxes: the box keeps its own size (the page-wide full-width input rule stretched it), the row is a 40 px tap */
+  .feed-check { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+  .feed-check input[type=checkbox] { flex: none; width: 24px; height: 24px; margin: 0; }
+}
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  /* the Report a problem dialog's "Include a picture" row, and any other plain tick-box row (label.check) */
+  label.check { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+  label.check input[type=checkbox] { flex: none; width: 24px; height: 24px; margin: 0; }
+}
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  /* "No decision on this step" dims the maths panel to 60%: on a phone the hint under it stays readable (4.5:1) */
+  .hmath.dim .hm-verdict, .hsolved.dim .hm-verdict { opacity: 1; color: var(--muted); }
+}
+
+/* a phone: "Send a thought" and the account button share the second row; a long name is cut with an ellipsis (the menu has the whole name) */
+@media (max-width: 560px) {
+  html[data-mode="server"] .topbar .account-menu, .topbar.nav-row .account-menu { flex: 1 1 110px; }
+  html[data-mode="server"] .topbar .account-menu > button, .topbar.nav-row .account-menu > button { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}

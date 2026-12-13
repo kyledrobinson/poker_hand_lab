@@ -1,0 +1,37 @@
+/* Solver tab: the turn solver article. It reuses the river solver's rv-* look; this file adds the pieces only it has. */
+.tn-estimate { margin: 14px 0 0; padding: 8px 12px; border: 1px dashed var(--line); border-radius: 12px; font-size: 14px; }
+.tn-run { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 14px; }
+.tn-run button { margin: 0; }
+.tn-progress { margin: 10px 0 0; min-height: 1.4em; font-variant-numeric: tabular-nums; }
+.tn-budget { min-width: 150px; }
+.tn-budget select { margin-top: 6px; }
+.tn-copy { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 12px; }
+.tn-copy button { margin: 0; padding: 6px 14px; font-size: 14px; }
+.tn-copy p { margin: 0; flex: 1 1 260px; }
+.tn-kept { margin: 0 0 6px; }
+.tn-picker h3 { margin: 10px 0 4px; }
+.tn-cards {
+  display: grid; gap: 4px; margin: 10px 0 4px; max-width: 760px;
+  grid-template-columns: repeat(13, minmax(0, 1fr)); grid-template-rows: repeat(4, auto);
+}
+.tn-card {
+  position: relative; grid-column: var(--r); grid-row: var(--s); min-width: 0; min-height: 44px; padding: 2px 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); color: var(--text);
+  font: 600 14px/1.1 var(--sans); cursor: pointer; touch-action: manipulation;
+}
+.tn-card .tn-suit { font-size: 13px; }
+.tn-card.suit-d .tn-suit, .tn-card.suit-h .tn-suit { color: #c0392b; }
+:root[data-theme="night"] .tn-card.suit-d .tn-suit, :root[data-theme="night"] .tn-card.suit-h .tn-suit { color: #ff8a7a; }
+.tn-card:hover:not(:disabled) { border-color: var(--game); }
+.tn-card:focus-visible { outline: 2px solid var(--game); outline-offset: 1px; z-index: 1; }
+.tn-card:disabled { opacity: .35; cursor: not-allowed; text-decoration: line-through; }
+.tn-card.merged { border-style: dashed; }
+.tn-twin { position: absolute; top: 0; right: 2px; font-size: 10px; color: var(--muted); }
+@media (max-width: 640px) {
+  .tn-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(13, auto); }
+  .tn-card { grid-column: var(--s); grid-row: var(--r); flex-direction: row; gap: 4px; min-height: 36px; }
+}
+.rv-send { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.rv-send p { flex-basis: 100%; }
+.rv-send .secondary { margin: 0; }

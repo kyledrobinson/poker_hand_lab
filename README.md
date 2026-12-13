@@ -16,4 +16,3 @@ Open http://127.0.0.1:8766. Local mode stores its data separately from the live 
 ## Repository baseline
 
 The initial commit records the application files running on the live site at the time of import. The separate local working source may contain newer changes and has not been merged into this baseline. This repository does not automatically deploy to the live server.
-

@@ -1,0 +1,48 @@
+/* Where I lose (docs/LEAK_REPORT_SPEC.md): the page at #hands/leaks. Theme variables only. Tables scroll sideways inside their own box; the page itself never does. */
+#lr-view[hidden], .lr-more[hidden], #lr-empty[hidden] { display: none; }
+.lr-filters { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 8px 0; }
+.lr-filters label { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 13px; color: var(--muted); }
+.lr-filters select, .lr-filters input { max-width: 100%; font: inherit; font-size: 14px; color: var(--text); }
+.lr-standing { margin: 6px 0; max-width: 70ch; }
+.lr-sec { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel2); min-width: 0; }
+.lr-sec h3 { margin: 0 0 4px; }
+.lr-sec h4 { margin: 12px 0 4px; }
+.lr-total { margin: 6px 0; font-weight: 600; }
+.lr-block { margin: 8px 0; min-width: 0; }
+.lr-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.lr-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lr-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.lr-table caption { text-align: left; padding: 6px 10px; font-weight: 600; caption-side: top; }
+.lr-table th, .lr-table td { padding: 6px 10px; text-align: right; border-top: 1px solid var(--line); vertical-align: middle; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lr-table thead th { color: var(--muted); font-size: 13px; font-weight: 400; }
+.lr-table th[scope="row"], .lr-table thead th:first-child { text-align: left; font-weight: 600; }
+.lr-table td:last-child { text-align: left; }
+.lr-sit th[scope="row"] { white-space: normal; min-width: 240px; max-width: 420px; }
+.lr-sit-title { display: block; }
+.lr-def, .lr-eq { display: block; margin-top: 2px; font-weight: 400; }
+.lr-small td:last-child { color: var(--muted); }
+.lr-hint { display: none; margin: 0; padding: 4px 10px; }
+.lr-more > td { text-align: left; white-space: normal; background: var(--panel2); }
+.lr-hands { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.lr-go { font-size: 13px; text-align: left; }
+.lr-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.lr-col { min-width: 0; }
+.lr-lines { margin: 6px 0 0; padding-left: 18px; }
+.lr-drill { margin: 8px 0 0; }
+.lr-equity { margin: 8px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.lr-equity p { margin: 0; }
+.lr-foot { margin: 12px 0 0; }
+.lr-foot p { margin: 0 0 4px; }
+#lr-status.error { color: var(--bad); }
+
+/* Phone: the tables keep their columns and scroll sideways inside their box, with a hint; rows are 40 px tall. */
+@media (max-width: 720px) {
+  .lr-cols { grid-template-columns: minmax(0, 1fr); }
+  .lr-hint { display: block; }
+  .lr-table th, .lr-table td { height: 40px; }
+  .lr-more > td { height: auto; }
+  .lr-hands { position: sticky; left: 0; width: min(100%, calc(100vw - 100px)); }      /* the opened list stays in view when the table box was slid sideways to reach the button that opened it */
+  .lr-go { min-height: 40px; }
+  .lr-open { min-height: 40px; }
+  .lr-sec { padding: 8px; }
+}

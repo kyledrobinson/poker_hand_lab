@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-mode="server">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Poker Hand Lab · Account</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/server.css">
+<script src="/theme.js"></script>
+<script src="/sitekit.js" defer></script>
+<script src="/account.js" defer></script>
+</head>
+<body>
+<canvas id="flow" aria-hidden="true"></canvas>
+<div id="sk-head"></div>
+<main class="sk-main wide">
+  <div id="sk-notice" class="sk-notice" role="status" hidden></div>
+  <div id="sk-banner" class="sk-notice bad" role="status" hidden></div>
+  <h1>Account and your data</h1>
+  <p id="sk-status" class="sk-status" role="status"></p>
+  <section class="sk-card"><h2>You</h2><div id="acc-you"></div></section>
+  <section class="sk-card"><h2>Your plan and what you have used</h2><div id="acc-plan"></div></section>
+  <section class="sk-card"><h2>Your data</h2>
+    <p class="fine">Everything you have saved (hands, solves, exports, the library, reports) as one zip file. Databases are copied consistently.</p>
+    <div class="buttons"><a id="acc-download" class="button-link" href="/api/account/download" download>Download my data</a></div>
+  </section>
+  <section class="sk-card"><h2>What the site owner can see</h2>
+    <p class="fine">The site owner can see your totals (hands, tournaments, solves, drill answers and active time, per day), not your hands. Everyone signed in sees only site-wide totals with no names, and only when at least 3 accounts were active in the period.</p>
+  </section>
+  <section class="sk-card"><h2>Where you are signed in</h2><div id="acc-sessions"></div>
+    <div class="buttons"><button id="acc-logout" type="button" class="secondary">Log out</button>
+    <button id="acc-logout-all" type="button" class="secondary">Log out everywhere</button></div>
+  </section>
+  <section class="sk-card"><h2>Change password</h2>
+    <form id="acc-password">
+      <label>Current password<input id="pw-current" type="password" autocomplete="current-password" required maxlength="200"></label>
+      <label>New password (at least 10 characters)<input id="pw-new" type="password" autocomplete="new-password" required minlength="10" maxlength="200"></label>
+      <div class="buttons"><button type="submit" class="primary">Change password</button></div>
+    </form>
+  </section>
+  <section class="sk-card danger"><h2>Delete my account</h2>
+    <p class="fine">This removes your account and every file you saved, for good. Download your data first if you want a copy.</p>
+    <form id="acc-delete">
+      <label>Your password<input id="del-password" type="password" autocomplete="current-password" required maxlength="200"></label>
+      <label>Type DELETE to confirm<input id="del-confirm" type="text" autocomplete="off" required maxlength="10"></label>
+      <div class="buttons"><button type="submit" class="danger-button">Delete my account and data</button></div>
+    </form>
+  </section>
+  <p id="sk-links" class="fine"></p>
+</main>
+</body>
+</html>

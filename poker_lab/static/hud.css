@@ -1,0 +1,84 @@
+/* My HUD (docs/HUD_SPEC.md): the header chip, the page, the calendar. Colours come from the theme variables. */
+.hud-chip { flex: none; display: inline-flex; align-items: baseline; justify-content: center; gap: 0; min-width: 104px; font-variant-numeric: tabular-nums; padding: 4px 10px; border-radius: 999px; color: var(--text); text-decoration: none; font-size: 13px; white-space: nowrap; border: 1px solid var(--line); background: var(--panel2); }
+.hud-chip:hover { border-color: var(--accent); }
+.hud-chip[hidden] { display: none; }
+.hud-chip .hc-hands { font-weight: 700; }
+/* The bar is full at every desktop width, so the word "hands" lives in the tooltip and the label (never on the chip), and the tabs and gaps give back the room the chip takes. */
+.hud-chip .hc-word { display: none; }
+.hud-chip .hc-sep { padding: 0 3px; }
+@media (min-width: 761px) {
+  .topbar { gap: 8px; }
+  .topbar nav a, body[data-tab=play] .topbar nav a { padding-left: 12px; padding-right: 12px; }
+  body[data-tab=play] .topbar nav.nav-slide a, .topbar nav.nav-slide a { padding-left: 9px; padding-right: 9px; }
+}
+@media (max-width: 760px) { .hud-chip .hc-time, .hud-chip .hc-sep { display: none; } .hud-chip { padding: 3px 9px; min-width: 0; } }
+.hud-link { margin: 0 0 8px; }
+.hud-bar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: end; margin: 10px 0 4px; }
+.hud-custom { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: end; margin: 0; }
+.hud-custom label { display: grid; gap: 3px; font-size: 13px; color: var(--muted); }
+.hud-digest { margin: 2px 0 12px; }
+.hud-strip { margin: 0 0 12px; }
+.hud-strip a { margin-left: 8px; }
+.hud-sec { margin: 0 0 14px; }
+.hud-sec h2 { margin: 0 0 8px; font-size: 22px; }
+.hud-sec h3 { margin: 14px 0 6px; font-size: 16px; }
+.hud-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 10px; }
+.hud-tile { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); min-width: 0; }
+.hud-tile small { display: block; color: var(--muted); font-size: 12px; }
+.hud-tile strong { display: block; font-size: 24px; line-height: 1.2; }
+.hud-tile span { display: block; color: var(--muted); font-size: 12px; }
+.hud-wrap { overflow-x: auto; max-width: 100%; }
+.hud-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.hud-table th, .hud-table td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: baseline; }
+.hud-table th { font-size: 12px; color: var(--muted); font-weight: 600; }
+.hud-table td.num, .hud-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.hud-table tr.sum td { font-weight: 700; }
+.hud-table .up { color: var(--good); }
+.hud-table .down { color: var(--bad); }
+.hud-num { font: inherit; padding: 0; margin: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; font-variant-numeric: tabular-nums; }
+.hud-num:hover { color: var(--text); }
+.hud-note { margin: 6px 0; max-width: 80ch; }
+.hud-cal { overflow-x: auto; max-width: 100%; padding-bottom: 6px; }
+.hud-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 20px); grid-auto-columns: 20px; gap: 3px; width: max-content; }
+.hud-day { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; font-size: 9px; line-height: 1; color: var(--text); background: var(--panel2); border: 1px solid var(--line); }
+.hud-day.l1 { background: color-mix(in srgb, var(--good) 22%, var(--panel2)); }
+.hud-day.l2 { background: color-mix(in srgb, var(--good) 42%, var(--panel2)); }
+.hud-day.l3 { background: color-mix(in srgb, var(--good) 65%, var(--panel2)); }
+.hud-day.l4 { background: var(--good); color: var(--accent-ink); }
+.hud-day.today { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hud-day.active { border-color: var(--text); }
+.hud-day:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hud-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: 12px; color: var(--muted); margin: 6px 0; }
+.hud-legend .hud-day { display: inline-grid; }
+.hud-check { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+.hud-confirm { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--bad); border-radius: 12px; }
+.hud-confirm p { margin: 0 0 8px; }
+.hud-stat-def { color: var(--muted); font-size: 13px; }
+.hud-site-note { margin: 6px 0; font-size: 14px; }
+.hud-tiny { color: var(--muted); font-size: 12px; }
+@media (max-width: 700px) { .hud-sec h2 { font-size: 20px; } .hud-tile strong { font-size: 20px; } }
+
+/* Worth studying and the site feed */
+.feed-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.feed-item { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); }
+.feed-item.is-new { border-color: var(--accent); }
+.feed-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; }
+.feed-new { font-size: 12px; font-weight: 700; color: var(--accent); }
+.feed-reasons { margin: 6px 0; padding-left: 20px; }
+.feed-actions, .feed-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 6px; }
+.feed-check { display: block; margin: 0 0 8px; }
+.feed-removal { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+
+/* Phone pass: calendar days are full-size taps with readable numbers (the calendar already scrolls sideways), and the count links in the tiles have a bigger hit area without moving the text. */
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  .hud-grid { grid-template-rows: repeat(7, 40px); grid-auto-columns: 40px; }
+  .hud-day { width: 40px; height: 40px; font-size: 12px; border-radius: 8px; }
+  .hud-num { padding: 10px 12px; margin: -10px -12px; }
+  .hud-tile button.secondary, .hud-bar button, .hud-custom button, .hud-bar select { min-height: 40px; }
+}
+
+/* Site sweep: on a phone the small links of this page (Open My HUD, Open Drills, Open Solved hands) are 16 to 19px tall: give them a 40px tap area without moving the text. */
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  .hud-strip a, .hud-sec a, .hud-sec .linkbtn, .hud-link a { display: inline-block; padding: 12px 6px; margin: -12px -6px; min-height: 40px; box-sizing: border-box; }
+  .ck-lamp { min-height: 40px; }
+}

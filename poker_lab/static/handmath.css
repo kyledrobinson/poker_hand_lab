@@ -1,0 +1,123 @@
+/* Decision maths panel and hand review (Hands tab). Flow tokens only. */
+.ring-row { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: stretch; }
+.ring-row .felt.ring { min-width: 0; }
+.hmath { display: flex; flex-direction: column; gap: 6px; min-width: 0; max-height: clamp(360px, 50vh, 560px); overflow-y: auto; overscroll-behavior: contain; padding: 12px 14px; background: var(--panel2); border: 1px solid var(--line); border-radius: 18px; }
+.hmath[hidden] { display: none; }
+.hmath > * { flex-shrink: 0; }      /* the panel scrolls when it is full; its lines must keep their own height, not be squeezed onto the tiles below */
+.hmath h3 { margin: 0; font-size: 18px; line-height: 1.2; }
+.hm-disclaimer { margin: 0; font-size: 12px; line-height: 1.35; }
+.hm-actor { margin: 2px 0 0; font-size: 14px; line-height: 1.35; min-height: 20px; overflow-wrap: anywhere; }
+.hm-stale { display: block; color: var(--muted); font-size: 12px; }
+.hm-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.hm-tile { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--game) 6%, var(--panel)); }
+.hm-label { font-size: 11px; line-height: 1.2; color: var(--muted); }
+.hm-value { font-size: 16px; line-height: 1.2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.hm-note { font-size: 10.5px; line-height: 1.25; color: var(--muted); }
+.hm-verdict { margin: 2px 0 0; font-size: 13.5px; line-height: 1.4; }
+.hm-basis { margin: 0; font-size: 12px; line-height: 1.35; }
+.hmath.dim .hm-tiles, .hmath.dim .hm-verdict, .hmath.dim .hm-basis { opacity: .6; }
+.hm-define { margin-top: auto; border-top: 1px solid var(--line); padding-top: 6px; }
+.hm-define summary { cursor: pointer; font-size: 13px; font-weight: 600; padding: 4px 0; }
+.hm-define dl { margin: 6px 0 0; font-size: 12.5px; line-height: 1.4; }
+.hm-define dt { font-weight: 600; margin-top: 6px; }
+.hm-define dd { margin: 1px 0 0; color: var(--muted); }
+
+.hm-review { margin: 12px 0 0; }
+.hm-review[hidden] { display: none; }
+.hm-review h3 { margin: 0 0 6px; font-size: 16px; }
+.hr-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; max-height: 232px; overflow-y: auto; overscroll-behavior: contain; scroll-snap-type: y mandatory; }
+.hr-list > li { scroll-snap-align: start; }          /* the scroller rests on whole rows */
+.hr-row { display: grid; grid-template-columns: 58px minmax(0, 1.1fr) minmax(0, 1.2fr) minmax(0, 1.4fr) 17.5rem; gap: 2px 12px; align-items: baseline; width: 100%; padding: 5px 10px; border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--text); font: inherit; font-size: 13.5px; text-align: left; cursor: pointer; }
+.hr-row:hover { background: var(--panel2); border-color: var(--line); }
+.hr-row[aria-current=step] { background: color-mix(in srgb, var(--game) 16%, var(--panel2)); border-color: var(--game); }
+.hr-street { color: var(--muted); font-size: 12px; }
+.hr-player, .hr-action { min-width: 0; overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }          /* a long name or action wraps whole: a row is never cut mid-text */
+.hr-key { min-width: 0; }
+.hr-key { font-variant-numeric: tabular-nums; color: var(--muted); }
+.hr-chip { justify-self: end; padding: 1px 9px; border: 1px solid currentColor; border-radius: 999px; font-size: 12px; line-height: 1.5; white-space: nowrap; }
+.hr-chip.paid { color: var(--bad); }
+.hr-chip.ahead { color: var(--gold); }
+.hm-actor .hr-chip { display: inline-block; margin-top: 4px; white-space: normal; }
+
+@media (max-width: 1099px) {
+  .ring-row { grid-template-columns: minmax(0, 1fr); }
+  .hmath { max-height: none; }
+}
+@media (max-width: 760px) {
+  .hm-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hr-row { grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1.3fr); }
+  .hr-key { grid-column: 2 / -1; }
+  .hr-slot { display: none; }
+  .hr-chip { grid-column: 1 / -1; justify-self: start; white-space: normal; }
+  .hr-list { max-height: 280px; }
+}
+@media (prefers-reduced-motion: no-preference) { .hmath .hm-tiles, .hmath .hm-verdict { transition: opacity .2s ease; } }
+
+/* Draw maths (draw games in the Hands-tab replay): the hand named, the options of a draw, the simulated showdown. */
+.hm-draw { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 8px; min-width: 0; }
+.hm-draw[hidden] { display: none; }
+.hm-draw > * { flex-shrink: 0; }
+.hm-draw-title { margin: 0; font-size: 15px; line-height: 1.2; }
+.hm-draw p { margin: 0; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.hm-draw p.fine { font-size: 12px; }
+.hm-handline { font-weight: 600; }
+.hm-rank, .hm-explain, .hm-method { color: var(--muted); }
+.hm-botline { font-size: 13px; }
+.hm-price { font-weight: 600; }
+.hm-scroll { overflow-x: auto; max-width: 100%; }
+.hm-table { width: 100%; border-collapse: collapse; font-size: 11.5px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.hm-table caption { text-align: left; font-weight: 600; font-size: 12px; padding: 4px 0 2px; }
+.hm-table th, .hm-table td { padding: 3px 4px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: right; }
+.hm-table thead th { font-size: 10.5px; font-weight: 600; color: var(--muted); text-align: right; vertical-align: bottom; overflow-wrap: anywhere; }
+.hm-table thead th:first-child, .hm-table th.hm-opt { text-align: left; }
+.hm-table th.hm-opt { font-weight: 500; min-width: 6.5em; }
+.hm-table td.hm-num { white-space: nowrap; }
+.hm-table th.hm-opt > span { display: block; }
+.hm-tags { color: var(--muted); font-size: 10.5px; }
+.hm-tags.is-taken { color: var(--text); font-weight: 700; }
+.hm-table tr.taken { background: color-mix(in srgb, var(--game) 14%, transparent); }
+.hm-table tr.taken th.hm-opt { box-shadow: inset 3px 0 0 var(--game); }
+@media (min-width: 1100px) { .ring-row.hm-wide { grid-template-columns: minmax(0, 1fr) 460px; } }
+.hm-ladder { border-top: 1px dashed var(--line); padding-top: 4px; }
+.hm-ladder summary { cursor: pointer; font-size: 13px; font-weight: 600; padding: 3px 0; }
+.hm-ladder-title { font-weight: 600; }
+.hm-ladder-sub { font-weight: 600; font-size: 12.5px !important; margin-top: 4px !important; }
+.hm-ladder-list { margin: 2px 0 4px; padding-left: 1.5em; font-size: 12px; line-height: 1.35; }
+@media (max-width: 1199px) { .solver.open.wide { width: min(540px, calc(100vw - 48px)); max-height: min(78vh, 720px); } }
+@media (min-width: 1200px) { .solver.wide, .solver.open.wide { width: 380px; } }
+.solver .hm-draw { border-top: 0; padding-top: 0; color: var(--text); }
+.solver .hm-rank, .solver .hm-explain, .solver .hm-method { color: var(--muted); }
+
+/* "What beats you" (beats.js): the count of hands ahead of yours; in the Decision maths panel, Hands-tab practice and the Play-tab odds line. */
+.hm-beats-host { border-top: 1px solid var(--line); padding-top: 8px; min-width: 0; }
+.hm-beats-host[hidden] { display: none; }
+.hm-beats { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.hm-beats[hidden], .hm-beats-more[hidden] { display: none; }
+.hm-beats-title { margin: 0; font-size: 15px; line-height: 1.2; }
+.hm-beats p { margin: 0; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.hm-beats p.fine { font-size: 12px; }
+.hm-beats-line { font-weight: 600; }
+.hm-beats-toggle { display: block; width: 100%; padding: 4px 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.hm-beats-more { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.hm-beats-result { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.hm-beats-result:empty { display: none; }
+.hm-beats-equity { font-weight: 600; }
+.hm-beats-error { color: var(--bad); }
+.hm-beats-details summary { cursor: pointer; font-size: 13px; font-weight: 600; padding: 3px 0; }
+.hm-beats-types { margin: 2px 0 0; padding-left: 1.2em; font-size: 12.5px; line-height: 1.4; }
+.hm-beats-form { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.hm-beats-label { font-size: 12px; color: var(--muted); }
+.hm-beats-input { flex: 1 1 9em; min-width: 0; padding: 4px 8px; font: inherit; font-size: 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+
+/* Phone pass: a review row shows the whole action (it wraps instead of ending in "..."), the small notes are 12 px, the
+   step buttons and the range box are full-size taps. */
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  .hr-player, .hr-action { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
+  .hr-row { padding: 8px 10px; }
+  .hm-label, .hm-note, .hm-tags, .hm-table thead th { font-size: 12px; }
+  .hm-table { font-size: 12px; }
+  .hm-beats-input, #hm-beats-block-go { min-height: 40px; }
+  .hm-beats-input { font-size: 16px; }
+  .street { min-height: 40px; }
+  .log-line { min-height: 40px; }
+}

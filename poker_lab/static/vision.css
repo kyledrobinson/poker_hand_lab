@@ -1,0 +1,16 @@
+/* Photo reading controls in the Hand library. */
+.read-notes { display: grid; gap: 4px; max-width: 60ch; margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+#hand-read { margin-top: 10px; }
+.share-box { display: grid; gap: 6px; margin-top: 10px; max-width: 34ch; }
+.share-box label { font-size: 13px; color: var(--muted); }
+.share-box input { width: 100%; box-sizing: border-box; }
+.read-warn-head { margin: 10px 0 0; }
+.read-warnings { color: inherit; font-weight: 600; }
+.inline-field { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+#played-saved { margin: 8px 0 0; }
+.share-box[hidden], .inline-field[hidden], #played-saved[hidden], .read-warn-head[hidden] { display: none; }
+.ed-bar:has(#ed-save-played:not([hidden])) { flex-wrap: wrap; }
+
+/* "I am <player>" beside the save buttons: keep the two words on one line with the list */
+#ed-hero-label { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+#ed-hero-label > select { min-width: 9em; }

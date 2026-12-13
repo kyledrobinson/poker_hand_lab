@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:poker-hand-lab:ruleset:1",
+  "title": "Poker Hand Lab ruleset envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "ruleset_id", "revision", "name", "variant", "players", "button_policy", "unresolved"],
+  "properties": {
+    "schema_version": {"const": 1, "type": "integer"},
+    "ruleset_id": {"type": "string", "pattern": "\\S"},
+    "revision": {"type": "integer", "minimum": 1},
+    "name": {"type": "string", "pattern": "\\S"},
+    "variant": {"enum": ["kuhn", "leduc", "nlh"]},
+    "players": {"type": "integer", "minimum": 2, "maximum": 9},
+    "button_policy": {"enum": ["alternating", "standard", "winner"]},
+    "unresolved": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "\\S"}},
+    "rules": {"type": "object", "description": "Structured rules of a winner-button draft; the parser checks every field."}
+  },
+  "allOf": [{
+    "if": {"properties": {"variant": {"enum": ["kuhn", "leduc"]}}},
+    "then": {"properties": {"players": {"const": 2}, "button_policy": {"const": "alternating"}}},
+    "else": {"properties": {"button_policy": {"enum": ["standard", "winner"]}}}
+  }]
+}

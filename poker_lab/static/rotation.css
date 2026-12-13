@@ -1,0 +1,66 @@
+/* Mixed games on the Play tab and the Rules page (rotation.js). The strip and the banner sit over the felt so the rows below it do not move. */
+.mix-fields { margin: 0 0 8px; }
+.mix-fields[hidden] { display: none; }
+.mix-games, .mix-order { margin: 4px 0 6px; padding-left: 20px; font-size: 13px; }
+.mix-games li + li, .mix-order li + li { margin-top: 2px; }
+.mix-order li { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mix-order li span { flex: 1 1 auto; }
+.mix-list-title { margin: 8px 0 0; font-weight: 600; }
+.mix-len { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
+.mix-len input { width: 4.5em; }
+.mix-len input[aria-invalid="true"] { border-color: var(--bad, #c0392b); }
+.mix-keep { margin: 8px 0; }
+.mix-keep-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0; }
+.mix-keep-row input[type="text"] { min-width: 12em; }
+.mix-confirm { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); }
+.mix-import input[type="file"] { font-size: 12px; }
+.mix-why { color: var(--muted); }
+.mix-add-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0; }
+
+.mix-strip { position: absolute; top: 4px; left: 50%; transform: translateX(-50%); z-index: 4; box-sizing: border-box; max-width: calc(100% - 16px); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px 12px;
+  padding: 3px 12px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--bg) 88%, transparent); color: var(--text); font-size: 13px; line-height: 1.3; text-align: center; pointer-events: none; }
+.mix-strip[hidden] { display: none; }
+.mix-strip-game { font-size: 14px; color: var(--game, var(--accent)); }
+.mix-strip-next, .mix-strip-pos { color: var(--muted); }
+
+.mix-banner { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); z-index: 6; box-sizing: border-box; width: min(440px, calc(100% - 16px)); display: flex; flex-direction: column; gap: 3px;
+  padding: 10px 14px; border: 2px solid var(--game, var(--accent)); border-radius: 14px; background: color-mix(in srgb, var(--bg) 96%, transparent); color: var(--text); box-shadow: 0 12px 34px rgba(0, 0, 0, .35); font-size: 13px; }
+.mix-banner[hidden] { display: none; }
+.mix-banner-lead { text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-size: 11px; }
+.mix-banner-title { font-size: 17px; }
+.mix-banner-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+.mix-banner-link { color: var(--accent); }
+
+.mix-choose { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+.mix-choose-about { flex: 1 1 100%; text-align: center; color: var(--muted); }
+
+.gr-mixes { margin: 0 0 16px; padding: 14px 16px; }
+.gr-mixes h2 { margin: 0 0 4px; }
+.mix-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
+.mix-card { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); }
+.mix-card h3 { margin: 0 0 4px; font-size: 16px; }
+.mix-card p { margin: 0 0 6px; }
+.pres-bygame { margin: 10px 0; }
+.pres-bygame h3 { margin: 0 0 4px; font-size: 15px; }
+
+@media (max-width: 520px) {
+  .mix-strip { font-size: 12px; padding: 2px 8px; gap: 0 8px; }
+  .mix-strip-game { font-size: 12.5px; }
+  .mix-banner { top: 40px; padding: 8px 10px; }
+}
+@media print { .mix-strip, .mix-banner { display: none !important; } }
+
+/* Phone pass: each game in "Your list" is its own two-line card (name, then the length and the three buttons in one row); the
+   saved-mix buttons are full-size taps. */
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  .mix-order { padding-left: 0; list-style-position: inside; }
+  .mix-order li { display: grid; grid-template-columns: auto 1fr auto auto auto; align-items: center; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .mix-order li span { grid-column: 1 / -1; font-weight: 600; }
+  .mix-order li .mix-len { grid-column: 1 / 3; }
+  .mix-order li button { margin: 0; min-height: 40px; padding: 0 12px; }
+  .mix-len input { min-height: 40px; }
+  .mix-keep-row input[type="text"] { flex: 1 1 100%; min-width: 0; min-height: 40px; }
+  .mix-keep-row button, .mix-add-row button, .mix-confirm button { min-height: 40px; padding: 0 14px; }
+  .mix-add-row select { flex: 1 1 100%; min-height: 40px; }
+}
+

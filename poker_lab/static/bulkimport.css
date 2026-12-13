@@ -1,0 +1,19 @@
+/* Import many files (docs/WINRATE_SPEC.md, Part A). Theme variables only. The summary table scrolls sideways in its own box; the page never does. */
+#bi-view[hidden], #bi-progress[hidden] { display: none; }
+.bi-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0; }
+.bi-pick input[type="file"] { max-width: 100%; font: inherit; font-size: 14px; color: var(--text); }
+#bi-progress { width: 100%; max-width: 480px; height: 12px; }
+#bi-status.error { color: var(--bad); }
+.bi-totals { margin: 4px 0; padding-left: 18px; font-variant-numeric: tabular-nums; }
+.bi-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); margin: 8px 0; }
+.bi-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bi-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.bi-table caption { text-align: left; padding: 6px 10px; font-weight: 600; }
+.bi-table th, .bi-table td { padding: 6px 10px; text-align: left; border-top: 1px solid var(--line); vertical-align: middle; font-variant-numeric: tabular-nums; }
+.bi-table thead th { color: var(--muted); font-size: 13px; font-weight: 400; }
+.bi-reason { min-width: 240px; max-width: 520px; }
+.bi-files ul { margin: 4px 0; padding-left: 18px; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .bi-table th, .bi-table td { height: 40px; }
+  #bi-start, #bi-close { min-height: 40px; }
+}

@@ -1,0 +1,29 @@
+/* Games and rules */
+.gr-layout{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:16px;align-items:start;margin:0 0 16px}
+.gr-list{padding:12px;display:flex;flex-direction:column;gap:10px;max-height:70vh;overflow:auto}
+.gr-group h3{margin:0 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gr-game{display:block;width:100%;text-align:left;margin:0 0 4px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+.gr-game[aria-current]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.gr-detail{min-width:0}
+.gr-detail:focus{outline:none}
+.gr-detail h2{margin:0 0 4px}
+.gr-summary{margin:0 0 10px;color:var(--muted)}
+.gr-facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0 0 12px;font-size:14px}
+.gr-facts dt{color:var(--muted)}
+.gr-facts dd{margin:0}
+.gr-rules h3{margin:14px 0 6px;font-size:15px}
+.gr-rules ul{margin:0 0 8px;padding-left:20px}
+.gr-rules li+li{margin-top:4px}
+.gr-uses{margin:6px 0 0}
+.gr-buttons{margin-top:14px}
+.gr-why{margin:8px 0 0}
+.gr-dev{margin:0 0 16px}
+.gr-dev summary{cursor:pointer;font-weight:600}
+.hand-caption{margin:2px 0 8px;padding:8px 10px;border-left:3px solid var(--accent);background:var(--panel2);border-radius:6px;font-size:14px}
+@media (max-width:760px){.gr-layout{grid-template-columns:minmax(0,1fr)}.gr-list{max-height:none;flex-direction:row;flex-wrap:wrap}.gr-group{flex:1 1 100%}.gr-game{display:inline-block;width:auto}}
+@media print{
+  .topbar,footer,#notice,.strip,.gr-list,.gr-buttons,.gr-dev,#rules .lede,#rules .eyebrow,.gr-why{display:none !important}
+  .tab:not(#rules){display:none !important}
+  .gr-layout{display:block}
+  .panel{box-shadow:none;border:0;background:none}
+}

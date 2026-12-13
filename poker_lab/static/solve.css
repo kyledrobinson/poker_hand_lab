@@ -1,0 +1,84 @@
+/* Solve this hand: the setup step, the job panel, the solved line beside Decision maths, the Solver tab's Solved hands tool. */
+.hm-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.hsolved { border-color: color-mix(in srgb, var(--game) 55%, var(--line)); }
+.hsolved.dim .hs-table, .hsolved.dim .hm-verdict { opacity: .6; }
+.hs-state { margin: 0; }
+.hs-table { width: 100%; font-size: 13px; }
+.hs-table th, .hs-table td { padding: 3px 6px; text-align: left; font-variant-numeric: tabular-nums; }
+.hs-table tr.hs-taken { background: color-mix(in srgb, var(--game) 14%, transparent); }
+.hs-tag { margin-left: 6px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; color: var(--muted); }
+.hs-honest { margin: 4px 0 0; }
+.hr-solved { display: inline-block; margin-left: 6px; padding: 0 7px; border: 1px solid var(--game); border-radius: 999px; font-size: 11px; line-height: 1.5; color: var(--game); }
+
+.solve-indicator { display: inline-block; margin: 0 8px; padding: 3px 12px; border: 1px solid var(--game); border-radius: 999px; font-size: 13px; text-decoration: none; color: var(--text); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.solve-indicator[hidden], .solve-ind-stop[hidden] { display: none; }
+.solve-ind-stop { margin: 0; padding: 3px 10px; font-size: 12px; }
+.solve-links { display: block; min-width: 0; }
+.solve-links .rv-send { margin: 8px 0 0; }
+
+.solve-hand { margin: 12px 0 0; }
+.sh-setup { margin-top: 12px; }
+.sh-start { display: block; max-width: 280px; margin: 8px 0; }
+.sh-street { margin: 12px 0 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+.sh-street legend { padding: 0 6px; font-weight: 600; font-size: 14px; }
+.sh-street-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; }
+.sh-street-row label { display: flex; flex-direction: column; gap: 4px; min-width: 150px; font-size: 13px; color: var(--muted); }
+.sh-street-row label.sh-check { flex-direction: row; align-items: center; min-width: 0; color: var(--text); }
+.sh-locked { margin: 0 0 6px; }
+.sh-opts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; }
+.sh-opts label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.sh-run { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); }
+.sh-run[hidden], .sh-setup[hidden] { display: none; }
+.sh-progress { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.sh-spark svg { width: 100%; max-width: 280px; height: 44px; display: block; margin-top: 6px; }
+.sh-spark-line { fill: none; stroke: var(--game); stroke-width: 1.6; }
+.sh-spark-goal { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.sh-solves { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.sh-solve { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; justify-content: space-between; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; }
+.sh-solve-text { min-width: 0; overflow-wrap: anywhere; }
+.sh-solve-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.sh-solve-btns button { margin: 0; }
+#sh-line[data-kind=left], #sh-line[data-kind=approximated] { color: var(--gold); }
+
+.solved-range { margin: 12px 0 0; }
+.solved-range[hidden] { display: none; }
+@media (max-width: 760px) {
+  .sh-street-row label { min-width: 0; flex: 1 1 130px; }
+  .solve-indicator { max-width: 60vw; }
+}
+
+/* Solver tab: Solved hands */
+.sd-pick { max-width: 100%; }
+.sd-cards { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.sd-cards button { margin: 0; min-width: 44px; min-height: 44px; }
+
+.sh-cmp { margin-top: 14px; }
+.sh-cmp .form-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.sh-cmp select { max-width: 100%; }
+.sh-cmp .table-wrap { overflow-x: auto; max-width: 100%; }
+.sh-cmp table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.sh-cmp th, .sh-cmp td { padding: 4px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.sh-shown { margin: 6px 0; }
+
+/* Solver tactics: locks on a stored solve (Solved hands) and their compare section */
+.sd-locks, .sd-lockedit { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); min-width: 0; }
+.sd-locks[hidden], .sd-lockedit[hidden] { display: none; }
+.sd-locks h3, .sd-lockedit h3 { margin: 0 0 6px; font-size: 15px; }
+.sd-lock-numbers, .sd-lock-list { margin: 6px 0; padding-left: 18px; overflow-wrap: anywhere; }
+.sd-lock-list { list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 4px; }
+.sd-lock-list li { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.sd-lock-list button, .sd-lockedit .buttons button { margin: 0; }
+.sd-lockedit .buttons { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.sd-lock-mix { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 6px 0; }
+.sd-lock-mix input { width: 5em; }
+.sd-lockedit .form-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+.sd-locked-cell { outline: 2px dashed var(--game); outline-offset: -2px; }
+.sh-cmp-locks, #sd-compare { margin-top: 12px; min-width: 0; }
+.sh-cmp-locks h4, #sd-compare h3, #sd-compare h4 { margin: 10px 0 4px; }
+
+.sd-banner { border: 2px solid var(--accent, #2b6cb0); border-radius: 6px; padding: .5rem .75rem; margin: .5rem 0; display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+.sd-banner p { margin: 0; flex: 1 1 24rem; }
+.sd-resolve { margin: 1rem 0; padding: .5rem 0; border-top: 1px solid var(--line, #8885); }
+.sd-rs-fields { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .5rem 0; }
+.sd-rs-fields label { display: flex; gap: .35rem; align-items: center; }
+.sd-resolved-badge { margin-left: .5rem; font-size: .85em; border: 1px solid currentColor; border-radius: 4px; padding: 0 .35rem; }

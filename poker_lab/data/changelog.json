@@ -1,0 +1,116 @@
+[
+ {
+  "date": "2026-12-08",
+  "title": "Open-Face Chinese Pineapple",
+  "body": "Play Open-Face Chinese Pineapple against a practice bot: place cards into three rows, with Fantasyland, scoring and a hand history. Its results show up as one tile on your HUD.",
+  "tab": "play"
+ },
+ {
+  "date": "2026-12-08",
+  "title": "Short Deck and Courchevel",
+  "body": "Two more games at the table: Short Deck (6+) Hold'em and Courchevel, with their own rules cards. Opponents' shown five-card hands are now drawn large enough to read.",
+  "tab": "play"
+ },
+ {
+  "date": "2026-12-08",
+  "title": "Pineapple discard trainer",
+  "body": "Pineapple deals three hole cards and you throw one away. Pick the card to discard, then see your share of the pot for each of the three hands you could keep.",
+  "tab": "solver-tab"
+ },
+ {
+  "date": "2026-12-07",
+  "title": "Leak report",
+  "body": "Where I lose, on the Hands tab, shows where the chips went in the hands you played or imported. Each figure links to the replay of the hands behind it, and only you can see it.",
+  "tab": "hands"
+ },
+ {
+  "date": "2026-12-07",
+  "title": "Stud and Razz trainer",
+  "body": "Practise reading the upcards and remembering the dead cards in Razz, Seven-Card Stud and Stud Hi-Lo. Pick a drill and answer with a tap or the digit keys.",
+  "tab": "solver-tab"
+ },
+ {
+  "date": "2026-12-07",
+  "title": "Equity drill",
+  "body": "See a spot, guess your share of the pot, then see the number from the site's own equity calculators. It counts how far off you run and in which direction.",
+  "tab": "solver-tab"
+ },
+ {
+  "date": "2026-12-06",
+  "title": "Pineapple games and your own tournament mixes",
+  "body": "Nine Pineapple games (Pineapple, Crazy and Lazy, in No-Limit, Pot-Limit and Limit) are on the Play tab. Tournaments can now use a mix you built yourself.",
+  "tab": "play"
+ },
+ {
+  "date": "2026-12-06",
+  "title": "Send a hand",
+  "body": "In server mode you can send a hand to another account and read the hands sent to you under Sent to me. A badge on the Hands tab shows what is new.",
+  "tab": "hands"
+ },
+ {
+  "date": "2026-12-05",
+  "title": "Put him on a range",
+  "body": "The between-hands quiz has a new question for hands that were shown. It asks which of four preset ranges his hand was inside.",
+  "tab": "play"
+ },
+ {
+  "date": "2026-12-05",
+  "title": "Phone layout",
+  "body": "The site now fits a phone: the front page, the table, the Hands tab, the trainers and the tournament pages were checked at 360 and 390 pixels wide. Buttons are sized for a thumb and nothing scrolls sideways.",
+  "tab": "research"
+ },
+ {
+  "date": "2026-12-05",
+  "title": "Short-stack trainer",
+  "body": "The Solver tab has a Short-stack trainer: you are dealt a seat, stacks and a hand at a table of 2 to 9 players and choose shove, call or fold. Answers are compared with a simplified shove-or-fold model in which at most one player calls, and each result shows the model's ranges and its measured gap.",
+  "tab": "solver-tab"
+ },
+ {
+  "date": "2026-12-05",
+  "title": "Tournament results log",
+  "body": "The Hands tab's Played area has a Tournament results page where you log your own tournament entries and cashes. It works out entries, total paid in, cashes and ROI, shows how uncertain the ROI is, and can export and import CSV.",
+  "tab": "hands"
+ },
+ {
+  "date": "2026-12-05",
+  "title": "Graphics-card queue for solves",
+  "body": "Accounts on a plan that includes it can send a solve to a graphics card in the site owner's computer and see their place in line, or move the solve to the processor. If that computer is off, the solve waits in line, and you are asked once after a solve whether it was useful.",
+  "tab": "hands"
+ },
+ {
+  "date": "2026-12-05",
+  "title": "Survivor events",
+  "body": "Tournament setup on the Play tab has a Survivor prize format. The top tenth of the field, rounded up and never fewer than two places, get their buy-in back and the winner takes the rest.",
+  "tab": "play"
+ },
+ {
+  "date": "2026-12-05",
+  "title": "Saved mixes",
+  "body": "On the Play tab's mixed table you can save a custom mix under a name, then rename, duplicate, export, import or delete it. Each game in a mix can have its own number of hands, and games you saved from the Design tab can be added.",
+  "tab": "play"
+ },
+ {
+  "date": "2026-12-05",
+  "title": "Hand journal",
+  "body": "At Play tab tables, Mark this spot (or the M key) flags a moment in the hand without typing, and in the Hands tab replay you can write notes on any step of a hand you played. The Journal page lists your entries by kind and tag.",
+  "tab": "hands"
+ },
+ {
+  "date": "2026-12-04",
+  "title": "The between-hands quiz",
+  "body": "Turn on Quiz me between hands on the Play tab and, after a hand that saw the flop, a card asks one question about it, such as what share of hands were ahead of yours on a street. It asks and counts; it does not say what you should have done, and you can skip it.",
+  "tab": "play"
+ },
+ {
+  "date": "2026-12-04",
+  "title": "What beats you",
+  "body": "The Decision maths on the Hands tab, Hands-tab practice and the Play tab's odds line show how many of the two-card hands an opponent could hold are ahead of yours on the current board. It is a count of hands, not advice, and on the Hands tab you can type a range to count against.",
+  "tab": "hands"
+ },
+ {
+  "date": "2026-12-03",
+  "title": "GGPoker hand images",
+  "body": "Where photo reading is set up, the Hands tab can read a GGPoker share link or a screenshot into a draft hand. You check the draft with the replay before saving it to your played hands, and any mismatch with the stacks printed in the image is listed as a warning.",
+  "tab": "hands"
+ }
+]

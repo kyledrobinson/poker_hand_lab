@@ -1,0 +1,54 @@
+/* Win rate, part two (docs/WINRATE2_SPEC.md): the Preflop range grid, the Hand strength table, the Hand value label and the job buttons. It uses the shared 13 x 13 grid (grid.js,
+   solver.css) and the tabs and tables of winrate.css; this file adds only what is new. Theme variables only. On a phone the grid keeps solver.css's rule: 40 px cells that scroll
+   sideways inside their own box under a line that says so, names at 12 px and the figure in each cell at 11 px; the page itself never scrolls sideways. */
+.wr2-panel { min-width: 0; }
+.wr2-main { margin-bottom: 8px; }
+.wr2-pos-tabs, .wr2-street-tabs { margin: 0 0 8px; }
+.wr2-pos-tabs .wr-tab, .wr2-street-tabs .wr-tab { min-height: 30px; padding: 2px 10px; font-size: 13px; }
+.wr2-modes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 8px; }
+.wr2-modes label { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+.wr2-modes select { max-width: 100%; min-height: 34px; }
+.wr2-na { margin: 0; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; }
+.wr2-grid { max-width: 640px; }
+.wr2-grid .hg-cell { display: grid; grid-auto-flow: row; place-content: center; place-items: center; gap: 1px; color: var(--text); text-shadow: none; }
+.wr2-grid .hg-name { font-size: 12px; line-height: 1; }
+.wr2-v { font-size: 12px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; pointer-events: none; }
+.wr2-grid .hg-cell.wr2-thin { color: var(--muted); opacity: .6; background: var(--panel2); }
+.wr2-grid .hg-cell.wr2-none { opacity: .5; }
+.wr2-grid .hg-cell.picked { outline: 2px solid var(--text); outline-offset: -2px; opacity: 1; z-index: 2; }
+.wr2-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 8px 0 0; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wr2-legend-bar { display: inline-block; width: 160px; height: 10px; border: 1px solid var(--line); border-radius: 5px; }
+.wr2-bar-seq { background: linear-gradient(90deg, var(--panel2), color-mix(in srgb, var(--accent) 50%, var(--panel2))); }
+.wr2-bar-div { background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 50%, var(--panel2)), var(--panel2), color-mix(in srgb, var(--accent) 50%, var(--panel2))); }
+.wr2-legend-note { flex: 1 1 100%; margin: 0; }
+.wr2-read { margin: 10px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); max-width: 640px; }
+.wr2-read h4 { margin: 0 0 4px; font-size: 16px; }
+.wr2-dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 0 0 8px; font-size: 14px; }
+.wr2-dl dt { color: var(--muted); }
+.wr2-dl dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.wr2-fam-tabs { margin: 0 0 8px; }
+.wr2-fam-tabs .wr-tab { min-height: 30px; padding: 2px 10px; font-size: 13px; }
+.wr2-groups, .wr2-matrix { font-variant-numeric: tabular-nums; }
+.wr2-groups .wr2-sec th { text-align: left; color: var(--muted); font-size: 13px; font-weight: 600; background: var(--panel2); }
+.wr2-groups td, .wr2-matrix td { white-space: nowrap; }
+.wr2-matrix td { text-align: left; }
+.wr2-jobs { margin: 4px 0; }
+.wr2-jobs p { margin: 4px 0; }
+.wr2-value { display: inline-block; margin-left: 8px; color: var(--muted); }
+.wr2 .wr-hint { margin-top: 4px; }
+
+/* Phone: the grid scrolls inside its own box (solver.css gives it 40 px cells and a line above it); rows of the table are 40 px; tabs and buttons are 40 px tall. */
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  .wr2-grid .hg-name { font-size: 12px; }
+  .wr2-pos-tabs, .wr2-street-tabs, .wr2-fam-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .wr2-pos-tabs .wr-tab, .wr2-street-tabs .wr-tab, .wr2-fam-tabs .wr-tab { flex: none; min-height: 40px; }
+  .wr2-groups th, .wr2-groups td, .wr2-matrix th, .wr2-matrix td { height: 40px; }
+  .wr2-groups .linkbtn, .wr2-matrix .linkbtn { min-height: 40px; }
+  .wr2-modes select { min-height: 40px; width: 100%; }
+  .wr2-modes label { display: grid; width: 100%; gap: 4px; }
+  .wr2-dl { grid-template-columns: 1fr; gap: 0; }
+  .wr2-dl dd { margin-bottom: 6px; }
+  .wr2-legend-bar { width: 120px; }
+  .wr2 .secondary.small { min-height: 40px; }
+  .wr2-value { display: block; margin: 0 0 4px; }
+}

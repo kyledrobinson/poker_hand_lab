@@ -1,0 +1,71 @@
+/* Hand journal (docs/JOURNAL_SPEC.md): the Mark this spot control under the action buttons, the Journal block in the replay, the Journal page and the HUD line.
+   Theme variables only. Nothing here sits over the table. It wraps at 390 px wide and never scrolls sideways. */
+.mark-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 10px; margin: -4px 0 6px; min-height: 28px; }
+/* The row keeps its place when the control is not offered (between hands), so the table above it never changes height as a hand starts. */
+.mark-row.mark-off { visibility: hidden; }
+.mark-after[hidden] { display: none; }
+.mark-spot { display: inline-flex; align-items: center; gap: 6px; text-transform: none; }
+.mark-spot kbd { min-width: 1.4em; padding: 0 4px; font: inherit; font-size: 11px; text-align: center; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; }
+.mark-note { min-height: 1.2em; margin: 0; color: var(--muted); }
+.mark-note.error { color: var(--bad); }
+.mark-after { margin: 2px 0 8px; text-align: center; }
+
+/* the Journal block under the Decision maths */
+.jr-block .jr-honest { margin: 0; }
+.jr-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.jr-item { padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); cursor: default; overflow-wrap: anywhere; }
+.jr-item.current { border-color: var(--accent); }
+.jr-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.jr-kind { font-size: 13px; }
+.jr-moment { font-size: 13px; color: var(--muted); }
+.jr-go { font-size: 13px; text-align: left; }
+.jr-text { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.jr-tags { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.jr-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.jr-empty:empty, .jr-count:empty { display: none; }
+.jr-editor { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); }
+.jr-editor[hidden], .jr-ask[hidden] { display: none; }
+.jr-editor h4 { margin: 0; font-size: 15px; }
+.jr-editor label { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--muted); }
+.jr-editor select, .jr-editor input, .jr-editor textarea { width: 100%; max-width: 100%; font: inherit; font-size: 14px; color: var(--text); }
+.jr-editor textarea { resize: vertical; min-height: 5.5em; white-space: pre-wrap; }
+.jr-count { margin: 0; }
+.jr-suggest { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.jr-suggest:empty { display: none; }
+.jr-ask { padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); }
+.jr-ask p { margin: 0 0 6px; }
+.jr-marker { margin-left: 6px; font-size: 10px; color: var(--accent); vertical-align: middle; }
+#jr-status.error { color: var(--bad); }
+
+/* the Journal page (Hands tab, Played area) */
+.jv-counts { margin: 8px 0; }
+.jv-filters { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 0 0 8px; }
+.jv-filters label { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 13px; color: var(--muted); }
+.jv-filters select, .jv-filters input { max-width: 100%; font: inherit; font-size: 14px; color: var(--text); }
+.jv-pinned { margin: 10px 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel2); }
+.jv-pinned h3 { margin: 0 0 4px; }
+.jv-item .jv-when { margin: 4px 0 0; }
+.jv-reread { align-self: center; }
+.jv-empty { margin: 8px 0; max-width: 60ch; }
+.jv-empty:empty { display: none; }
+.jv-pager { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0 0; }
+#jv-status.error { color: var(--bad); }
+#journal-view[hidden] { display: none; }
+
+/* the one line on the HUD */
+.hud-journal { margin: 6px 0; }
+.hud-journal[hidden] { display: none; }
+
+/* the coach's hand walk-through shows your own entries back to you */
+.coach-journal { margin: 8px 0 0; padding: 6px 0 0; border-top: 1px solid var(--line); }
+.coach-journal h4 { margin: 0 0 4px; font-size: 14px; }
+.coach-journal-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Phone pass: the mark control and its follow-up are full-size tap targets, and the key hint is readable. */
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  .mark-row { margin: 0 0 4px; }
+  .mark-spot { min-height: 40px; padding: 0 16px; }
+  .mark-spot kbd { font-size: 12px; }
+  .mark-after { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 6px; font-size: 13px; }
+  .mark-after .linkbtn { min-height: 40px; padding: 0 8px; }
+}

@@ -1,0 +1,119 @@
+/* Tournaments on the Play tab (tourney.js): the lobby, the strip over the felt, the details panel, the notes and the page after you are out. */
+.tourney-box { margin: 0 0 8px; }
+.tourney-box[hidden] { display: none; }
+.tourney-title { margin: 6px 0 4px; font-weight: 600; }
+.tourney-preview p { margin: 2px 0; }
+.tourney-honest { margin-top: 8px; }
+.tourney-levels { border-collapse: collapse; margin: 6px 0; font-size: 13px; }
+.tourney-levels th, .tourney-levels td { padding: 2px 6px; text-align: left; }
+.tourney-levels input { width: 7.5em; }
+.tourney-list { margin: 4px 0 8px; padding: 0; list-style: none; }
+.tourney-list li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 3px 0; }
+.tourney-list li span { flex: 1 1 220px; }
+
+.tourney-strip { flex: none; margin: 0 0 6px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 12px;
+  padding: 3px 10px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--bg) 90%, transparent); color: var(--text); font-size: 12.5px; line-height: 1.3; }
+.tourney-strip[hidden] { display: none; }
+.tourney-strip button { padding: 1px 8px; font-size: 12px; }
+.tourney-strip-level { color: var(--accent); }
+.tourney-strip-next, .tourney-strip-avg, .tourney-strip-bubble { color: var(--muted); }
+.tourney-strip-you { font-weight: 600; }
+
+.tourney-banner { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 7; box-sizing: border-box; width: min(420px, calc(100% - 16px)); display: flex; flex-direction: column; gap: 3px;
+  padding: 8px 12px; border: 2px solid var(--accent); border-radius: 14px; background: color-mix(in srgb, var(--bg) 96%, transparent); color: var(--text); box-shadow: 0 12px 34px rgba(0, 0, 0, .35); font-size: 13px; }
+.tourney-banner[hidden] { display: none; }
+.tourney-banner-lead { text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-size: 11px; }
+.tourney-banner button { align-self: flex-end; }
+
+.tourney-detail { position: absolute; top: 8px; right: 8px; z-index: 6; box-sizing: border-box; width: min(340px, calc(100% - 16px)); max-height: calc(100% - 16px); overflow: auto;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--bg) 97%, transparent); color: var(--text); box-shadow: 0 12px 34px rgba(0, 0, 0, .35); font-size: 13px; }
+.tourney-detail[hidden] { display: none; }
+.tourney-detail h3 { margin: 0 0 4px; font-size: 15px; }
+.tourney-detail h4 { margin: 8px 0 2px; font-size: 13px; }
+.tourney-detail ul { margin: 2px 0; padding-left: 18px; }
+.tourney-prizes { border-collapse: collapse; margin: 4px 0; }
+.tourney-prizes th, .tourney-prizes td { padding: 1px 8px 1px 0; text-align: left; }
+.tourney-prizes tr.you td, .tourney-seats li.you { font-weight: 700; color: var(--accent); }
+.tourney-icm { margin: 6px 0 0; font-weight: 600; }
+
+.tourney-out { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tourney-out-text { margin: 0; text-align: center; }
+.tourney-out-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+
+@media (max-width: 640px) {
+  .tourney-strip { font-size: 11.5px; gap: 0 8px; }
+  .tourney-detail { width: calc(100% - 16px); }
+}
+@media print { .tourney-strip, .tourney-banner, .tourney-detail { display: none !important; } }
+
+/* The results page and the history (tourneyresults.js): a card over the Play tab */
+.panel.play { position: relative; }
+.tourney-page { position: absolute; inset: 8px; z-index: 40; box-sizing: border-box; overflow: auto; padding: 14px 18px; border: 1px solid var(--line); border-radius: 16px;
+  background: color-mix(in srgb, var(--bg) 97%, transparent); backdrop-filter: blur(18px); box-shadow: 0 18px 50px rgba(31,27,46,.2); }
+.tourney-page[hidden] { display: none; }
+.tp-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.tp-head h2 { margin: 0; font-size: 20px; flex: 1 1 auto; }
+.tp-body h3 { margin: 14px 0 4px; font-size: 15px; }
+.tp-lead { margin: 4px 0 8px; font-size: 15px; }
+.tp-order { border-collapse: collapse; font-size: 13px; margin: 4px 0; }
+.tp-order th, .tp-order td { padding: 2px 12px 2px 0; text-align: left; vertical-align: top; }
+.tp-order tr.you td { font-weight: 700; color: var(--accent); }
+.tp-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin: 6px 0 10px; }
+.tp-stats div { padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); display: flex; flex-direction: column; }
+.tp-stats strong { font-size: 18px; }
+.tp-hands { margin: 4px 0; padding-left: 18px; font-size: 13px; }
+.tp-graphbox { max-width: 680px; }
+.tp-graph { width: 100%; height: auto; display: block; }
+.tp-axis { stroke: var(--muted); stroke-width: 1; }
+.tp-level { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+.tp-level-text, .tp-tick { fill: var(--muted); font-size: 10px; }
+.tp-hero { stroke: var(--accent); stroke-width: 2.2; }
+.tp-avg { stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 5 3; }
+.tp-key { font-size: 11px; }
+.tp-key-hero { fill: var(--accent); }
+.tp-key-avg { fill: var(--muted); }
+.tp-digest { word-break: break-all; }
+body.tourney-on #size-picker { display: none; }
+
+/* quick picks for the number of players */
+.tourney-picks { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; margin: 6px 0; }
+.tourney-pick-label { font-size: 13px; color: var(--muted); }
+.tourney-pick-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.tourney-pick { display: inline-flex; flex-direction: column; align-items: center; padding: 3px 10px; line-height: 1.15; }
+.tourney-pick small { font-size: 10.5px; opacity: .8; }
+
+/* choosing the mix of opponents */
+.tourney-mix { margin: 8px 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.tourney-mix-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
+.tourney-mix-rows { display: grid; grid-template-columns: 1fr; gap: 4px; }
+.tourney-mix-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
+.tourney-mix-text { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+.tourney-mix-text small { color: var(--muted); font-size: 11.5px; line-height: 1.25; }
+.tourney-stepper { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+.tourney-stepper input { width: 3.6em; text-align: center; }
+.tourney-mix-sum { margin: 6px 0 2px; font-weight: 600; }
+.tourney-mix-sum.ok { color: var(--accent); }
+.tourney-mix-sum.error { color: var(--bad, #b3261e); }
+.tourney-mix-fill { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tourney-mix-left { margin: 2px 0; padding-left: 18px; }
+@media (min-width: 900px) { .tourney-mix-rows { grid-template-columns: 1fr 1fr; column-gap: 16px; } }
+
+/* measuring this computer */
+.tourney-calib { margin: 8px 0; }
+.tourney-calib progress { width: min(320px, 100%); vertical-align: middle; margin-right: 8px; }
+.tourney-calib-short { display: block; margin: 4px 0; font-size: 13px; }
+.tourney-calib button { margin-right: 6px; }
+
+/* phone pass 3: the results page. The order table breaks at spaces (not "Stea / dy"), a table or chart wider than the card slides inside its own box (the shadow at the edge with more to see is the hint), and the chart is drawn at the size its text is read at */
+@media (max-width: 720px) {
+  .tp-order { display: block; max-width: 100%; overflow-x: auto; }
+  .tp-order th, .tp-order td { overflow-wrap: normal; padding-right: 10px; }
+  .tp-graphbox { max-width: 100%; overflow-x: auto; }
+  .tp-graph { width: 680px; max-width: none; }
+  .tp-level-text, .tp-tick, .tp-key { font-size: 12px; }
+  .tp-order, .tp-graphbox { background:
+    linear-gradient(to right, var(--bg) 30%, transparent) left center / 36px 100% no-repeat local,
+    linear-gradient(to left, var(--bg) 30%, transparent) right center / 36px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--text) 35%, transparent), transparent) left center / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--text) 35%, transparent), transparent) right center / 12px 100% no-repeat scroll; }
+}

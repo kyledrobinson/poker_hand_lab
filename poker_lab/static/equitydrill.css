@@ -1,0 +1,104 @@
+/* The equity drill of the Solver tab (equitydrill.js). Its phone rules are at the bottom, inside a max-width query. */
+.eqd .eqd-setup { display: grid; gap: 12px; margin: 12px 0; }
+.eqd .eqd-fields { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.eqd .eqd-fields label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.eqd .eqd-fields select, .eqd .eqd-fields input[type=text], .eqd .eqd-fields input[type=number] { min-width: 96px; max-width: 220px; }
+.eqd .eqd-check { display: flex; align-items: center; gap: 6px; padding-bottom: 6px; }
+.eqd .eqd-note { padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--panel2); border-radius: 8px; margin: 0; }
+.eqd .eqd-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+.eqd .eqd-actions button { min-width: 110px; }
+.eqd .error { color: var(--bad); }
+.eqd #eqd-run, .eqd #eqd-results, .eqd #eqd-setup { scroll-margin-top: 232px; }      /* the height of the sticky header and Solver bar */
+.eqd #eqd-hero { scroll-margin-top: 6px; }
+.eqd.eqd-running .eqd-prompt { font-size: 18px; margin: 2px 0 6px; }
+.eqd.eqd-running .eqd-spot { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 4px 0; }
+.eqd.eqd-running .eqd-card { min-width: 46px; height: 62px; font-size: 24px; }
+.eqd.eqd-running .eqd-rowlabel { min-width: 0; }
+.eqd.eqd-running .eqd-tile strong { font-size: 20px; }
+.eqd.eqd-running .eqd-tiles { margin: 4px 0; }
+.eqd.eqd-running .eqd-actions { margin: 6px 0; }
+.eqd.eqd-running .eqd-reveal p { margin: 3px 0; }
+.eqd .eqd-progress { font-size: 13px; color: var(--muted); margin: 4px 0; }
+.eqd .eqd-prompt { font: 400 22px/1.25 var(--display); margin: 6px 0 10px; }
+.eqd .eqd-spot { display: grid; gap: 8px; margin: 8px 0; }
+.eqd .eqd-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.eqd .eqd-rowlabel { min-width: 120px; font-size: 13px; color: var(--muted); }
+.eqd .eqd-cardrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.eqd .eqd-card { display: inline-grid; place-items: center; min-width: 58px; height: 80px; padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); font: 600 30px/1 var(--sans); color: var(--text); box-shadow: 0 3px 10px color-mix(in srgb, var(--text) 14%, transparent); }
+.eqd .eqd-suit-h, .eqd .eqd-suit-d { color: var(--bad); }
+.eqd .eqd-range { display: grid; gap: 2px; }
+.eqd .eqd-notation { font: 13px/1.4 var(--mono, monospace); overflow-wrap: anywhere; }
+.eqd .eqd-guess { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin: 12px 0; }
+.eqd .eqd-number-label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.eqd #eqd-number { width: 110px; font-size: 22px; padding: 6px 8px; }
+.eqd .eqd-slider { flex: 1 1 220px; min-width: 160px; height: 44px; accent-color: var(--accent); opacity: .55; }
+.eqd .eqd-slider.touched { opacity: 1; }
+.eqd #eqd-confirm { min-width: 140px; min-height: 44px; font-size: 18px; }
+.eqd .eqd-clock { font: 600 18px/1 var(--sans); color: var(--gold); }
+.eqd .eqd-reveal { margin: 10px 0; }
+.eqd .eqd-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 8px 0; }
+.eqd .eqd-tile { padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); min-width: 0; }
+.eqd .eqd-tile small { display: block; color: var(--muted); font-size: 12px; }
+.eqd .eqd-tile strong { display: block; font-size: 24px; line-height: 1.2; }
+.eqd .eqd-tile span { display: block; color: var(--muted); font-size: 12px; }
+.eqd .eqd-line { font-size: 17px; margin: 8px 0 4px; }
+.eqd .eqd-close { color: var(--good); }
+.eqd .eqd-why { margin: 4px 0; }
+.eqd .eqd-lean { font: 400 20px/1.3 var(--display); margin: 8px 0; }
+.eqd .eqd-figure { margin: 12px 0; max-width: 460px; }
+.eqd .eqd-svg { width: 100%; height: auto; display: block; background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; }
+.eqd .eqd-grid { stroke: var(--line); stroke-width: 1; }
+.eqd .eqd-diagonal { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.eqd .eqd-tick, .eqd .eqd-axis { fill: var(--muted); font: 11px var(--sans); }
+.eqd .eqd-dot { fill: none; stroke: var(--text); stroke-width: 2; }
+.eqd .eqd-dot-close { fill: var(--good); stroke: var(--good); fill-opacity: .55; }
+.eqd .eqd-worst { margin: 6px 0; padding-left: 18px; }
+.eqd .eqd-worst li { margin: 6px 0; }
+.eqd .eqd-table { border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+.eqd .eqd-table th, .eqd .eqd-table td { padding: 5px 10px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+.eqd .eqd-table th:first-child, .eqd .eqd-table td:first-child { text-align: left; }
+.eqd .eqd-table th { color: var(--muted); font-weight: 600; font-size: 12px; }
+.eqd .eqd-runs { margin: 8px 0; padding-left: 18px; font-size: 13px; }
+@media (max-width: 520px) {
+  .eqd.eqd-running #eqd-intro { display: none; }
+  .eqd.eqd-running { padding-top: 8px; padding-bottom: 8px; }
+  .eqd .eqd-progress { font-size: 12px; margin: 0; }
+  .eqd.eqd-running .eqd-prompt { font-size: 16px; margin: 2px 0 6px; }
+  .eqd #eqd-run, .eqd #eqd-results, .eqd #eqd-setup { scroll-margin-top: 6px; }
+  .eqd.eqd-running .eqd-spot { display: grid; gap: 4px; margin: 4px 0; }
+  .eqd .eqd-row { gap: 8px; flex-wrap: nowrap; }
+  .eqd.eqd-running .eqd-rowlabel { min-width: 74px; font-size: 12px; }
+  .eqd .eqd-cardrow { gap: 5px; flex-wrap: nowrap; }
+  .eqd.eqd-running .eqd-card { min-width: 40px; height: 54px; padding: 0 4px; font-size: 22px; border-radius: 8px; }
+  .eqd .eqd-notation { font-size: 12px; }
+  .eqd .eqd-guess { gap: 8px; margin: 6px 0; align-items: center; }
+  .eqd .eqd-number-label { flex: 1 1 100%; grid-template-columns: auto 1fr; align-items: center; gap: 8px; }
+  .eqd #eqd-number { width: 100%; min-height: 44px; }
+  .eqd .eqd-slider { flex: 1 1 100%; min-height: 44px; height: 44px; }
+  .eqd #eqd-confirm { flex: 1 1 100%; min-height: 44px; }
+  .eqd .eqd-actions button, .eqd .eqd-runs button { min-height: 44px; }
+  .eqd .eqd-tiles { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .eqd.eqd-running .eqd-tile { padding: 4px 6px; }
+  .eqd.eqd-running .eqd-tile strong { font-size: 16px; }
+  .eqd.eqd-running .eqd-tile span { display: none; }
+  .eqd .eqd-table { display: block; overflow-x: auto; }
+}
+/* phone pass 3: the countdown in gold is darkened to 4.5:1 on the light page; the chart's tick and axis text is drawn larger so it reads at 12 px once the drawing is scaled to the screen */
+@media (max-width: 520px), (pointer: coarse) and (max-height: 520px) {
+  .eqd .eqd-clock { color: color-mix(in srgb, var(--gold) 45%, var(--text)); }
+}
+@media (max-width: 520px) { .eqd .eqd-tick, .eqd .eqd-axis { font-size: 15px; } }
+@media (max-width: 380px) { .eqd .eqd-tick, .eqd .eqd-axis { font-size: 16.5px; } }
+@media (max-width: 520px) {
+  /* the score's tables break at spaces, not inside a word ("stre / et"); one that is still too wide slides sideways inside its own box */
+  .eqd .eqd-table th, .eqd .eqd-table td { overflow-wrap: normal; padding: 5px 6px; font-size: 13px; }
+  .eqd .eqd-table th { font-size: 12px; }
+}
+@media (max-width: 520px) {
+  /* a table wider than the screen slides inside its own box; the shadow at the edge that has more to see is the hint */
+  .eqd .eqd-table { max-width: 100%; background:
+    linear-gradient(to right, var(--panel) 30%, transparent) left center / 36px 100% no-repeat local,
+    linear-gradient(to left, var(--panel) 30%, transparent) right center / 36px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--text) 35%, transparent), transparent) left center / 12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--text) 35%, transparent), transparent) right center / 12px 100% no-repeat scroll; }
+}

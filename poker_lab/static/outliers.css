@@ -1,0 +1,55 @@
+/* Find the outliers (docs/OUTLIERS_SPEC.md): the walk, the extra cuts and the saved views on the Win rate page. It uses the tables, tabs and chips of winrate.css; this file adds only
+   what is new. Theme variables only. On a phone the rail and the tables scroll inside their own boxes, rows and buttons are 40px tall and the page never scrolls sideways. */
+.wo-walk, .wo-cuts, .wo-views { min-width: 0; }
+.wo-msg { margin: 4px 0; }
+.wo-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.wo-head h3 { margin: 0; }
+.wo-status { margin: 6px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.wo-rail { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; padding: 0; list-style: none; }
+.wo-rail-item { margin: 0; }
+.wo-rail-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+.wo-rail-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wo-num { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 11px; border: 1px solid var(--line); font-size: 12px; font-variant-numeric: tabular-nums; }
+.wo-rail-item.current .wo-rail-btn { border-color: var(--accent); background: var(--panel2); font-weight: 600; }
+.wo-rail-item.current .wo-num { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.wo-rail-item.done .wo-num { border-color: var(--accent); }
+.wo-step h4 { margin: 10px 0 4px; font-size: 18px; }
+.wo-step h5 { margin: 12px 0 4px; font-size: 15px; }
+.wo-scroll { max-width: 100%; overflow-x: auto; }
+.wo-table { min-width: 560px; }
+.wo-table caption { text-align: left; padding: 4px 0; color: var(--muted); font-size: 13px; }
+.wo-group th { text-align: left; background: var(--panel2); font-size: 13px; color: var(--muted); }
+.wo-marked th, .wo-marked td { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.wo-marks, .wo-figures, .wo-sum-list { margin: 6px 0; padding-left: 18px; }
+.wo-mark, .wo-sum-item { margin: 0 0 10px; overflow-wrap: anywhere; }
+.wo-tag { display: inline-block; padding: 1px 8px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; font-weight: 600; }
+.wo-tag-higher, .wo-tag-lower { border-color: var(--accent); }
+.wo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 6px 0 0; }
+.wo-note { margin: 0; }
+.wo-nav { display: flex; gap: 8px; margin: 12px 0; }
+.wo-plan { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 12px 0; }
+.wo-lost { margin: 4px 0 8px; }
+.wo-split { margin: 0 0 8px; }
+.wo-split select { min-height: 34px; max-width: 100%; }
+.wo-tabs { margin: 0 0 8px; }
+.wo-view-list { margin: 6px 0; padding: 0; list-style: none; }
+.wo-view { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.wo-view-filters { flex: 1 1 200px; overflow-wrap: anywhere; }
+.wo-save { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 8px 0; }
+.wo-save input, .wo-view input { min-height: 34px; max-width: 100%; }
+.wo-sum-link { overflow-wrap: anywhere; }
+
+@media (max-width: 720px) {
+  .wo-rail { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .wo-rail-item { flex: none; }
+  .wo-rail-btn { min-height: 40px; }
+  .wo-table th, .wo-table td { height: 40px; }
+  .wo-actions button, .wo-nav button, .wo-plan button, .wo-save button, .wo-view button, .wo-head button, #wo-open { min-height: 40px; }
+  .wo-split select, .wo-save input, .wo-view input { min-height: 40px; width: 100%; }
+  .wo-save label { display: grid; width: 100%; gap: 4px; }
+  .wo-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .wo-tabs .wr-tab { flex: none; }
+}
+@media (pointer: coarse) and (max-height: 520px) {
+  .wo-rail-btn, .wo-actions button, .wo-nav button { min-height: 40px; }
+}

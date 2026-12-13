@@ -1,0 +1,15 @@
+/* Sending a hand to another account (docs/RANGE_QUIZ_SPEC.md, part 2): the count badge on the Hands tab, the "Sent to me" panel and the bar above a replay.
+   Theme variables only; it wraps at 390 px wide and never scrolls sideways. */
+.sent-badge { display: inline-block; min-width: 1.4em; margin-left: 6px; padding: 0 6px; font-size: 12px; font-weight: 700; line-height: 1.5; text-align: center; color: var(--accent-ink); background: var(--accent); border-radius: 999px; }
+.sent-badge[hidden] { display: none; }
+.sent-panel { margin: 0 0 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); overflow-wrap: anywhere; }
+.sent-panel[hidden] { display: none; }
+.sent-tabs { margin: 6px 0; flex-wrap: wrap; }
+.sent-message { margin: 4px 0; font-size: 14px; white-space: pre-wrap; }
+.sent-status.error { color: var(--bad); }
+#send-bar .sb-form { margin-top: 6px; }
+#send-bar .sb-form[hidden] { display: none; }
+#send-bar label { display: block; margin: 6px 0; font-size: 13px; }
+#send-bar input[type=email], #send-bar textarea { display: block; width: 100%; max-width: 100%; margin: 2px 0 0; padding: 5px 10px; box-sizing: border-box; font: inherit; }
+#send-bar .feed-check { display: flex; align-items: flex-start; gap: 6px; }
+#send-bar .error { color: var(--bad); }

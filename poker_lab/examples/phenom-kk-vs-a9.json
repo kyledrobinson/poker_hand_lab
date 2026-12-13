@@ -1,0 +1,25 @@
+{
+  "title": "KK vs A9 suited, all in before the flop",
+  "variant": "nlhe",
+  "source": "Phenom Poker NLH PKO screenshot",
+  "blinds": {"small": 1000, "big": 2000, "ante": 250},
+  "players": [
+    {"name": "BingoDonkey33", "stack": 52370, "cards": ""},
+    {"name": "MicroHog", "stack": 131349, "cards": ""},
+    {"name": "FunDumb", "stack": 24330, "cards": "Ad 9d"},
+    {"name": "RT22", "stack": 29312, "cards": ""},
+    {"name": "AliAllins", "stack": 48864, "cards": ""},
+    {"name": "Lynch088", "stack": 32516, "cards": "Kh Kc"},
+    {"name": "hagieburger", "stack": 66259, "cards": ""}
+  ],
+  "board": "Jh Qs 7s Th 3d",
+  "actions": [
+    {"player": "FunDumb", "action": "allin"},
+    {"player": "RT22", "action": "fold"},
+    {"player": "AliAllins", "action": "fold"},
+    {"player": "Lynch088", "action": "allin"},
+    {"player": "hagieburger", "action": "fold"},
+    {"player": "BingoDonkey33", "action": "fold"},
+    {"player": "MicroHog", "action": "fold"}
+  ]
+}

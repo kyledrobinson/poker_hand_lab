@@ -1,0 +1,92 @@
+/* Solver tab: Omaha equity, the PLO river solver, and the grouped Solver sub-nav. */
+.solver-nav-group { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+.solver-nav-group + .solver-nav-group { margin-left: 6px; padding-left: 10px; border-left: 1px solid var(--line); }
+.solver-nav-label { padding: 0 6px 0 8px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 640px) {
+  .solver-nav { width: 100%; border-radius: 18px; }
+  .solver-nav-group { width: 100%; }
+  .solver-nav-group + .solver-nav-group { margin-left: 0; padding-left: 0; border-left: 0; border-top: 1px solid var(--line); padding-top: 4px; }
+  .solver-nav a { padding: 6px 11px; font-size: 14px; }
+}
+
+/* ---------- Omaha equity ---------- */
+.oe .oe-card { display: inline-block; padding: 0 3px; font-weight: 600; white-space: nowrap; }
+.oe .oe-card.red, .oe-pick.red { color: #c0392b; }
+:root[data-theme="night"] .oe .oe-card.red, :root[data-theme="night"] .oe-pick.red { color: #ff7a6b; }
+.oe-cards { display: inline-flex; flex-wrap: wrap; gap: 1px 4px; }
+.oe-top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px 16px; margin-top: 14px; max-width: 760px; }
+.oe-top label, .oe-boards label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.oe-seats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin-top: 14px; }
+.oe-seat { min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-left: 4px solid var(--seat, var(--line)); border-radius: 12px; background: var(--panel2); }
+.oe-seat-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 8px; }
+.oe-seat-head select { flex: 1 1 150px; min-width: 0; }
+.oe-seat .secondary.small { margin: 0; padding: 3px 11px; font-size: 13px; }
+.oe-seat-input { width: 100%; }
+.oe-random { margin: 4px 0 0; }
+.oe-msg { margin: 6px 0 0; min-height: 1.3em; }
+.oe-msg.error, .oe-error, .oe-stale { color: var(--bad); }
+.oe-error { margin: 8px 0 0; font-size: 14px; min-height: 1.4em; }
+.oe-seat-buttons { margin-top: 10px; }
+.oe-boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin-top: 14px; }
+.oe-boards input { width: 100%; }
+input[aria-invalid=true], textarea[aria-invalid=true] { border-color: var(--bad); }
+.oe-picker { margin-top: 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.oe-picker summary { cursor: pointer; font-weight: 600; }
+.oe-picker .pills { margin: 8px 0; flex-wrap: wrap; }
+.oe-deck { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 3px; max-width: 640px; }
+.oe-pick { min-width: 0; padding: 6px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); font: 600 14px var(--sans); text-align: center; }
+.oe-pick.red { color: #c0392b; }
+.oe-pick[aria-pressed=true] { background: var(--game); color: var(--game-ink); border-color: transparent; }
+.oe-pick:disabled { opacity: .3; cursor: not-allowed; }
+.oe-run { margin-top: 16px; }
+.oe-out { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.oe-honest { margin: 0 0 10px; font: 400 19px/1.35 var(--display); }
+.oe-bar { display: flex; height: 44px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel2); }
+.oe-seg { min-width: 0; overflow: hidden; white-space: nowrap; display: flex; align-items: center; justify-content: center; padding: 0 6px; flex-basis: 0; font-size: 14px; font-weight: 600; color: var(--text); }
+.oe-tablewrap { max-width: 100%; overflow-x: auto; margin-top: 12px; }
+.oe-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.oe-table th, .oe-table td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; font-weight: 400; }
+.oe-table thead th { color: var(--muted); font-size: 12.5px; font-weight: 600; }
+.oe-table th:first-child, .oe-table td:first-child, .oe-table td:nth-child(2) { text-align: left; }
+.oe-table tbody th { font-weight: 600; }
+.oe-eq { font-weight: 600; }
+.oe-swatch { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 3px; }
+.oe-hilo, .oe-detail { margin: 8px 0 0; }
+.oe-extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 22px; margin-top: 12px; }
+.oe-extra h3 { font-size: 16px; margin: 8px 0 4px; }
+.oe-extra p { margin: 4px 0; font-size: 14px; }
+.oe-extras > .fine { grid-column: 1 / -1; }
+.fine.error { color: var(--bad); }
+
+/* ---------- PLO river ---------- */
+.plo-list { width: 100%; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.plo-list-label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.plo-helper { margin-top: 14px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.plo-helper summary { cursor: pointer; font-weight: 600; }
+.plo-helper-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 14px; margin: 10px 0; }
+.plo-helper label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.plo-helper textarea { width: 100%; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.plo-limit { margin: 4px 0 10px; }
+#plo-table .oe-card { padding: 0 2px; font-weight: 600; }
+#plo-table .oe-card.red { color: #c0392b; }
+:root[data-theme="night"] #plo-table .oe-card.red { color: #ff7a6b; }
+#plo-table th:first-child { white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .oe-seats, .oe-extras, .plo-helper-row { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .oe-top, .oe-boards { grid-template-columns: minmax(0, 1fr); }
+  .oe-honest { font-size: 17px; }
+  .oe-deck { gap: 2px; }
+  .oe-pick { padding: 6px 0; font-size: 12px; }
+}
+
+/* Phone pass: the 52-card picker keeps its four suit rows and scrolls sideways (a fade at the right edge says so), with cards big enough to tap. */
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  .oe-deck { grid-template-columns: repeat(13, 40px); gap: 4px; max-width: 100%; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
+  .oe-pick { min-height: 40px; padding: 0; }
+}
+
+.oe-pick.red[aria-pressed=true] { color: var(--game-ink); }      /* a picked red card keeps the ink that reads on the game colour (night mode: red on the bright game colour was 1.1:1) */

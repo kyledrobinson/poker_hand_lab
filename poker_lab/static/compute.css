@@ -1,0 +1,5 @@
+.cmp-box { margin: .5rem 0; }
+.cmp-box select:disabled { opacity: .7; }
+#ce-log, #ce-report { white-space: pre-wrap; max-height: 24rem; overflow: auto; padding: .5rem; border: 1px solid currentColor; border-radius: 4px; font-size: .85rem; }
+#ce-checks { margin: .5rem 0; }
+.sh-compute-line { margin: .25rem 0; }

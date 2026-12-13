@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "poker-hand-lab"
+version = "0.3.0"
+description = "Offline poker research contracts and deterministic validation harness"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+table = ["pokerkit==0.7.7"]   # needed for the Play tab variants; the Kuhn research tools run without it
+
+[tool.setuptools.packages.find]
+include = ["poker_lab*"]
+
+[tool.setuptools.package-data]
+poker_lab = ["schemas/*.json", "drafts/*.json", "data/*.json"]
+
+[project.scripts]
+poker-lab = "poker_lab.__main__:main"

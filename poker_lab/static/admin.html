@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-mode="server">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Poker Hand Lab · Admin</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/server.css">
+<link rel="stylesheet" href="/onboarding.css">
+<script src="/theme.js"></script>
+<script src="/sitekit.js" defer></script>
+<script src="/admin.js" defer></script>
+</head>
+<body>
+<canvas id="flow" aria-hidden="true"></canvas>
+<div id="sk-head"></div>
+<main class="sk-main wide">
+  <h1>Admin</h1>
+  <nav id="ad-tabs" class="sk-tabs" aria-label="Admin sections"></nav>
+  <p id="sk-status" class="sk-status" role="status"></p>
+  <section id="ad-body" class="sk-card"></section>
+</main>
+<dialog id="ad-reauth" aria-labelledby="ad-reauth-title">
+  <form method="dialog" id="ad-reauth-form">
+    <h2 id="ad-reauth-title">Confirm with your password</h2>
+    <p id="ad-reauth-why" class="fine"></p>
+    <label>Your password<input id="ad-reauth-password" type="password" autocomplete="current-password" maxlength="200"></label>
+    <div class="buttons"><button id="ad-reauth-ok" type="submit" class="primary" value="ok">Confirm</button>
+    <button id="ad-reauth-cancel" type="button" class="secondary">Cancel</button></div>
+  </form>
+</dialog>
+</body>
+</html>

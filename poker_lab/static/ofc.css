@@ -1,0 +1,258 @@
+/* Open-Face Chinese Pineapple on the Play tab (ofc.js, docs/OFC_SPEC.md). While the board is on, the betting table, the solver column, the score pills, the hand history
+   and the table settings are not shown: none of them means anything without betting. The phone rules are at the end of this file. */
+#play.ofc-on :is(.playmain, .playfoot, .playhist, .scoreboard, #size-picker, #tourney-page) { display: none !important; }
+.ofc { --ycw: 54px; --ocw: 34px; --tcw: 60px; display: block; min-width: 0; }
+.ofc[hidden] { display: none; }
+.ofc-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin: 0 0 8px; }
+.ofc-status { flex: 1 1 260px; min-width: 0; margin: 0; font-size: 16px; line-height: 1.35; color: var(--text); }
+.ofc-score { display: flex; gap: 8px; flex: none; }
+.ofc-score div { display: flex; align-items: baseline; gap: 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel2); padding: 3px 14px; }
+.ofc-score small { font-size: 13px; color: var(--muted); }
+.ofc-score strong { font: 400 18px/1.3 var(--display); }
+.ofc-score .up, .ofc-res .up { color: var(--good); }
+.ofc-score .down, .ofc-res .down { color: var(--bad); }
+.ofc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 10px 18px; align-items: start; }
+.ofc-boards { display: grid; gap: 8px; min-width: 0; }
+.ofc-side { display: grid; gap: 8px; min-width: 0; align-content: start; }
+
+.ofc-seat { min-width: 0; padding: 6px 10px 8px; border: 1px solid var(--line); border-radius: 16px;
+  background: color-mix(in srgb, var(--game, var(--accent)) 12%, var(--panel2)); }
+.ofc-you { border-color: color-mix(in srgb, var(--game, var(--accent)) 45%, var(--line)); }
+.ofc-name { margin: 0 0 3px; font: 600 14px/1.3 var(--sans); color: var(--text); }
+.ofc-tag { margin-left: 6px; font-weight: 400; font-size: 12px; color: var(--muted); }
+.ofc-rows { display: grid; gap: 5px; }
+.ofc-row { display: grid; grid-template-columns: 62px auto minmax(0, 1fr); align-items: center; gap: 8px; padding: 2px 4px; border: 1px dashed transparent; border-radius: 10px; }
+.ofc-row.open { border-color: var(--game, var(--accent)); background: color-mix(in srgb, var(--game, var(--accent)) 10%, transparent); }
+.ofc-row.drop { border-color: var(--game, var(--accent)); background: color-mix(in srgb, var(--game, var(--accent)) 22%, transparent); }
+.ofc-rowlabel, .ofc-rowbtn { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); text-align: left; }
+.ofc-rowbtn { padding: 4px 6px; margin: 0; border-radius: 8px; background: transparent; border: 1px solid transparent; }
+.ofc-row.open .ofc-rowbtn { color: var(--text); border-color: var(--game, var(--accent)); background: var(--panel2); }
+.ofc-slots { display: flex; gap: 4px; min-width: 0; }
+.ofc-handname { min-width: 0; font-size: 13px; line-height: 1.25; color: var(--muted); }
+.ofc-you .ofc-handname { color: var(--text); }
+.ofc-slot { flex: none; display: block; width: var(--cw); aspect-ratio: 106 / 150; border: 1.5px dashed color-mix(in srgb, var(--text) 28%, transparent); border-radius: 7px; background: color-mix(in srgb, var(--bg) 40%, transparent); }
+.ofc-opp { --cw: var(--ocw); }
+.ofc-you { --cw: var(--ycw); }
+.ofc-traybox { --cw: var(--tcw); min-width: 0; padding: 6px 10px 8px; border: 1px solid color-mix(in srgb, var(--game, var(--accent)) 45%, var(--line)); border-radius: 16px; background: var(--panel2); }
+.ofc-tray-label { margin: 0 0 4px; min-height: 1.3em; font-size: 13px; color: var(--muted); }
+.ofc-tray { display: flex; flex-wrap: wrap; gap: 6px; min-height: calc(var(--tcw) * 1.41 + 8px); align-items: flex-end; padding-top: 8px; }
+
+.ofc-card { position: relative; flex: none; display: block; width: var(--cw); aspect-ratio: 106 / 150; padding: 0; margin: 0; border: 0; border-radius: 7px; background: none; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
+.ofc-card canvas { display: block; width: 100%; height: 100%; border-radius: 7px; }
+button.ofc-card { cursor: pointer; transition: transform 120ms, box-shadow 120ms; }
+button.ofc-card:hover:not(:disabled) { transform: translateY(-3px); }
+.ofc-card.selected { transform: translateY(-9px); box-shadow: 0 0 0 3px var(--game, var(--accent)), 0 8px 14px rgba(0, 0, 0, .35); }
+.ofc-card.staged { box-shadow: 0 0 0 2px var(--game, var(--accent)), 0 2px 6px rgba(0, 0, 0, .3); }
+.ofc-card.discard { opacity: .6; box-shadow: 0 0 0 2px var(--bad); }
+.ofc-card.thrown { opacity: .6; }
+.ofc-card.small { --cw: calc(var(--tcw) * .6); }
+.ofc-card.fresh { animation: ofc-fresh 1.6s ease-out 1; }
+@keyframes ofc-fresh { 0% { box-shadow: 0 0 0 2px var(--game, var(--accent)), 0 2px 6px rgba(0, 0, 0, .3); } 100% { box-shadow: 0 2px 6px rgba(0, 0, 0, .3); } }
+.ofc-num { position: absolute; left: 3px; bottom: 2px; padding: 0 4px; font: 700 11px/1.3 var(--sans); color: var(--text); background: color-mix(in srgb, var(--bg) 88%, transparent); border-radius: 6px; }
+.ofc-flag { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font: 700 11px/1.4 var(--sans); text-transform: uppercase; letter-spacing: .05em; color: #fff; background: var(--bad); }
+
+.ofc-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ofc-buttons button { margin: 0; }
+.ofc-buttons kbd, .ofc-keys kbd { font: 600 11px var(--sans); border: 1px solid currentColor; border-radius: 6px; padding: 0 5px; opacity: .75; }
+.ofc-traybox .ofc-buttons { margin-top: 8px; }
+.ofc-link { font-size: 14px; }
+.ofc-facts { display: grid; gap: 3px; min-height: 22px; }
+.ofc-facts p { margin: 0; font-size: 14px; line-height: 1.35; }
+.ofc-warn { color: var(--bad); font-weight: 600; }
+.ofc-good { color: var(--good); }
+.ofc-roy { color: var(--text); }
+.ofc-keys { margin: 0; line-height: 1.7; }
+.ofc-result { padding: 8px 12px 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel2); }
+.ofc-result h3 { margin: 0 0 6px; font: 400 20px/1.2 var(--display); }
+.ofc-res { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 4px; }
+.ofc-res li { display: grid; gap: 0; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.3; }
+.ofc-res strong { font-size: 14px; }
+.ofc-note, .ofc-total-line { margin: 3px 0; font-size: 13px; line-height: 1.4; }
+.ofc-total-line { font-weight: 600; }
+.ofc-history { margin: 0; }
+.ofc-history summary { cursor: pointer; font-size: 14px; }
+.ofc-hand-list { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 13px; max-height: 200px; overflow-y: auto; }
+.ofc-hand-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.ofc-hand-list .secondary { padding: 2px 12px; font-size: 12px; }
+.ofc-replay { margin: 8px 0 0; padding: 8px 12px; border: 1px solid var(--game, var(--accent)); border-radius: 14px; background: var(--panel2); }
+.ofc-replay-text { margin: 0 0 6px; font-size: 14px; }
+
+/* A window wide enough for two columns: both boards side by side at one card size, your tray, the buttons and the result in a column beside them.
+   The card size follows the height that is left (4.25 card widths for a board's three rows, 500 px for the page above and below it) and the width. */
+@media (min-width: 721px) and (min-height: 521px) {
+  .ofc { --ycw: clamp(34px, min(calc((100dvh - 390px) / 4.25), calc((100vw - 700px) / 10)), 70px); --ocw: var(--ycw); --tcw: calc(var(--ycw) * 1.1); }
+  .ofc-bar { margin-bottom: 6px; }
+  .ofc-status { font-size: 15px; }
+  .ofc-score div { padding: 1px 12px; }
+  .ofc-grid { grid-template-columns: auto auto minmax(260px, 1fr); grid-template-rows: auto 1fr; }
+  .ofc-boards { display: contents; }
+  .ofc-boards > .ofc-opp { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+  .ofc-boards > .ofc-you { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+  .ofc-boards > .ofc-traybox { grid-column: 3; grid-row: 1; align-self: start; }
+  .ofc-side { grid-column: 3; grid-row: 2; }
+  .ofc-row { grid-template-columns: 74px auto; grid-template-rows: auto 1fr; align-items: start; gap: 0 8px; }
+  .ofc-rowlabel, .ofc-rowbtn { grid-column: 1; grid-row: 1; }
+  .ofc-slots { grid-column: 2; grid-row: 1 / span 2; }
+  .ofc-handname { grid-column: 1; grid-row: 2; font-size: 11px; line-height: 1.2; padding: 0 6px; }
+  .ofc-traybox.many { --cw: min(calc(var(--tcw) * .8), 36px); }      /* a Fantasyland tray of 14 to 17 cards: six to a row, three rows, so both boards, the tray and Confirm fit a 1280 x 720 window */
+  .ofc-traybox .ofc-buttons kbd { display: none; }
+  .ofc-traybox .ofc-buttons { flex-wrap: nowrap; }
+  .ofc-traybox .ofc-buttons button { padding-left: 14px; padding-right: 14px; white-space: nowrap; }
+  .ofc-result { padding: 6px 10px 8px; }
+  .ofc-result h3 { font-size: 18px; margin-bottom: 2px; }
+  .ofc-res { margin-bottom: 4px; gap: 0; }
+  .ofc-res li { display: block; padding: 3px 0; font-size: 13px; }
+  .ofc-res strong { font-size: 13px; }
+  .ofc-note { font-size: 12px; margin: 2px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ofc-card.fresh { animation: none; } button.ofc-card { transition: none; } }
+
+/* ---- phones: the same board in one column (a computer window narrower than this gets it too) ---- */
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  .ofc { --ycw: clamp(38px, calc((100vw - 168px) / 5), 62px); --ocw: 30px; --tcw: min(calc((100vw - 84px) / 5 - 6px), 70px); }
+  .ofc-bar { gap: 4px 8px; margin-bottom: 6px; }
+  .ofc-status { flex: 1 1 100%; font-size: 15px; }
+  .ofc-score { width: 100%; gap: 4px; }
+  .ofc-score div { flex: 1 1 0; flex-direction: column; align-items: center; gap: 0; padding: 2px; border-radius: 14px; }
+  .ofc-score small { font-size: 12px; line-height: 1.2; }
+  .ofc-score strong { font-size: 16px; line-height: 1.2; }
+  .ofc-grid { grid-template-columns: minmax(0, 1fr); }
+  .ofc-seat, .ofc-traybox { padding: 5px 8px 7px; }
+  .ofc-row { grid-template-columns: 56px minmax(0, 1fr); gap: 2px 6px; padding: 1px 2px; }
+  .ofc-handname { grid-column: 2; font-size: 12px; margin-top: -1px; }
+  .ofc-opp .ofc-row { grid-template-columns: 56px auto minmax(0, 1fr); gap: 0 6px; }
+  .ofc-opp .ofc-handname { grid-column: 3; grid-row: 1; font-size: 12px; line-height: 1.2; margin: 0; }
+  .ofc-buttons { flex-wrap: nowrap; }
+  .ofc-buttons button { padding-left: 12px; padding-right: 12px; white-space: nowrap; }
+  .ofc-slots { gap: 3px; }
+  .ofc-rowbtn { min-height: 40px; }
+  .ofc-opp .ofc-rowlabel { font-size: 12px; }
+  .ofc-tray { gap: 6px; }
+  .ofc-buttons { gap: 8px; }
+  .ofc-buttons button, .ofc-hand-list .secondary { min-height: 44px; }
+  .ofc-buttons kbd, .ofc-keys { display: none; }
+  .ofc-traybox .ofc-buttons { position: sticky; bottom: 4px; z-index: 5; padding: 6px; margin: 8px -4px -4px; border-radius: 18px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); }
+  .ofc-traybox .ofc-buttons .primary { flex: 1 1 100px; }
+  .ofc-hand-list li { padding: 2px 0; }
+  .ofc-num { font-size: 12px; }
+  .ofc-traybox.many { --cw: min(calc((100vw - 84px) / 6 - 6px), 54px); }      /* 14 to 17 cards (Fantasyland): six to a row, so the tray is three rows and Confirm does not sit over cards */
+}
+/* a phone on its side: your rows, the opponent's rows and the tray side by side, the facts and the result under them */
+@media (pointer: coarse) and (max-height: 520px) and (min-width: 560px) {
+  .ofc { --ycw: clamp(34px, calc((100vh - 150px) / 6.3), 52px); --ocw: max(28px, calc(var(--ycw) * .62)); --tcw: calc(var(--ycw) * 1.12); }
+  .ofc-bar { flex-wrap: nowrap; margin-bottom: 4px; }
+  .ofc-status { flex: 1 1 auto; font-size: 14px; }
+  .ofc-score { width: auto; }
+  .ofc-score div { flex-direction: row; align-items: baseline; gap: 6px; padding: 1px 10px; border-radius: 999px; }
+  .ofc-grid { grid-template-columns: minmax(0, 1fr); }
+  .ofc-boards { grid-template-columns: auto auto minmax(0, 1fr); align-items: start; gap: 6px; }
+  .ofc-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ofc-rowlabel, .ofc-rowbtn { font-size: 12px; min-height: 0; padding: 0 2px; }
+  .ofc-you .ofc-row { grid-template-columns: 58px auto; grid-template-rows: auto auto; align-items: center; column-gap: 4px; }      /* the row's name is a 40 px button beside its cards, not a strip above them */
+  .ofc-you .ofc-rowbtn { grid-column: 1; grid-row: 1 / span 2; min-height: 40px; align-self: center; }
+  .ofc-you .ofc-slots { grid-column: 2; grid-row: 1; }
+  .ofc-you .ofc-handname { grid-column: 2; grid-row: 2; font-size: 12px; margin-top: 0; }
+  .ofc-handname { grid-column: 1; font-size: 12px; margin-top: 0; }
+  .ofc-opp .ofc-rowlabel, .ofc-opp .ofc-handname { font-size: 12px; }
+  .ofc-traybox .ofc-buttons { position: static; padding: 0; margin: 6px 0 0; background: none; backdrop-filter: none; }
+  .ofc-traybox .ofc-buttons button { min-height: 40px; padding-left: 14px; padding-right: 14px; }
+  .ofc-tray { gap: 4px; }
+}
+
+/* the panel grows with the board (the page scrolls when the window is short) instead of clipping what overflows it */
+#play.ofc-on .panel.play { flex: 0 0 auto; max-height: none; }
+.ofc-tray:has(.small) { min-height: 0; padding-top: 2px; }
+.ofc-buttons.ofc-deals { flex-wrap: wrap; }
+.ofc-deals .ofc-link { flex: 1 1 100%; }
+@media (max-width: 720px) { .ofc-res li { display: block; } }
+
+/* the history: hands of the session on screen and past sessions, laid out as the Drills page lists its runs (one row each, the words first, the buttons at the right) */
+.ofc-hand-list { max-height: 280px; gap: 0; }
+.ofc-hand-list li { padding: 6px 0; border-bottom: 1px solid var(--line); gap: 4px 8px; }
+.ofc-hand-list li > span { flex: 1 1 220px; min-width: 0; }
+.ofc-hand-list li:last-child { border-bottom: 0; }
+.ofc-hand-list button[aria-label^="Delete"], #ofc-delete-session { background: transparent; border-color: transparent; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.ofc-hand-list button[aria-label^="Delete"]:hover, #ofc-delete-session:hover { color: var(--bad); border-color: var(--line); }
+.ofc-subhead { margin: 14px 0 2px; font: 600 14px/1.3 var(--sans); color: var(--text); }
+#ofc-hand-pager, #ofc-session-pager { margin: 6px 0; justify-content: space-between; }
+#ofc-hand-page, #ofc-session-page { flex: 1 1 140px; text-align: center; margin: 0; }
+#ofc-hand-actions { margin: 6px 0 0; }
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  .ofc-hand-list { max-height: none; }
+  .ofc-hand-list li { min-height: 40px; padding: 4px 0; font-size: 14px; }
+  .ofc-hand-list button[aria-label^="Delete"] { margin-left: auto; }
+  #ofc-hand-pager, #ofc-session-pager { flex-wrap: wrap; }
+  #ofc-hand-pager button, #ofc-session-pager button, #ofc-delete-session { min-height: 44px; }
+  #ofc-hand-page, #ofc-session-page { order: -1; flex: 1 1 100%; font-size: 13px; }
+}
+@media (max-width: 720px) { .ofc-hand-list li > span { flex: 1 1 100%; } }      /* on a narrow phone the words get the whole line and the buttons sit under them */
+
+/* ---- three players (you and two bots): the opponents side by side on top, yours below and largest, the tray and the rest in a column beside them ---- */
+.ofc-players { display: flex; align-items: center; gap: 4px; flex: none; }
+.ofc-players-label { font-size: 13px; color: var(--muted); padding-right: 2px; }
+.ofc-players .pill { min-width: 34px; padding: 3px 12px; }
+.ofc-players .pill:disabled { opacity: .55; cursor: default; }
+.ofc-lshort, .ofc-enlarge { display: none; }
+.ofc-pairs li { display: block; }
+@media (min-width: 721px) and (min-height: 521px) {
+  /* both opponents' rows must fit in the height with yours: 436 px of page and two boards' trimmings, then 4.25 card widths for each board's three rows (the opponents at two thirds of yours) */
+  .ofc.three { --ycw: clamp(30px, min(calc((100dvh - 446px) / 7.06), calc((100vw - 520px) / 7)), 64px); --ocw: clamp(20px, calc(var(--ycw) * .66), 44px); --tcw: clamp(34px, calc(var(--ycw) * 1.15), 58px); }
+  .ofc.three .ofc-grid { grid-template-columns: auto auto minmax(240px, 1fr); grid-template-rows: auto 1fr; }
+  .ofc.three .ofc-boards > .ofc-opp { grid-column: 1; grid-row: 1; align-self: start; }
+  .ofc.three .ofc-boards > .ofc-opp2 { grid-column: 2; grid-row: 1; align-self: start; }
+  .ofc.three .ofc-boards > .ofc-you { grid-column: 1 / span 2; grid-row: 2; align-self: start; }
+  .ofc.three .ofc-boards > .ofc-traybox { grid-column: 3; grid-row: 1; align-self: start; }
+  .ofc.three .ofc-side { grid-column: 3; grid-row: 2; }
+  .ofc.three .ofc-opp .ofc-row { grid-template-columns: 60px auto; }
+  .ofc.three .ofc-opp .ofc-handname { font-size: 10.5px; padding: 0 2px; }
+  .ofc.three .ofc-name { margin-bottom: 1px; font-size: 13px; }
+  .ofc.three .ofc-seat { padding: 4px 8px 6px; }
+  .ofc.three .ofc-traybox.many { --cw: min(calc(var(--tcw) * .62), 28px); }       /* a Fantasyland tray of 14 to 17 cards stays short: seven or more to a row */
+  .ofc.three .ofc-res li { padding: 2px 0; font-size: 12px; }
+  .ofc.three .ofc-result h3 { font-size: 16px; }
+  .ofc.three .ofc-note { font-size: 12px; margin: 1px 0; }
+}
+
+/* ---- phones, three players: the two opponents are compact boards side by side; a tap enlarges one (and a second tap, or Close, puts it back) ---- */
+@media (max-width: 720px) {
+  .ofc.three { --ocw: clamp(20px, calc((100vw - 150px) / 10), 30px); }
+  .ofc.three .ofc-boards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ofc.three .ofc-boards > .ofc-you, .ofc.three .ofc-boards > .ofc-traybox, .ofc.three .ofc-boards > .ofc-opp.enl { grid-column: 1 / -1; }
+  .ofc.three .ofc-opp:not(.enl) { cursor: pointer; padding: 4px 6px 6px; }
+  .ofc.three .ofc-opp:not(.enl) .ofc-row { grid-template-columns: 14px auto; gap: 0 4px; padding: 0; }
+  .ofc.three .ofc-opp:not(.enl) .ofc-handname { display: none; }
+  .ofc.three .ofc-opp:not(.enl) .ofc-slots { gap: 2px; }
+  .ofc.three .ofc-opp:not(.enl) .ofc-lfull { display: none; }
+  .ofc.three .ofc-opp:not(.enl) .ofc-lshort { display: inline; }
+  .ofc.three .ofc-opp:not(.enl) .ofc-rowlabel { font-size: 11px; }
+  .ofc.three .ofc-opp:not(.enl) .ofc-name { font-size: 12px; }
+  .ofc.three .ofc-opp:not(.enl) .ofc-tag { display: block; margin: 0; font-size: 11px; }
+  .ofc.three .ofc-opp.enl { --cw: clamp(30px, calc((100vw - 168px) / 5), 54px); }
+  .ofc.three .ofc-enlarge { display: inline-block; min-height: 32px; margin: 0 0 0 4px; padding: 2px 10px; font-size: 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); }
+  .ofc.three .ofc-name { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
+}
+/* a phone on its side, three players: the two opponents, yours and the tray in one row */
+@media (pointer: coarse) and (max-height: 520px) and (min-width: 560px) {
+  .ofc.three .ofc-boards { grid-template-columns: auto auto auto minmax(0, 1fr); }
+  .ofc.three .ofc-boards > .ofc-you, .ofc.three .ofc-boards > .ofc-traybox, .ofc.three .ofc-boards > .ofc-opp.enl { grid-column: auto; }
+  .ofc.three .ofc-opp .ofc-row { grid-template-columns: minmax(0, 1fr); }
+  .ofc.three .ofc-opp:not(.enl) .ofc-handname { display: none; }
+}
+
+/* ---- the hand is over: the result must fit a 1280 x 720 window, so the totals and Deal are at the top, the rows are one short line each, and what still does not fit scrolls inside the box ---- */
+.ofc-prow { display: block; }
+@media (min-width: 721px) and (min-height: 521px) {
+  .ofc.over .ofc-keys, .ofc.over .ofc-facts { display: none; }
+  .ofc.over .ofc-side { gap: 4px; }
+  .ofc.over .ofc-result { max-height: max(140px, calc(100dvh - 504px)); overflow-y: auto; overscroll-behavior: contain; }
+  .ofc.three.over .ofc-result { max-height: max(110px, calc(100dvh - 600px)); }          /* three players: the side column starts lower, beside your board */
+  .ofc.over .ofc-result h3 { position: sticky; top: 0; background: var(--panel2); }
+  .ofc.over .ofc-res li { padding: 1px 0; font-size: 12px; line-height: 1.25; }
+  .ofc.over .ofc-res li strong { display: inline; }
+  .ofc.over .ofc-res li > span { font-size: 12px; }
+  .ofc.over .ofc-pairs li { display: grid; grid-template-columns: 1fr; padding: 2px 0; }
+  .ofc.over .ofc-pairs .ofc-prow { font-size: 11.5px; line-height: 1.2; padding-left: 8px; }
+  .ofc.over .ofc-note, .ofc.over .ofc-total-line { font-size: 12px; margin: 1px 0; line-height: 1.3; }
+  .ofc.over .ofc-traybox { padding: 4px 10px 5px; }
+  .ofc.over .ofc-traybox .ofc-tray-label { margin: 0 0 2px; font-size: 12px; }
+}

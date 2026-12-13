@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-mode="server">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Poker Hand Lab · Sign in</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/server.css">
+<script src="/theme.js"></script>
+<script src="/sitekit.js" defer></script>
+<script src="/login.js" defer></script>
+</head>
+<body>
+<canvas id="flow" aria-hidden="true"></canvas>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">♠</span><span class="brand-name">Poker Hand Lab</span></a>
+</header>
+<main class="sk-main">
+  <div id="sk-notice" class="sk-notice" role="status" hidden></div>
+  <section class="sk-card" aria-live="polite">
+    <h1 id="sk-title">Sign in</h1>
+    <form id="sk-login" hidden>
+      <label>Email<input id="login-email" type="email" autocomplete="username" required maxlength="254"></label>
+      <label>Password<input id="login-password" type="password" autocomplete="current-password" required maxlength="200"></label>
+      <div class="buttons"><button type="submit" class="primary">Sign in</button></div>
+      <p class="fine">Have an invite code? <a href="/signup">Create an account</a>.</p>
+    </form>
+    <form id="sk-signup" hidden>
+      <p class="fine">This site is open to invited testers. Enter the invite code you were given.</p>
+      <label>Invite code<input id="signup-code" type="text" autocomplete="off" required maxlength="40" spellcheck="false"></label>
+      <label>Email (used to sign in; no mail is sent)<input id="signup-email" type="email" autocomplete="username" required maxlength="254"></label>
+      <label>Display name<input id="signup-name" type="text" autocomplete="nickname" required maxlength="40"></label>
+      <label>Password (at least 10 characters)<input id="signup-password" type="password" autocomplete="new-password" required minlength="10" maxlength="200"></label>
+      <div class="buttons"><button type="submit" class="primary">Create account</button></div>
+      <p class="fine">Already have an account? <a href="/login">Sign in</a>.</p>
+    </form>
+    <form id="sk-reset" hidden>
+      <p class="fine">Choose a new password for your account. The link you were given works once.</p>
+      <label>New password (at least 10 characters)<input id="reset-password" type="password" autocomplete="new-password" required minlength="10" maxlength="200"></label>
+      <div class="buttons"><button type="submit" class="primary">Set the password</button></div>
+    </form>
+    <p id="sk-status" class="sk-status" role="status"></p>
+    <p id="sk-links" class="fine"></p>
+  </section>
+</main>
+</body>
+</html>

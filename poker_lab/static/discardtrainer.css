@@ -1,0 +1,56 @@
+/* The Pineapple discard drill of the Solver tab (discardtrainer.js). It borrows the equity drill's setup, tile, table and card styles (the page carries the eqd
+   class too); everything for the three tappable cards is here. Its phone rules are at the bottom, inside the one max-width query. */
+.dtr #dtr-run, .dtr #dtr-results, .dtr #dtr-setup { scroll-margin-top: 232px; }      /* the height of the sticky header and Solver bar */
+.dtr .dtr-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 10px 0; max-width: 560px; }
+.dtr .dtr-col { display: grid; gap: 4px; align-content: start; justify-items: stretch; min-width: 0; }
+.dtr .dtr-card { display: grid; place-items: center; align-content: center; gap: 2px; min-height: 96px; padding: 6px; border: 2px solid var(--line); border-radius: 12px; background: var(--panel2); color: var(--text); cursor: pointer; box-shadow: 0 3px 10px color-mix(in srgb, var(--text) 14%, transparent); }
+.dtr .dtr-card strong { font: 600 34px/1 var(--sans); }
+.dtr .dtr-card small { font-size: 11px; color: var(--muted); }
+.dtr .eqd-suit-h, .dtr .eqd-suit-d { color: var(--bad); }
+.dtr .dtr-card:disabled { opacity: 1; cursor: default; }
+.dtr .dtr-sel .dtr-card { border-color: var(--accent); outline: 3px solid var(--accent); outline-offset: 1px; }
+.dtr .dtr-sel .dtr-card strong { text-decoration: line-through; text-decoration-thickness: 2px; }
+.dtr .dtr-tag { min-height: 16px; font-size: 12px; color: var(--muted); text-align: center; }
+.dtr .dtr-figtile { text-align: center; }
+.dtr .dtr-top { border-color: var(--good); }
+.dtr.dtr-running .eqd-spot { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 4px 0; }
+.dtr.dtr-running .eqd-card { min-width: 46px; height: 62px; font-size: 24px; }
+.dtr.dtr-running .eqd-rowlabel { min-width: 0; }
+.dtr.dtr-running .eqd-prompt { font-size: 18px; margin: 2px 0 6px; }
+.dtr.dtr-running .dtr-cards { margin: 6px 0; }
+.dtr.dtr-running .eqd-reveal { margin: 4px 0; }
+.dtr.dtr-running .eqd-reveal p { margin: 3px 0; }
+.dtr.dtr-running .eqd-actions { margin: 6px 0; }
+.dtr #dtr-confirm { min-width: 140px; min-height: 44px; font-size: 18px; }
+.dtr #dtr-next { min-width: 140px; min-height: 44px; font-size: 18px; }
+.dtr .dtr-notes p { margin: 4px 0; }
+@media (max-width: 520px) {
+  .dtr.dtr-running #dtr-intro { display: none; }
+  .dtr.dtr-running { padding-top: 8px; padding-bottom: 8px; }
+  .dtr #dtr-run, .dtr #dtr-results, .dtr #dtr-setup { scroll-margin-top: 6px; }
+  .dtr .eqd-progress { font-size: 12px; margin: 0; }
+  .dtr.dtr-running .eqd-prompt { font-size: 16px; margin: 2px 0 6px; }
+  .dtr.dtr-running .eqd-spot { display: grid; gap: 4px; margin: 4px 0; }
+  .dtr .eqd-row { gap: 8px; flex-wrap: nowrap; }
+  .dtr.dtr-running .eqd-rowlabel { min-width: 74px; font-size: 12px; }
+  .dtr .eqd-cardrow { gap: 5px; flex-wrap: nowrap; }
+  .dtr.dtr-running .eqd-card { min-width: 40px; height: 54px; padding: 0 4px; font-size: 22px; border-radius: 8px; }
+  .dtr .eqd-notation { font-size: 12px; }
+  .dtr .dtr-cards { gap: 6px; margin: 6px 0; }
+  .dtr .dtr-card { min-height: 76px; padding: 4px; }
+  .dtr .dtr-card strong { font-size: 28px; }
+  .dtr .dtr-figtile { padding: 4px 4px; }
+  .dtr .dtr-figtile small { font-size: 12px; }
+  .dtr .dtr-figtile strong { font-size: 18px; }
+  .dtr .dtr-figtile span { display: block; font-size: 12px; }
+  .dtr.dtr-running .eqd-actions { margin: 6px 0; }
+  .dtr #dtr-confirm, .dtr #dtr-next { flex: 1 1 100%; min-height: 44px; }
+  .dtr .eqd-actions button, .dtr .eqd-runs button { min-height: 44px; }
+  .dtr.dtr-running .eqd-reveal p { margin: 3px 0; }
+  .dtr .eqd-line { font-size: 15px; }
+  .dtr .eqd-tiles { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .dtr .eqd-table { display: block; overflow-x: auto; }
+  .dtr .eqd-table th, .dtr .eqd-table td { white-space: nowrap; }
+}
+/* phone pass 3: the key hint on a card is 12 px on a phone and a phone turned sideways */
+@media (max-width: 520px), (pointer: coarse) and (max-height: 520px) { .dtr .dtr-card small { font-size: 12px; } }

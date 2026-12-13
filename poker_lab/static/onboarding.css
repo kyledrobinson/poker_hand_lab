@@ -1,0 +1,46 @@
+/* Welcome card, "Send a thought", the prompt card and the What's new page (docs/ONBOARDING_SPEC.md). Server mode only, except the What's new page.
+   Flow tokens only; nothing here covers the table or blocks play. */
+.welcome-card { max-width: 1180px; margin: 12px auto 0; padding: 18px 26px 20px; }
+.welcome-card[hidden], .prompt-card[hidden] { display: none; }
+.welcome-card h2 { margin: 0 0 8px; font-size: 26px; scroll-margin-top: 110px; }
+.welcome-card h2:focus { outline: none; }
+.welcome-intro { margin: 0 0 12px; max-width: 70ch; line-height: 1.55; }
+.welcome-fieldset { margin: 0 0 8px; padding: 0; border: 0; }
+.welcome-fieldset legend { padding: 0; margin: 0 0 6px; font-weight: 600; }
+.welcome-options { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.welcome-options label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.welcome-line { display: block; max-width: 70ch; margin: 8px 0; font-size: 13px; color: var(--muted); }
+.welcome-line input { display: block; width: 100%; margin-top: 4px; box-sizing: border-box; }
+
+#thought-dialog label { display: block; margin: 8px 0; }
+#thought-text { width: 100%; box-sizing: border-box; }
+#thought-count { text-align: right; margin: 0; }
+#thought-dialog { max-width: 520px; }
+#thought-status.error, #prompt-status.error, #welcome-status.error { color: var(--bad); }
+
+.prompt-card { max-width: 1180px; margin: 12px auto 0; padding: 14px 26px 16px; }
+.prompt-card h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; scroll-margin-top: 110px; }
+.prompt-card h2:focus { outline: none; }
+.prompt-card textarea { width: 100%; box-sizing: border-box; }
+
+.news-dot { display: inline-block; width: 8px; height: 8px; margin: 0 0 6px 4px; border-radius: 50%; background: var(--accent); vertical-align: middle; }
+.news-dot[hidden] { display: none; }
+.news-link { color: var(--muted); font-size: 14px; text-decoration: none; white-space: nowrap; }
+.news-link:hover, .news-link.active { color: var(--text); }
+.news-list { list-style: none; margin: 14px 0 0; padding: 0; max-width: 70ch; }
+.news-item { margin: 0 0 18px; padding: 0 0 16px; border-bottom: 1px solid var(--line); }
+.news-item h2 { margin: 2px 0 6px; font-size: 22px; }
+.news-item p { margin: 0 0 8px; line-height: 1.55; }
+.news-date { margin: 0; color: var(--muted); font-size: 13px; }
+.news-new { margin-left: 8px; padding: 1px 8px; font-size: 12px; color: var(--accent-ink); background: var(--accent); border-radius: 999px; }
+.fb-text { white-space: pre-wrap; }
+
+/* Phone pass: the links under each news item are full-height taps. */
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) { .news-item a { display: inline-block; padding: 10px 0; } }
+
+/* Phone pass: the welcome card's checkboxes keep their own size (the page-wide full-width input rule squeezed each label into a few letters). */
+@media (max-width: 720px), (pointer: coarse) and (max-height: 520px) {
+  .welcome-options { flex-direction: column; gap: 0; }
+  .welcome-options label { min-height: 44px; }
+  .welcome-options input[type=checkbox] { flex: none; width: 22px; height: 22px; margin: 0; }
+}
